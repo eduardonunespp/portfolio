@@ -1,17 +1,13 @@
 /*
  * Design tokens — values from design/reference/*.dc.html.
  * Shared contract: page-specific shades live in src/pages/<Name>Page.css.
+ *
+ * Rule: layout, type and other non-theme tokens live on :root ONLY.
+ * Theme selectors hold colors only — anything declared there would beat
+ * the :root media queries below (higher specificity on the .pf wrapper).
  */
-:root,
-[data-theme='light'] {
+:root {
   --accent: #ff5a1f;
-  --ink: #0a0a0a; /* foreground */
-  --paper: #ffffff; /* background */
-  --text-2: #333333;
-  --text-3: #4a4a4a;
-  --muted: #6b6b6b;
-  --line: #e6e6e6;
-  --soft: #f2f2f2;
 
   --font-sans: 'Inter', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
@@ -21,6 +17,24 @@
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
+@media (max-width: 480px) {
+  :root {
+    --gutter: 20px;
+  }
+}
+
+/* Light pages (Home, Experience, Projects) — also the default */
+:root,
+[data-theme='light'] {
+  --ink: #0a0a0a; /* foreground */
+  --paper: #ffffff; /* background */
+  --text-2: #333333;
+  --text-3: #4a4a4a;
+  --muted: #6b6b6b;
+  --line: #e6e6e6;
+  --soft: #f2f2f2;
+}
+
 /* Dark pages (Skills, Contact) */
 [data-theme='dark'] {
   --ink: #f5f5f5;
@@ -28,10 +42,4 @@
   --muted: #9a9a9a;
   --line: #222222;
   --text-2: #cfcfcf;
-}
-
-@media (max-width: 480px) {
-  :root {
-    --gutter: 20px;
-  }
 }
