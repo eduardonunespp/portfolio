@@ -1,7 +1,8 @@
 import { useEffect, useId, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react'
-import { NavLink, useLocation } from 'react-router-dom'
+import { Link, NavLink, useLocation } from 'react-router-dom'
 import { useHeaderOutOfView } from '../hooks/useHeaderOutOfView'
 import { useLangToggle } from '../hooks/useLangToggle'
+import { usePrevNext, type PageStep } from '../hooks/usePrevNext'
 import { useI18n } from '../i18n/useI18n'
 import { navOrder, paths } from '../paths'
 import './FloatingNav.css'
@@ -20,6 +21,52 @@ function LangToggle({ className }: { className: string }) {
   )
 }
 
+const CHEVRON = { up: 'M6 15l6-6 6 6', down: 'M6 9l6 6 6-6' }
+
+/** Rail arrow to the previous/next page; an inert, hidden span at the ends (no wrap-around). */
+function RailArrow({ dir, step, index }: { dir: 'up' | 'down'; step: PageStep | null; index: number }) {
+  const { t } = useI18n()
+  const icon = (
+    <svg className="fnav-rail__chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d={CHEVRON[dir]} />
+    </svg>
+  )
+  const cls = `fnav-rail__link fnav-rail__arrow fnav-rail__arrow--${dir}`
+  return (
+    <div className="fnav-rail__item" style={stagger(index)}>
+      {step ? (
+        <Link
+          className={cls}
+          to={step.path}
+          aria-label={(dir === 'up' ? t.common.quickNav.prevPage : t.common.quickNav.nextPage)(t.common.nav.items[step.key])}
+        >
+          <span className="fnav-rail__label fnav-rail__label--mono">
+            {dir === 'up' ? '↑' : '↓'} {t.common.nav.items[step.key]}
+          </span>
+          {icon}
+        </Link>
+      ) : (
+        <span className={`${cls} is-disabled`} aria-hidden="true">
+          {icon}
+        </span>
+      )}
+    </div>
+  )
+}
+
+/** Mobile panel step: "← Prev" / "Next →", or a hidden placeholder at the ends. */
+function PanelStep({ dir, step }: { dir: 'prev' | 'next'; step: PageStep | null }) {
+  const { t } = useI18n()
+  const cls = `fnav-panel__step fnav-panel__step--${dir}`
+  if (!step) return <span className={`${cls} is-disabled`} aria-hidden="true">{dir === 'prev' ? '←' : '→'}</span>
+  const name = t.common.nav.items[step.key]
+  return (
+    <Link className={cls} to={step.path} aria-label={(dir === 'prev' ? t.common.quickNav.prevPage : t.common.quickNav.nextPage)(name)}>
+      {dir === 'prev' ? <><span aria-hidden="true">←</span> {name}</> : <>{name} <span aria-hidden="true">→</span></>}
+    </Link>
+  )
+}
+
 /**
  * Navigation that takes over once the header scrolls away:
  * a right-hand tick rail on desktop (≥ 900px), a menu button + slide-in panel on mobile.
@@ -28,6 +75,7 @@ export function FloatingNav() {
   const { t } = useI18n()
   const { pathname } = useLocation()
   const visible = useHeaderOutOfView()
+  const { prev, next } = usePrevNext()
   const panelId = useId()
 
   const [open, setOpen] = useState(false)
@@ -93,9 +141,11 @@ export function FloatingNav() {
     <>
       <div className="fnav" data-visible={visible} inert={!visible} aria-hidden={visible ? undefined : true}>
         <nav className="fnav-rail" aria-label={label}>
+          <RailArrow dir="up" step={prev} index={0} />
+          <span className="fnav-rail__sep" aria-hidden="true" />
           <ul className="fnav-rail__list">
             {navOrder.map((key, i) => (
-              <li key={key} className="fnav-rail__item" style={stagger(i)}>
+              <li key={key} className="fnav-rail__item" style={stagger(i + 1)}>
                 <NavLink className="fnav-rail__link" to={paths[key]} end>
                   <span className="fnav-rail__label">{t.common.nav.items[key]}</span>
                   <span className="fnav-rail__tick" aria-hidden="true" />
@@ -103,7 +153,9 @@ export function FloatingNav() {
               </li>
             ))}
           </ul>
-          <div className="fnav-rail__item" style={stagger(navOrder.length)}>
+          <span className="fnav-rail__sep" aria-hidden="true" />
+          <RailArrow dir="down" step={next} index={navOrder.length + 1} />
+          <div className="fnav-rail__item" style={stagger(navOrder.length + 2)}>
             <LangToggle className="fnav-rail__lang" />
           </div>
         </nav>
@@ -155,6 +207,10 @@ export function FloatingNav() {
             ))}
           </ul>
         </nav>
+        <div className="fnav-panel__steps">
+          <PanelStep dir="prev" step={prev} />
+          <PanelStep dir="next" step={next} />
+        </div>
       </div>
     </>
   )

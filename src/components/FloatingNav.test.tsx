@@ -71,7 +71,9 @@ describe('FloatingNav', () => {
   it('links every route and marks the active one with aria-current', () => {
     renderApp('/projects')
     setHeaderInView(false)
-    const links = within(rail()).getAllByRole('link')
+    const links = within(rail())
+      .getAllByRole('link')
+      .filter((a) => !a.hasAttribute('aria-label')) // page ticks (arrows carry an aria-label)
     expect(links.map((a) => a.textContent)).toEqual(['Home', 'Experience', 'Skills', 'Projects', 'Contact'])
     expect(within(rail()).getByRole('link', { name: 'Projects' })).toHaveAttribute('aria-current', 'page')
     expect(within(rail()).getByRole('link', { name: 'Home' })).not.toHaveAttribute('aria-current')
@@ -129,6 +131,66 @@ describe('FloatingNav', () => {
     expect(within(nav).getByRole('link', { name: 'Início' })).toHaveAttribute('aria-current', 'page')
     expect(document.documentElement.lang).toBe('pt-BR')
     expect(screen.getByRole('button', { name: 'Abrir menu' })).toBeInTheDocument()
+  })
+
+  it('links the previous and next pages around a middle page', () => {
+    renderApp('/skills')
+    setHeaderInView(false)
+    expect(within(rail()).getByRole('link', { name: 'Previous page: Experience' })).toHaveAttribute('href', '/experience')
+    expect(within(rail()).getByRole('link', { name: 'Next page: Projects' })).toHaveAttribute('href', '/projects')
+  })
+
+  it('disables "previous" on Home (no wrap-around)', () => {
+    const { container } = renderApp('/')
+    setHeaderInView(false)
+    expect(within(rail()).queryByRole('link', { name: /^Previous page/ })).not.toBeInTheDocument()
+    const disabled = container.querySelector('.fnav-rail__arrow--up.is-disabled')
+    expect(disabled?.tagName).toBe('SPAN')
+    expect(disabled).toHaveAttribute('aria-hidden', 'true')
+    expect(within(rail()).getByRole('link', { name: 'Next page: Experience' })).toHaveAttribute('href', '/experience')
+  })
+
+  it('disables "next" on Contact (no wrap-around)', () => {
+    const { container } = renderApp('/contact')
+    setHeaderInView(false)
+    expect(within(rail()).getByRole('link', { name: 'Previous page: Projects' })).toHaveAttribute('href', '/projects')
+    expect(within(rail()).queryByRole('link', { name: /^Next page/ })).not.toBeInTheDocument()
+    expect(container.querySelector('.fnav-rail__arrow--down.is-disabled')).toHaveAttribute('aria-hidden', 'true')
+  })
+
+  it('navigates with the next arrow', async () => {
+    const user = userEvent.setup()
+    renderApp('/skills')
+    setHeaderInView(false)
+    await user.click(within(rail()).getByRole('link', { name: 'Next page: Projects' }))
+    expect(within(rail()).getByRole('link', { name: 'Projects' })).toHaveAttribute('aria-current', 'page')
+    expect(window.scrollTo).toHaveBeenCalled()
+    expect(within(rail()).getByRole('link', { name: 'Previous page: Skills' })).toBeInTheDocument()
+  })
+
+  it('localizes the arrow labels', async () => {
+    const user = userEvent.setup()
+    renderApp('/skills')
+    setHeaderInView(false)
+    await user.click(within(rail()).getByRole('button', { name: 'Ver em português' }))
+    const nav = screen.getByRole('navigation', { name: 'Navegação rápida' })
+    expect(within(nav).getByRole('link', { name: 'Página anterior: Experiência' })).toBeInTheDocument()
+    expect(within(nav).getByRole('link', { name: 'Próxima página: Projetos' })).toBeInTheDocument()
+  })
+
+  it('shows previous/next in the mobile panel and navigates from it', async () => {
+    const user = userEvent.setup()
+    renderApp('/')
+    setHeaderInView(false)
+    await user.click(screen.getByRole('button', { name: 'Open menu' }))
+    const dialog = screen.getByRole('dialog')
+    expect(within(dialog).queryByRole('link', { name: /^Previous page/ })).not.toBeInTheDocument()
+    expect(dialog.querySelector('.fnav-panel__step--prev.is-disabled')).toHaveAttribute('aria-hidden', 'true')
+    const next = within(dialog).getByRole('link', { name: 'Next page: Experience' })
+    expect(next).toHaveTextContent('Experience →')
+    await user.click(next)
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+    expect(within(rail()).getByRole('link', { name: 'Experience' })).toHaveAttribute('aria-current', 'page')
   })
 
   it('renders the active page label inside its link (always visible when collapsed)', () => {

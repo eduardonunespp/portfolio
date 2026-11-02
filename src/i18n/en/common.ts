@@ -41,6 +41,8 @@ export const common = {
     label: 'Quick navigation',
     openMenu: 'Open menu',
     closeMenu: 'Close menu',
+    prevPage: (name: string) => `Previous page: ${name}`,
+    nextPage: (name: string) => `Next page: ${name}`,
   },
   cta: {
     heading: 'Have a project in mind?',

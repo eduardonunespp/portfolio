@@ -39,6 +39,8 @@ export const common: CommonDict = {
     label: 'Navegação rápida',
     openMenu: 'Abrir menu',
     closeMenu: 'Fechar menu',
+    prevPage: (name: string) => `Página anterior: ${name}`,
+    nextPage: (name: string) => `Próxima página: ${name}`,
   },
   cta: {
     heading: 'Tem um projeto em mente?',
