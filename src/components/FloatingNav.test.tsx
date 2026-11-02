@@ -1,3 +1,6 @@
+/// <reference types="node" />
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
 import { act, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { renderApp } from '../test/renderApp'
@@ -126,5 +129,36 @@ describe('FloatingNav', () => {
     expect(within(nav).getByRole('link', { name: 'Início' })).toHaveAttribute('aria-current', 'page')
     expect(document.documentElement.lang).toBe('pt-BR')
     expect(screen.getByRole('button', { name: 'Abrir menu' })).toBeInTheDocument()
+  })
+
+  it('renders the active page label inside its link (always visible when collapsed)', () => {
+    const { container } = renderApp('/skills')
+    setHeaderInView(false)
+    const active = within(rail()).getByRole('link', { name: 'Skills' })
+    expect(active).toHaveAttribute('aria-current', 'page')
+    expect(active.querySelector('.fnav-rail__label')).toHaveTextContent('Skills')
+    expect(container.querySelectorAll('.fnav-rail [aria-current="page"]')).toHaveLength(1)
+  })
+})
+
+// jsdom does not apply CSS (Vitest runs with `css: false`), so guard the collapsed-state rules directly.
+describe('FloatingNav.css', () => {
+  const css = readFileSync(resolve(process.cwd(), 'src/components/FloatingNav.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '')
+  const rule = (selector: string) => {
+    const match = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].find(([, sel]) => sel.trim() === selector)
+    return match?.[2] ?? ''
+  }
+
+  it('keeps the active label visible outside hover/focus', () => {
+    const body = rule(".fnav-rail__link[aria-current='page'] .fnav-rail__label")
+    expect(body).toMatch(/opacity:\s*1/)
+    expect(body).toMatch(/clip-path:\s*none/)
+    expect(body).toMatch(/text-transform:\s*uppercase/)
+  })
+
+  it('uses 2px ticks at .75 opacity, 32px when active', () => {
+    expect(rule('.fnav-rail__tick')).toMatch(/height:\s*2px/)
+    expect(rule('.fnav-rail__tick')).toMatch(/opacity:\s*0?\.75/)
+    expect(rule(".fnav-rail__link[aria-current='page'] .fnav-rail__tick")).toMatch(/width:\s*32px/)
   })
 })

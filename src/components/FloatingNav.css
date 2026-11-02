@@ -24,8 +24,9 @@
     flex-direction: column;
     align-items: flex-end;
     padding: 10px 8px;
+    border: 1px solid var(--line);
     border-radius: 999px;
-    background: color-mix(in srgb, var(--paper) 80%, transparent);
+    background: color-mix(in srgb, var(--paper) 90%, transparent);
     -webkit-backdrop-filter: blur(8px);
     backdrop-filter: blur(8px);
     color: var(--ink);
@@ -106,20 +107,22 @@
 
 .fnav-rail__tick {
   display: block;
-  width: 16px;
-  height: 1px;
+  width: 20px;
+  height: 2px;
+  border-radius: 1px;
   background: currentColor;
-  opacity: 0.4;
+  opacity: 0.75;
   transition:
     width 0.3s var(--ease-out),
     opacity 0.2s;
 }
 .fnav-rail__link:hover .fnav-rail__tick,
 .fnav-rail__link:focus-visible .fnav-rail__tick {
+  width: 24px;
   opacity: 1;
 }
 .fnav-rail__link[aria-current='page'] .fnav-rail__tick {
-  width: 28px;
+  width: 32px;
   background: var(--accent);
   opacity: 1;
 }
@@ -128,8 +131,11 @@
 .fnav-rail__label {
   position: absolute;
   top: 50%;
-  /* rail padding (8px) + card padding (14px) */
-  right: calc(100% + 22px);
+  /* text ends 22px left of the tick: label padding (8px) + 14px */
+  right: calc(100% + 14px);
+  padding: 4px 8px;
+  border: 1px solid transparent;
+  border-radius: 6px;
   font-family: var(--font-sans);
   font-size: 13px;
   line-height: 1;
@@ -142,7 +148,9 @@
   transition:
     opacity 0.2s var(--ease-out),
     transform 0.2s var(--ease-out),
-    clip-path 0s 0.2s;
+    clip-path 0s 0.2s,
+    background-color 0.2s,
+    border-color 0.2s;
 }
 .fnav-rail:hover .fnav-rail__label,
 .fnav-rail:focus-within .fnav-rail__label {
@@ -155,8 +163,28 @@
     transform 0.25s var(--ease-out) calc(var(--i, 0) * 30ms),
     clip-path 0s;
 }
+/* Active page label: always visible, on its own small surface ("SKILLS ——"). */
 .fnav-rail__link[aria-current='page'] .fnav-rail__label {
-  font-weight: 500;
+  opacity: 1;
+  clip-path: none;
+  pointer-events: auto;
+  transform: translate(0, -50%);
+  border-color: var(--line);
+  background: color-mix(in srgb, var(--paper) 90%, transparent);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+}
+/* Expanded: it joins the card, so its own surface goes away (same position, no jump). */
+.fnav-rail:hover .fnav-rail__link[aria-current='page'] .fnav-rail__label,
+.fnav-rail:focus-within .fnav-rail__link[aria-current='page'] .fnav-rail__label {
+  border-color: transparent;
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
 
 .fnav-rail__lang {
@@ -167,14 +195,9 @@
   background: none;
   color: inherit;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   text-align: right;
-  opacity: 0.7;
   cursor: pointer;
-  transition: opacity 0.2s;
-}
-.fnav-rail__lang:hover {
-  opacity: 1;
 }
 
 /* ---------- Mobile: menu button ---------- */
