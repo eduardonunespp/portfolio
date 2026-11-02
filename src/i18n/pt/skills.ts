@@ -1,4 +1,82 @@
 import type { SkillsDict } from '../en/skills'
 
-/** skills page copy (pt-BR). Must satisfy the EN shape. */
-export const skills: SkillsDict = {}
+/** Skills page copy (pt-BR). Must satisfy the EN shape. */
+export const skills: SkillsDict = {
+  eyebrow: 'Habilidades',
+  title: 'Agentes de IA e a stack por trás de cada entrega.',
+  stats: { areas: 'Áreas', coreStacks: 'Stacks principais' },
+  coreTechAriaLabel: 'Tecnologias principais',
+  skillsAriaLabel: 'Habilidades',
+  ai: {
+    eyebrow: 'Área de foco',
+    title: 'IA & agentes',
+    intro:
+      'Conecto modelos de linguagem a ferramentas, APIs e dados reais — projetando servidores MCP e orquestrando agentes que transformam fluxos de negócio em automações confiáveis.',
+    badges: { mcp: 'MCP', agents: 'Agentes', llms: 'LLMs' },
+    cards: {
+      mcp: {
+        title: 'Model Context Protocol',
+        description:
+          'Servidores MCP que dão aos modelos acesso seguro e estruturado a ferramentas, APIs e dados da empresa.',
+        skills: ['Servidores MCP', 'Tool calling', 'Integração de APIs'],
+      },
+      orchestration: {
+        title: 'Orquestração de agentes',
+        description: 'Fluxos multiagente em que agentes especializados planejam, delegam e verificam cada etapa.',
+        skills: ['Fluxos multiagente', 'Planejamento e delegação', 'Human-in-the-loop'],
+      },
+      llm: {
+        title: 'Integração de LLMs',
+        description: 'Recursos de LLM integrados aos produtos, de saídas estruturadas a buscas sobre os seus próprios dados.',
+        skills: ['APIs de LLM', 'Engenharia de prompt', 'Saídas estruturadas', 'RAG'],
+      },
+      engineering: {
+        title: 'Engenharia assistida por IA',
+        description: 'IA integrada ao fluxo de desenvolvimento para entregar mais rápido sem perder qualidade.',
+        skills: ['Desenvolvimento assistido por IA', 'Code review com IA', 'Avaliação e testes'],
+      },
+    },
+  },
+  engineering: {
+    title: 'Engenharia',
+    count: (count) => `${count} áreas`,
+    areas: {
+      frontend: {
+        title: 'Front-end',
+        description: 'Interfaces escaláveis, performáticas e fáceis de manter, com TypeScript de ponta a ponta.',
+      },
+      backend: {
+        title: 'Back-end',
+        description: 'APIs seguras e regras de negócio robustas com ASP.NET Core, Java 17 e Spring Boot.',
+      },
+      databases: {
+        title: 'Bancos de dados',
+        description: 'Modelagem e acesso a dados com SQL Server e Entity Framework.',
+      },
+      stateData: {
+        title: 'Estado e dados no front-end',
+        description: 'Fluxos reativos com RxJs, além de cache e sincronização com APIs usando React Query.',
+      },
+      uiStyling: {
+        title: 'UI e estilização',
+        description: 'Componentes consistentes e layouts responsivos.',
+        skills: ['Angular Material', 'Bootstrap', 'Metronic'],
+      },
+      architecture: {
+        title: 'Arquitetura',
+        description: 'Monorepos e bases de código feitas para crescer.',
+        skills: ['Nx Workspace', 'Padrões de projeto', 'Arquitetura escalável', 'Otimização de performance'],
+      },
+      quality: {
+        title: 'Qualidade',
+        description: 'Consistência, segurança e eficiência em todas as etapas do desenvolvimento.',
+        skills: ['Code review', 'Testes unitários'],
+      },
+      people: {
+        title: 'Pessoas e colaboração',
+        description: 'Liderei a equipe de front-end na ALED e fui mentor de novos integrantes durante o estágio.',
+        skills: ['Liderança de front-end', 'Mentoria', 'Comunicação entre equipes'],
+      },
+    },
+  },
+}
