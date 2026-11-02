@@ -1,7 +1,7 @@
 /**
  * Project data (from the design's Projects renderVals).
  * Localized fields are `Record<Lang, string>`; placeholders stay bracketed.
- * URLs live in src/config/site.ts (`site.projectUrls`).
+ * Public URLs go in each item's optional `url` field.
  */
 import type { Lang } from '../i18n/types'
 import sysled from '../assets/projects/sysled.png'
@@ -172,3 +172,13 @@ export const projects: Project[] = data.map((p, i) => ({
 
 /** Zero-padded count, as shown in the design ("08"). */
 export const pad2 = (n: number): string => String(n).padStart(2, '0')
+
+/** Filter value for the Projects page: every project, or those using one technology. */
+export type TechFilter = 'All' | Tech
+
+export const projectFilters: readonly TechFilter[] = ['All', ...techFilters]
+
+/** Projects matching a filter ('All' keeps every project, in order). */
+export function filterProjects(list: readonly Project[], filter: TechFilter): Project[] {
+  return filter === 'All' ? [...list] : list.filter((p) => p.cats.includes(filter))
+}

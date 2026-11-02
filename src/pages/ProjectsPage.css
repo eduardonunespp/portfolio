@@ -1,0 +1,121 @@
+/* Projects page (design/reference/Projetos.dc.html) */
+.projects-page {
+  padding-bottom: 64px;
+}
+
+/* ---------- Filter bar ---------- */
+.projects-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin-bottom: 40px;
+  padding: 12px 0;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--line);
+}
+.projects-toolbar__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.projects-filter {
+  min-height: 40px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-3);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.projects-filter[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--paper);
+}
+.projects-toolbar__count {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* ---------- Grid ---------- */
+.projects-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr));
+  gap: 64px 40px;
+}
+
+/* ---------- Card ---------- */
+.work {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.work__media {
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background: var(--soft);
+}
+.work__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top left;
+  transition: transform 0.7s var(--ease-out);
+}
+.work:hover .work__media img {
+  transform: scale(1.025);
+}
+.work__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.work__title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+.work__num {
+  margin-right: 12px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--muted);
+}
+.work__kind {
+  margin: 0;
+  flex: none;
+  font-size: 14px;
+  color: var(--muted);
+}
+.work__desc {
+  margin: 0;
+  font-size: 15px;
+  color: var(--text-2);
+}
+.work__tech {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+.work__link {
+  align-self: flex-start;
+  font-size: 14px;
+}
