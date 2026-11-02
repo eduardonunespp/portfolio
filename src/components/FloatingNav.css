@@ -200,44 +200,6 @@
   cursor: pointer;
 }
 
-/* ---------- Previous / next arrows ---------- */
-.fnav-rail__sep {
-  display: block;
-  width: 20px;
-  height: 1px;
-  margin: 2px 0;
-  background: var(--line);
-}
-/* Center the 16px chevron over the 20px ticks; opacity on the icon so the hover label stays full strength */
-.fnav-rail__chevron {
-  display: block;
-  margin-right: 2px;
-  opacity: 0.75;
-  transition:
-    transform 0.2s var(--ease-out),
-    opacity 0.2s;
-}
-.fnav-rail__arrow:hover .fnav-rail__chevron,
-.fnav-rail__arrow:focus-visible .fnav-rail__chevron {
-  opacity: 1;
-}
-.fnav-rail__arrow.is-disabled .fnav-rail__chevron {
-  opacity: 0.25;
-}
-.fnav-rail__arrow--up:not(.is-disabled):hover .fnav-rail__chevron,
-.fnav-rail__arrow--up:not(.is-disabled):focus-visible .fnav-rail__chevron {
-  transform: translateY(-2px);
-}
-.fnav-rail__arrow--down:not(.is-disabled):hover .fnav-rail__chevron,
-.fnav-rail__arrow--down:not(.is-disabled):focus-visible .fnav-rail__chevron {
-  transform: translateY(2px);
-}
-/* Arrow labels: same mono uppercase style as the active label; only shown when expanded */
-.fnav-rail__label--mono {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  text-transform: uppercase;
-}
 /* ---------- Mobile: menu button ---------- */
 .fnav-fab {
   position: fixed;
@@ -402,8 +364,7 @@
 @media (prefers-reduced-motion: reduce) {
   .fnav-rail__item,
   .fnav-fab,
-  .fnav-rail::before,
-  .fnav-rail__chevron {
+  .fnav-rail::before {
     transform: none !important;
   }
   .fnav-rail,

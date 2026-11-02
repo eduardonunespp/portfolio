@@ -1,0 +1,168 @@
+/*
+ * PageArrows — previous / next page controls in the bottom corners.
+ * Same surface as the floating rail; colors from the page theme tokens.
+ *
+ * Sizes:
+ *   < 900px      compact 48px circles, icon only (next sits left of the menu button)
+ *   900–1599px   compact 48px circles + tooltip label on hover/focus
+ *   ≥ 1600px     full pill with the page name
+ * The full pill needs a side margin of 24 + ~142 (widest pill, "← EXPERIENCE") + 8 = ~174px.
+ * Margin = (100vw − --container 1280px) / 2 + --gutter 32px ≥ 174px  ⇒  100vw ≥ ~1564px → 1600px.
+ */
+.parrow {
+  position: fixed;
+  bottom: 24px;
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--paper) 90%, transparent);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  /* hidden state + exit (200ms) */
+  opacity: 0;
+  transform: translateY(16px);
+  pointer-events: none;
+  transition:
+    opacity 200ms var(--ease-out),
+    transform 200ms var(--ease-out),
+    background-color 0.2s,
+    color 0.2s;
+}
+.parrow--prev {
+  left: 24px;
+}
+.parrow--next {
+  right: 24px;
+}
+
+/* enter (400ms) */
+.parrows[data-visible='true'] .parrow {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+  transition:
+    opacity 400ms var(--ease-out),
+    transform 400ms var(--ease-out),
+    background-color 0.2s,
+    color 0.2s;
+}
+
+.parrow:hover,
+.parrow:focus-visible {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.parrow__icon {
+  flex: none;
+  display: block;
+  transition: transform 250ms var(--ease-out);
+}
+.parrow--prev:hover .parrow__icon,
+.parrow--prev:focus-visible .parrow__icon {
+  transform: translateX(-4px);
+}
+.parrow--next:hover .parrow__icon,
+.parrow--next:focus-visible .parrow__icon {
+  transform: translateX(4px);
+}
+
+/* Compact (default): the name is a small tooltip above the circle, shown on hover/focus. */
+.parrow__name {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  padding: 4px 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--paper) 90%, transparent);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: var(--ink);
+  font-size: 11px;
+  opacity: 0;
+  transform: translateY(4px);
+  pointer-events: none;
+  transition:
+    opacity 0.2s var(--ease-out),
+    transform 0.2s var(--ease-out);
+}
+.parrow--prev .parrow__name {
+  left: 0;
+}
+.parrow--next .parrow__name {
+  right: 0;
+}
+.parrow:hover .parrow__name,
+.parrow:focus-visible .parrow__name {
+  opacity: 1;
+  transform: none;
+}
+
+/* Mobile: icon only, next sits left of the 52px menu button. */
+@media (max-width: 899px) {
+  .parrow {
+    bottom: 22px; /* vertically centered with the 52px menu button at bottom: 20px */
+  }
+  .parrow--prev {
+    left: 20px;
+  }
+  .parrow--next {
+    right: calc(20px + 52px + 12px);
+  }
+  .parrow__name {
+    display: none;
+  }
+}
+
+/* Wide screens: full pill ('← HOME', 'SKILLS →'). */
+@media (min-width: 1600px) {
+  .parrow {
+    width: auto;
+    height: 52px;
+  }
+  .parrow--prev {
+    padding: 0 20px 0 16px;
+  }
+  .parrow--next {
+    padding: 0 16px 0 20px;
+  }
+  .parrow__name {
+    position: static;
+    padding: 0;
+    border: 0;
+    background: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    color: inherit;
+    font-size: inherit;
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .parrow,
+  .parrows[data-visible='true'] .parrow,
+  .parrow__icon,
+  .parrow__name,
+  .parrow:hover .parrow__icon,
+  .parrow:focus-visible .parrow__icon,
+  .parrow:hover .parrow__name,
+  .parrow:focus-visible .parrow__name {
+    transform: none !important;
+  }
+}

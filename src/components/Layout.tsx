@@ -4,10 +4,11 @@ import { routes } from '../routes'
 import { FloatingNav } from './FloatingNav'
 import { Footer } from './Footer'
 import { Header } from './Header'
+import { PageArrows } from './PageArrows'
 import { ScrollManager } from './ScrollManager'
 import { SkipLink } from './SkipLink'
 
-/** Page frame: theme wrapper, skip link, header, <main>, footer, floating nav. Theme comes from src/routes.tsx. */
+/** Page frame: theme wrapper, skip link, header, <main>, footer, floating nav, prev/next arrows. Theme comes from src/routes.tsx. */
 export function Layout() {
   const { pathname } = useLocation()
   const route = routes.find((r) => matchPath({ path: r.path, end: true }, pathname))
@@ -27,6 +28,7 @@ export function Layout() {
       </main>
       <Footer />
       <FloatingNav />
+      <PageArrows />
     </div>
   )
 }

@@ -1,56 +1,21 @@
 /// <reference types="node" />
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { act, screen, within } from '@testing-library/react'
+import { screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import { MockIntersectionObserver, setHeaderInView, mockIntersectionObserver } from '../test/intersectionObserver'
 import { renderApp } from '../test/renderApp'
-
-/** Minimal controllable IntersectionObserver. */
-class MockIntersectionObserver {
-  static instances: MockIntersectionObserver[] = []
-  targets: Element[] = []
-  callback: IntersectionObserverCallback
-  constructor(callback: IntersectionObserverCallback) {
-    this.callback = callback
-    MockIntersectionObserver.instances.push(this)
-  }
-  observe(el: Element) {
-    this.targets.push(el)
-  }
-  unobserve() {}
-  disconnect() {
-    this.targets = []
-  }
-  takeRecords() {
-    return []
-  }
-}
-
-function setHeaderInView(isIntersecting: boolean) {
-  act(() => {
-    for (const io of MockIntersectionObserver.instances) {
-      for (const target of io.targets) {
-        io.callback([{ isIntersecting, target } as IntersectionObserverEntry], io as unknown as IntersectionObserver)
-      }
-    }
-  })
-}
 
 const wrapper = (container: HTMLElement) => container.querySelector('.fnav') as HTMLElement
 const rail = () => screen.getByRole('navigation', { name: 'Quick navigation' })
 
-beforeEach(() => {
-  MockIntersectionObserver.instances = []
-  vi.stubGlobal('IntersectionObserver', MockIntersectionObserver)
-})
-afterEach(() => {
-  vi.unstubAllGlobals()
-})
+mockIntersectionObserver()
 
 describe('FloatingNav', () => {
   it('observes the site header and starts hidden + inert', () => {
     const { container } = renderApp('/projects')
-    expect(MockIntersectionObserver.instances[0].targets[0]).toBe(container.querySelector('header.site-header'))
+    const header = container.querySelector('header.site-header') as Element
+    expect(MockIntersectionObserver.instances.some((io) => io.targets.includes(header))).toBe(true)
     expect(wrapper(container)).toHaveAttribute('inert')
     expect(wrapper(container)).toHaveAttribute('aria-hidden', 'true')
     expect(screen.queryByRole('navigation', { name: 'Quick navigation' })).not.toBeInTheDocument()
@@ -71,9 +36,7 @@ describe('FloatingNav', () => {
   it('links every route and marks the active one with aria-current', () => {
     renderApp('/projects')
     setHeaderInView(false)
-    const links = within(rail())
-      .getAllByRole('link')
-      .filter((a) => !a.hasAttribute('aria-label')) // page ticks (arrows carry an aria-label)
+    const links = within(rail()).getAllByRole('link')
     expect(links.map((a) => a.textContent)).toEqual(['Home', 'Experience', 'Skills', 'Projects', 'Contact'])
     expect(within(rail()).getByRole('link', { name: 'Projects' })).toHaveAttribute('aria-current', 'page')
     expect(within(rail()).getByRole('link', { name: 'Home' })).not.toHaveAttribute('aria-current')
@@ -133,49 +96,10 @@ describe('FloatingNav', () => {
     expect(screen.getByRole('button', { name: 'Abrir menu' })).toBeInTheDocument()
   })
 
-  it('links the previous and next pages around a middle page', () => {
+  it('has no previous/next arrows in the rail', () => {
     renderApp('/skills')
     setHeaderInView(false)
-    expect(within(rail()).getByRole('link', { name: 'Previous page: Experience' })).toHaveAttribute('href', '/experience')
-    expect(within(rail()).getByRole('link', { name: 'Next page: Projects' })).toHaveAttribute('href', '/projects')
-  })
-
-  it('disables "previous" on Home (no wrap-around)', () => {
-    const { container } = renderApp('/')
-    setHeaderInView(false)
-    expect(within(rail()).queryByRole('link', { name: /^Previous page/ })).not.toBeInTheDocument()
-    const disabled = container.querySelector('.fnav-rail__arrow--up.is-disabled')
-    expect(disabled?.tagName).toBe('SPAN')
-    expect(disabled).toHaveAttribute('aria-hidden', 'true')
-    expect(within(rail()).getByRole('link', { name: 'Next page: Experience' })).toHaveAttribute('href', '/experience')
-  })
-
-  it('disables "next" on Contact (no wrap-around)', () => {
-    const { container } = renderApp('/contact')
-    setHeaderInView(false)
-    expect(within(rail()).getByRole('link', { name: 'Previous page: Projects' })).toHaveAttribute('href', '/projects')
-    expect(within(rail()).queryByRole('link', { name: /^Next page/ })).not.toBeInTheDocument()
-    expect(container.querySelector('.fnav-rail__arrow--down.is-disabled')).toHaveAttribute('aria-hidden', 'true')
-  })
-
-  it('navigates with the next arrow', async () => {
-    const user = userEvent.setup()
-    renderApp('/skills')
-    setHeaderInView(false)
-    await user.click(within(rail()).getByRole('link', { name: 'Next page: Projects' }))
-    expect(within(rail()).getByRole('link', { name: 'Projects' })).toHaveAttribute('aria-current', 'page')
-    expect(window.scrollTo).toHaveBeenCalled()
-    expect(within(rail()).getByRole('link', { name: 'Previous page: Skills' })).toBeInTheDocument()
-  })
-
-  it('localizes the arrow labels', async () => {
-    const user = userEvent.setup()
-    renderApp('/skills')
-    setHeaderInView(false)
-    await user.click(within(rail()).getByRole('button', { name: 'Ver em português' }))
-    const nav = screen.getByRole('navigation', { name: 'Navegação rápida' })
-    expect(within(nav).getByRole('link', { name: 'Página anterior: Experiência' })).toBeInTheDocument()
-    expect(within(nav).getByRole('link', { name: 'Próxima página: Projetos' })).toBeInTheDocument()
+    expect(within(rail()).queryByRole('link', { name: /^(Previous|Next) page/ })).not.toBeInTheDocument()
   })
 
   it('shows previous/next in the mobile panel and navigates from it', async () => {
