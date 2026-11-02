@@ -1,8 +1,166 @@
+import { Link } from 'react-router-dom'
+import { LetsTalkCta } from '../components/LetsTalkCta'
+import { emailHref, externalLinkProps, isPlaceholder, site } from '../config/site'
+import { pad2, projects } from '../data/projects'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
 import { useI18n } from '../i18n/useI18n'
+import { paths } from '../paths'
+import './HomePage.css'
+
+const selectedWork = projects.slice(0, 4)
 
 export default function HomePage() {
-  const { t } = useI18n()
+  const { t, lang } = useI18n()
+  const h = t.home
   useDocumentTitle(t.common.meta.titles.home)
-  return <h1>{t.home.hero.title}</h1>
+
+  return (
+    <>
+      <section aria-labelledby="hero-title" className="home-hero">
+        {site.heroPhotoUrl ? (
+          <img className="home-hero__photo" src={site.heroPhotoUrl} alt={h.hero.photoAlt} />
+        ) : (
+          <div role="img" aria-label={h.hero.photoAlt} className="home-hero__photo home-hero__photo--placeholder">
+            {h.hero.photoPlaceholder}
+          </div>
+        )}
+        <div aria-hidden="true" className="home-hero__shade" />
+        <div className="container home-hero__content">
+          <div className="home-hero__heading">
+            <p className="home-hero__eyebrow">{h.hero.eyebrow}</p>
+            <h1 id="hero-title" className="home-hero__title">
+              {h.hero.title}
+            </h1>
+          </div>
+          <p className="home-hero__intro">{h.hero.intro}</p>
+        </div>
+      </section>
+
+      <section aria-label={h.highlights.ariaLabel} className="container home-highlights">
+        <dl>
+          {[h.highlights.stacks, h.highlights.experience, h.highlights.ai].map((item) => (
+            <div key={item.term}>
+              <dt className="label">{item.term}</dt>
+              <dd>{item.value}</dd>
+            </div>
+          ))}
+          <div>
+            <dt className="label">{h.highlights.links.term}</dt>
+            <dd className="home-highlights__links">
+              <a className="ulink" href={site.cvUrl} download={isPlaceholder(site.cvUrl) ? undefined : ''}>
+                {h.highlights.links.downloadCv}
+              </a>
+              <a className="ulink" href={site.github.href} {...externalLinkProps(site.github.href)}>
+                {t.common.social.github}
+              </a>
+              <a className="ulink" href={site.linkedin.href} {...externalLinkProps(site.linkedin.href)}>
+                {t.common.social.linkedin}
+              </a>
+            </dd>
+          </div>
+        </dl>
+      </section>
+
+      <section aria-labelledby="sobre-title" className="home-about">
+        <div className="container home-about__inner">
+          <div className="home-about__side">
+            <h2 id="sobre-title" className="home-about__heading">
+              {h.about.heading}
+            </h2>
+          </div>
+          <div className="home-about__body">
+            <p className="home-about__lead">{h.about.lead}</p>
+            <p className="home-about__text">{h.about.body}</p>
+            <Link className="ulink ulink--block home-about__link" to={paths.experience}>
+              {h.about.link}
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="ai-title" className="home-ai">
+        <div className="container home-ai__inner">
+          <div className="home-ai__top">
+            <div className="home-ai__heading">
+              <p className="home-ai__eyebrow">
+                <span aria-hidden="true" className="dot" />
+                {h.ai.eyebrow}
+              </p>
+              <h2 id="ai-title" className="home-ai__title">
+                {h.ai.title}
+              </h2>
+            </div>
+            <p className="home-ai__intro">{h.ai.intro}</p>
+          </div>
+          <ol className="home-ai__list">
+            {h.ai.items.map((item, i) => (
+              <li key={item.title}>
+                <span aria-hidden="true" className="home-ai__num">
+                  {pad2(i + 1)}
+                </span>
+                <h3>{item.title}</h3>
+                <p>{item.text}</p>
+              </li>
+            ))}
+          </ol>
+          <Link className="ulink ulink--block home-ai__link" to={`${paths.skills}#ai`}>
+            {h.ai.link}
+          </Link>
+        </div>
+      </section>
+
+      <section aria-labelledby="works-title" className="container home-works">
+        <div className="home-works__top">
+          <h2 id="works-title" className="home-works__title">
+            <span className="home-works__num">{h.works.number}</span>
+            {h.works.title}
+          </h2>
+          <Link className="ulink ulink--block home-works__all" to={paths.projects}>
+            {h.works.viewAll(pad2(projects.length))}
+          </Link>
+        </div>
+        <ul className="home-works__list">
+          {selectedWork.map((p) => (
+            <li key={p.id}>
+              <Link className="home-work" to={paths.projects}>
+                <span className="home-work__media">
+                  <img src={p.img} alt={p.alt[lang]} width={600} height={450} loading="lazy" decoding="async" />
+                </span>
+                <span className="home-work__meta">
+                  <span>
+                    <span className="home-work__num">{p.num}</span>
+                    {p.name[lang]}
+                  </span>
+                  <span className="home-work__kind">
+                    {p.cats.length ? `${p.kind[lang]} · ${p.cats.join(', ')}` : p.kind[lang]}
+                  </span>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <LetsTalkCta label={`${h.cta.number} ${t.common.cta.heading}`}>
+        <dl className="cta__contacts">
+          <div>
+            <dt className="label">{t.common.social.email}</dt>
+            <dd>
+              <a className="ulink" href={emailHref}>
+                {site.email}
+              </a>
+            </dd>
+          </div>
+          <div>
+            <dt className="label">{t.common.social.phone}</dt>
+            <dd>
+              <a className="ulink" href={site.phone.href}>
+                {site.phone.display}
+              </a>
+            </dd>
+          </div>
+        </dl>
+      </LetsTalkCta>
+    </>
+  )
 }
