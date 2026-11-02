@@ -35,6 +35,11 @@ export const common: CommonDict = {
     email: 'E-mail',
     phone: 'Telefone',
   },
+  quickNav: {
+    label: 'Navegação rápida',
+    openMenu: 'Abrir menu',
+    closeMenu: 'Fechar menu',
+  },
   cta: {
     heading: 'Tem um projeto em mente?',
     link: 'Vamos conversar',

@@ -36,6 +36,12 @@ export const common = {
     email: 'Email',
     phone: 'Phone',
   },
+  quickNav: {
+    /** Floating navigation shown once the header scrolls out of view. */
+    label: 'Quick navigation',
+    openMenu: 'Open menu',
+    closeMenu: 'Close menu',
+  },
   cta: {
     heading: 'Have a project in mind?',
     link: "Let's talk",
