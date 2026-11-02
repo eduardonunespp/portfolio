@@ -2,5 +2,97 @@
 
 Personal portfolio site (EN/PT). Full Stack Developer — Angular, React, .NET, Java, AI agents & MCP.
 
-- Stack: Vite + React + TypeScript
-- Design reference: `design/reference/` (original canvas pages) and `design/images/`
+- Stack: Vite + React + TypeScript (strict), react-router-dom, plain CSS
+- Design reference: `design/reference/*.dc.html` (original canvas pages). Screenshots live in `src/assets/`.
+
+## Setup
+
+Requires Node 24+ / npm 11+.
+
+```bash
+npm install
+cp .env.example .env      # optional, see "Contact form" below
+npm run dev               # http://localhost:5173
+```
+
+| Script            | What it does                          |
+| ----------------- | ------------------------------------- |
+| `npm run dev`     | Vite dev server                       |
+| `npm run build`   | Type-check (`tsc -b`) + production build to `dist/` |
+| `npm run preview` | Serve the built `dist/` locally       |
+| `npm run lint`    | oxlint (warnings fail the run)        |
+| `npm run test`    | Vitest + React Testing Library (once) |
+| `npm run test:watch` | Vitest in watch mode               |
+
+## Where to edit content
+
+| What | Where |
+| ---- | ----- |
+| Email, phone, WhatsApp, GitHub, LinkedIn, CV path, hero photo, contact endpoint | `src/config/site.ts` (single file; bracketed values are design placeholders) |
+| Page copy (EN / pt-BR) | `src/i18n/en/<area>.ts` and `src/i18n/pt/<area>.ts` |
+| Projects (names, descriptions, screenshots, links) | `src/data/projects.ts` |
+| Colors, fonts, spacing tokens | `src/styles/tokens.css` |
+| Routes and page theme (light/dark, overlay header) | `src/routes.tsx` (+ paths in `src/paths.ts`) |
+
+**CV:** put the PDF in `public/` (e.g. `public/cv.pdf`) and set `cvUrl: '/cv.pdf'` in `site.ts`.
+**Hero photo:** put the image in `public/` and set `heroPhotoUrl`; while it is empty the grey placeholder block from the design is shown.
+
+### Contact form
+
+No backend. If `VITE_CONTACT_ENDPOINT` is set (e.g. a Formspree form URL) the form POSTs JSON to it; otherwise it falls back to a `mailto:` link built from the fields.
+
+## Deploying (SPA fallback)
+
+This is a client-side routed SPA (`/experience`, `/skills`, …). The host must serve `index.html` for unknown paths:
+
+- **Netlify:** add `public/_redirects` with `/*  /index.html  200`
+- **Vercel:** `vercel.json` → `{ "rewrites": [{ "source": "/(.*)", "destination": "/" }] }`
+- **Nginx:** `try_files $uri /index.html;`
+- **GitHub Pages:** copy `dist/index.html` to `dist/404.html` after building.
+
+## Contributing
+
+### Project layout
+
+```
+src/
+  App.tsx            route tree (wrapped by BrowserRouter in main.tsx, MemoryRouter in tests)
+  routes.tsx         { path, element, theme: 'light' | 'dark', header?: 'overlay' }
+  paths.ts           route paths + nav order
+  config/site.ts     all personal data / placeholders
+  data/projects.ts   project data (localized fields as { en, pt })
+  components/        shared: Layout, Header, Footer, SkipLink, ScrollManager, PageHeader, LetsTalkCta
+  pages/             one file per page: <Name>Page.tsx (default export) + optional <Name>Page.css
+  i18n/              I18nProvider, useI18n, en/ + pt/ dictionaries split per area
+  hooks/             useDocumentTitle
+  styles/            tokens.css (design tokens), global.css (shared component styles)
+  test/              Vitest setup + renderApp() helper
+```
+
+### Where page copy lives / adding a page dictionary
+
+Copy is split per area so pages can be worked on in parallel:
+`common` (nav, footer, CTA, page titles), `home`, `experience`, `skills`, `projects`, `contact`.
+
+1. Fill `src/i18n/en/<area>.ts` — it is the source of truth and exports the type:
+   `export const <area> = { … }` + `export type <Area>Dict = typeof <area>`.
+2. Mirror it in `src/i18n/pt/<area>.ts`, typed `: <Area>Dict` — TypeScript fails the build if a key is missing.
+3. Read it in the page with `const { t } = useI18n()` → `t.<area>.…`.
+
+A brand-new area: add the two files, then register them in `src/i18n/en/index.ts` and `src/i18n/pt/index.ts`.
+Dynamic strings are plain functions in the dictionary (e.g. `viewAll: (count: string) => …`).
+
+### Component conventions
+
+- Pages: `src/pages/<Name>Page.tsx`, `export default`, call `useDocumentTitle(t.common.meta.titles.<page>)`.
+  Page-only styles go in `src/pages/<Name>Page.css` (imported by the page); prefix classes with the page name.
+- Shared components: named exports in `src/components/`. They take **no theme props** — `Layout` sets
+  `data-theme` on the `.pf` wrapper from `routes.tsx`, and CSS variables (`--ink`, `--paper`, `--muted`, `--line`, …)
+  flip under `[data-theme='dark']`. The footer is always the inverse of the page theme.
+- `Layout` already renders `<main id="conteudo">`; pages render their content plus `<LetsTalkCta />` where the design has it.
+- Inner pages: wrap content in `<div className="container page">` and start with `<PageHeader eyebrow title aside? />`.
+- Use the tokens (`var(--accent)`, `var(--muted)`, …) instead of hex values; one-off shades stay in the page CSS.
+- Links to routes use `<Link>`; in-page anchors work via the URL hash (`/skills#ai`, `#topo`) thanks to `ScrollManager`.
+- Keep the `prefers-reduced-motion` rule in mind: transitions only, no JS animation.
+- Tests live next to the code (`*.test.tsx`); use `renderApp(path)` from `src/test/renderApp.tsx` for page-level tests.
+- Before committing: `npm run lint && npm run test && npm run build`.
