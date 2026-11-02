@@ -1,0 +1,23 @@
+import type { ExperienceDict } from '../../i18n/en/experience'
+
+export type JobId = keyof ExperienceDict['jobs']
+
+export interface Job {
+  id: JobId
+  /** ISO year-month, e.g. "2024-10" */
+  start: string
+  end: string
+}
+
+/** Jobs in display order (most recent first). Copy lives in the experience dictionary. */
+export const jobs: Job[] = [
+  { id: 'aled', start: '2024-10', end: '2025-05' },
+  { id: 'neoCode', start: '2023-02', end: '2024-06' },
+  { id: 'softwareCore', start: '2022-08', end: '2024-03' },
+]
+
+/** "2024-10" → "10.2024" (same in every language). */
+export function formatMonth(isoMonth: string): string {
+  const [year, month] = isoMonth.split('-')
+  return `${month}.${year}`
+}
