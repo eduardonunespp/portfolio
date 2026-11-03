@@ -241,8 +241,7 @@
   flex: none;
   width: 16px;
   height: 16px;
-  fill: currentColor;
-  transition: color 0.2s;
+  transition: transform 0.2s var(--ease-out);
 }
 /* Optical padding: the logo's own whitespace replaces 4px of the left padding,
    so "UI & styling" keeps its three pills on one row at 1440 (card height unchanged). */
@@ -252,7 +251,13 @@
   gap: 8px;
   padding-left: 8px;
 }
-.skill__badge:hover .tech-icon--brand,
-.skills-pills li:hover .tech-icon--brand {
-  color: var(--tech-brand);
+.skill__badge:hover .tech-icon,
+.skills-pills li:hover .tech-icon {
+  transform: scale(1.08);
+}
+@media (prefers-reduced-motion: reduce) {
+  .skill__badge:hover .tech-icon,
+  .skills-pills li:hover .tech-icon {
+    transform: none;
+  }
 }

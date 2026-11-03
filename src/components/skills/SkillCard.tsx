@@ -29,7 +29,7 @@ export function SkillCard({ area, copy, index, techAriaLabel }: SkillCardProps) 
                 title={tech.title}
                 className={tech.primary ? 'skill__badge skill__badge--primary' : 'skill__badge'}
               >
-                {tech.icon && <TechIconSvg icon={tech.icon} />}
+                {tech.icon && <TechIconSvg icon={tech.icon} surface={tech.primary ? 'light' : 'dark'} />}
                 {tech.label}
               </li>
             ))}
@@ -56,7 +56,7 @@ export function SkillCard({ area, copy, index, techAriaLabel }: SkillCardProps) 
             const icon = pillIcons[skill]
             return (
               <li key={skill} className={icon ? 'has-icon' : undefined}>
-                {icon && <TechIconSvg icon={icon} />}
+                {icon && <TechIconSvg icon={icon} surface="dark" />}
                 {skill}
               </li>
             )
