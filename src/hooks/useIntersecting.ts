@@ -1,22 +1,32 @@
 import { useEffect, useState } from 'react'
 
-/**
- * Whether the element matching `selector` currently intersects the viewport.
- * One IntersectionObserver, no scroll listeners. `initial` is used until the first
- * observation (and forever where IntersectionObserver is unsupported).
- */
-export function useIntersecting(selector: string, initial: boolean): boolean {
-  const [intersecting, setIntersecting] = useState(initial)
+type Mode = 'intersecting' | 'above'
+
+/** One IntersectionObserver on `selector` (no scroll listeners); `initial` until the first observation. */
+function useObserved(selector: string, mode: Mode, initial: boolean): boolean {
+  const [value, setValue] = useState(initial)
 
   useEffect(() => {
     const target = document.querySelector(selector)
     if (!target || typeof IntersectionObserver === 'undefined') return
-    const observer = new IntersectionObserver(([entry]) => setIntersecting(entry.isIntersecting), {
-      threshold: 0,
-    })
+    const observer = new IntersectionObserver(
+      ([entry]) =>
+        setValue(mode === 'intersecting' ? entry.isIntersecting : !entry.isIntersecting && entry.boundingClientRect.top < 0),
+      { threshold: 0 },
+    )
     observer.observe(target)
     return () => observer.disconnect()
-  }, [selector])
+  }, [selector, mode])
 
-  return intersecting
+  return value
+}
+
+/** Whether the element matching `selector` currently intersects the viewport. */
+export function useIntersecting(selector: string, initial: boolean): boolean {
+  return useObserved(selector, 'intersecting', initial)
+}
+
+/** Whether the element matching `selector` has been scrolled past (it is above the viewport). */
+export function useScrolledPast(selector: string): boolean {
+  return useObserved(selector, 'above', false)
 }

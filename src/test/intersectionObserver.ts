@@ -33,18 +33,26 @@ export function mockIntersectionObserver() {
   })
 }
 
-/** Fires an intersection change for every observer watching the element matching `selector`. */
-export function setInView(selector: string, isIntersecting: boolean) {
+/**
+ * Fires an intersection change for every observer watching the element matching `selector`.
+ * `top` is the element's boundingClientRect.top (negative = above the viewport, i.e. scrolled past).
+ */
+export function setInView(selector: string, isIntersecting: boolean, top = isIntersecting ? 0 : 10_000) {
   const target = document.querySelector(selector)
   if (!target) throw new Error(`No element for ${selector}`)
   act(() => {
     for (const io of MockIntersectionObserver.instances) {
       if (io.targets.includes(target)) {
-        io.callback([{ isIntersecting, target } as IntersectionObserverEntry], io as unknown as IntersectionObserver)
+        const entry = { isIntersecting, target, boundingClientRect: { top } as DOMRectReadOnly }
+        io.callback([entry as IntersectionObserverEntry], io as unknown as IntersectionObserver)
       }
     }
   })
 }
 
-export const setHeaderInView = (inView: boolean) => setInView('header.site-header', inView)
+/** Scrolls a sentinel above the viewport (scrolled past) or back into view. */
+export const scrollPast = (selector: string, past = true) => setInView(selector, !past, past ? -100 : 0)
+
+export const scrollPastTop = (past = true) => scrollPast('[data-sentinel="top"]', past)
+export const scrollPastFold = (past = true) => scrollPast('[data-sentinel="fold"]', past)
 export const setFooterInView = (inView: boolean) => setInView('footer.site-footer', inView)

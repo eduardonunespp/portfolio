@@ -9,6 +9,30 @@ body[data-theme='dark'] {
 a {
   color: inherit;
 }
+/* Keep anchor targets (#ai, #topo, #conteudo) clear of the sticky header. */
+html {
+  scroll-padding-top: 72px;
+}
+@media (max-width: 899px) {
+  html {
+    scroll-padding-top: 88px;
+  }
+}
+
+/* 1px scroll markers observed by IntersectionObserver (see Layout). */
+.sentinel {
+  position: absolute;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+.sentinel--top {
+  top: 0;
+}
+.sentinel--fold {
+  top: 100vh;
+}
 
 .pf {
   position: relative;
@@ -100,7 +124,7 @@ a {
   position: absolute;
   left: 16px;
   top: -60px;
-  z-index: 30;
+  z-index: 70; /* above the sticky header (50) */
   padding: 10px 16px;
   background: #0a0a0a;
   color: #ffffff;
@@ -110,19 +134,44 @@ a {
   top: 12px;
 }
 
-/* ---------- Header ---------- */
+/* ---------- Header (sticky) ---------- */
 .site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--paper);
   border-bottom: 1px solid var(--line);
+  transition:
+    background-color 0.2s,
+    border-color 0.2s,
+    box-shadow 0.2s,
+    color 0.2s,
+    margin-bottom 0.2s var(--ease-out);
+}
+/* Scrolled: translucent + blur, soft shadow, compact padding. */
+.site-header[data-scrolled='true'] {
+  background: color-mix(in srgb, var(--paper) 92%, transparent);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-bottom-color: var(--line);
+  box-shadow: 0 1px 12px rgba(0, 0, 0, 0.06);
+  /* Reserve the height lost by the padding shrink (2 × 6px) so content below never moves. */
+  margin-bottom: 12px;
 }
 .site-header__inner {
   padding-top: 20px;
   padding-bottom: 20px;
+  transition: padding 0.2s var(--ease-out);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 12px 32px;
   font-size: 14px;
+}
+.site-header[data-scrolled='true'] .site-header__inner {
+  padding-top: 14px;
+  padding-bottom: 14px;
 }
 .site-header__brand {
   display: flex;
@@ -160,13 +209,51 @@ a {
   font-size: 12px;
   cursor: pointer;
 }
-/* Transparent, white-text header over the Home hero */
+/* Mobile menu button (opens the MenuPanel) */
+.site-header__menu {
+  display: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-right: -10px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+@media (max-width: 899px) {
+  .site-header__nav {
+    display: none;
+  }
+  .site-header__menu {
+    display: grid;
+  }
+}
+
+/* Home: transparent, white-text header fixed over the hero; solid light once scrolled. */
 .site-header--overlay {
-  position: absolute;
+  position: fixed;
   inset: 0 0 auto 0;
-  z-index: 10;
   color: #ffffff;
+  background: transparent;
   border-bottom-color: rgba(255, 255, 255, 0.2);
+}
+.site-header--overlay[data-scrolled='true'] {
+  margin-bottom: 0; /* fixed: nothing to reserve */
+  color: var(--ink);
+  background: color-mix(in srgb, var(--paper) 92%, transparent);
+  border-bottom-color: var(--line);
+}
+.site-header--overlay[data-scrolled='true'] .site-header__role {
+  color: var(--muted);
+}
+.site-header--overlay[data-scrolled='true'] .navlink {
+  opacity: 0.6;
+}
+.site-header--overlay[data-scrolled='true'] .navlink:hover,
+.site-header--overlay[data-scrolled='true'] .navlink[aria-current='page'] {
+  opacity: 1;
 }
 .site-header--overlay .site-header__role {
   color: rgba(255, 255, 255, 0.8);

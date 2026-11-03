@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom'
-import { useHeaderOutOfView } from '../hooks/useHeaderOutOfView'
-import { useIntersecting } from '../hooks/useIntersecting'
+import { useIntersecting, useScrolledPast } from '../hooks/useIntersecting'
 import { usePrevNext, type PageStep } from '../hooks/usePrevNext'
 import { useI18n } from '../i18n/useI18n'
 import './PageArrows.css'
@@ -27,14 +26,14 @@ function PageArrow({ dir, step }: { dir: 'prev' | 'next'; step: PageStep }) {
 
 /**
  * Large previous / next page pills in the bottom corners.
- * Shown once the header is out of view, hidden again while the footer is visible.
+ * Shown once the page is scrolled past ~1 viewport (the 100vh sentinel), hidden again while the footer is visible.
  * No wrap-around: Home has only "next", Contact only "prev".
  */
 export function PageArrows() {
-  const headerOut = useHeaderOutOfView()
+  const pastFold = useScrolledPast('[data-sentinel="fold"]')
   const footerIn = useIntersecting('footer.site-footer', false)
   const { prev, next } = usePrevNext()
-  const visible = headerOut && !footerIn
+  const visible = pastFold && !footerIn
 
   return (
     <div className="parrows" data-visible={visible} inert={!visible} aria-hidden={visible ? undefined : true}>

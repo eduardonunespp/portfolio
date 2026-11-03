@@ -3,7 +3,7 @@
  * Same surface as the floating rail; colors from the page theme tokens.
  *
  * Sizes:
- *   < 900px      compact 48px circles, icon only (next sits left of the menu button)
+ *   < 900px      compact 48px circles, icon only
  *   900–1599px   compact 48px circles + tooltip label on hover/focus
  *   ≥ 1600px     full pill with the page name
  * The full pill needs a side margin of 24 + ~142 (widest pill, "← EXPERIENCE") + 8 = ~174px.
@@ -111,16 +111,16 @@
   transform: none;
 }
 
-/* Mobile: icon only, next sits left of the 52px menu button. */
+/* Mobile: icon only. */
 @media (max-width: 899px) {
   .parrow {
-    bottom: 22px; /* vertically centered with the 52px menu button at bottom: 20px */
+    bottom: 20px;
   }
   .parrow--prev {
     left: 20px;
   }
   .parrow--next {
-    right: calc(20px + 52px + 12px);
+    right: 20px;
   }
   .parrow__name {
     display: none;
