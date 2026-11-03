@@ -37,7 +37,6 @@ export function Layout() {
   return (
     <div className="pf" id="topo" data-theme={theme}>
       <div className="sentinel sentinel--top" data-sentinel="top" aria-hidden="true" />
-      <div className="sentinel sentinel--fold" data-sentinel="fold" aria-hidden="true" />
       <ScrollManager />
       <SkipLink />
       <Header

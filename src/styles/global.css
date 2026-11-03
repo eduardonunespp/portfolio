@@ -30,9 +30,6 @@ html {
 .sentinel--top {
   top: 0;
 }
-.sentinel--fold {
-  top: 100vh;
-}
 
 .pf {
   position: relative;

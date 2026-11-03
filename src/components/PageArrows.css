@@ -1,43 +1,25 @@
 /*
- * PageArrows — previous / next page controls in the bottom corners.
- * Same surface as the floating rail; colors from the page theme tokens.
- *
- * Sizes:
- *   < 900px      compact 48px circles, icon only
- *   900–1599px   compact 48px circles + tooltip label on hover/focus
- *   ≥ 1600px     full pill with the page name
- * The full pill needs a side margin of 24 + ~142 (widest pill, "← EXPERIENCE") + 8 = ~174px.
- * Margin = (100vw − --container 1280px) / 2 + --gutter 32px ≥ 174px  ⇒  100vw ≥ ~1564px → 1600px.
+ * PageArrows — previous / next page buttons on the left / right viewport edges,
+ * vertically centred. Same surface as the header's scrolled state; theme tokens for colors.
  */
 .parrow {
   position: fixed;
-  bottom: 24px;
+  top: 50%;
   z-index: 40;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  width: 48px;
-  height: 48px;
-  padding: 0;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: 50%;
   background: color-mix(in srgb, var(--paper) 90%, transparent);
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
   color: var(--ink);
-  font-family: var(--font-mono);
-  font-size: 12px;
-  text-transform: uppercase;
   text-decoration: none;
-  white-space: nowrap;
-  /* hidden state + exit (200ms) */
-  opacity: 0;
-  transform: translateY(16px);
-  pointer-events: none;
+  transform: translateY(-50%);
+  animation: parrow-in 400ms var(--ease-out) both;
   transition:
-    opacity 200ms var(--ease-out),
-    transform 200ms var(--ease-out),
     background-color 0.2s,
     color 0.2s;
 }
@@ -48,16 +30,11 @@
   right: 24px;
 }
 
-/* enter (400ms) */
-.parrows[data-visible='true'] .parrow {
-  opacity: 1;
-  transform: none;
-  pointer-events: auto;
-  transition:
-    opacity 400ms var(--ease-out),
-    transform 400ms var(--ease-out),
-    background-color 0.2s,
-    color 0.2s;
+/* Fade in on mount (opacity only, so it is also the reduced-motion behaviour). */
+@keyframes parrow-in {
+  from {
+    opacity: 0;
+  }
 }
 
 .parrow:hover,
@@ -65,25 +42,28 @@
   background: var(--ink);
   color: var(--paper);
 }
+/* Keep the circle (and a round focus ring) over the global 4px focus radius. */
+.pf a.parrow:focus-visible {
+  border-radius: 50%;
+}
 
 .parrow__icon {
-  flex: none;
   display: block;
   transition: transform 250ms var(--ease-out);
 }
 .parrow--prev:hover .parrow__icon,
 .parrow--prev:focus-visible .parrow__icon {
-  transform: translateX(-4px);
+  transform: translateX(-3px);
 }
 .parrow--next:hover .parrow__icon,
 .parrow--next:focus-visible .parrow__icon {
-  transform: translateX(4px);
+  transform: translateX(3px);
 }
 
-/* Compact (default): the name is a small tooltip above the circle, shown on hover/focus. */
+/* Tooltip label: right of '<', left of '>'. */
 .parrow__name {
   position: absolute;
-  bottom: calc(100% + 8px);
+  top: 50%;
   padding: 4px 8px;
   border: 1px solid var(--line);
   border-radius: 6px;
@@ -91,78 +71,55 @@
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
   color: var(--ink);
+  font-family: var(--font-mono);
   font-size: 11px;
+  line-height: 1.2;
+  text-transform: uppercase;
+  white-space: nowrap;
   opacity: 0;
-  transform: translateY(4px);
   pointer-events: none;
   transition:
     opacity 0.2s var(--ease-out),
     transform 0.2s var(--ease-out);
 }
 .parrow--prev .parrow__name {
-  left: 0;
+  left: calc(100% + 10px);
+  transform: translate(-4px, -50%);
 }
 .parrow--next .parrow__name {
-  right: 0;
+  right: calc(100% + 10px);
+  transform: translate(4px, -50%);
 }
 .parrow:hover .parrow__name,
 .parrow:focus-visible .parrow__name {
   opacity: 1;
-  transform: none;
+  transform: translate(0, -50%);
 }
 
-/* Mobile: icon only. */
+/* Mobile: smaller circles closer to the edges. */
 @media (max-width: 899px) {
   .parrow {
-    bottom: 20px;
+    width: 44px;
+    height: 44px;
   }
   .parrow--prev {
-    left: 20px;
+    left: 12px;
   }
   .parrow--next {
-    right: 20px;
-  }
-  .parrow__name {
-    display: none;
-  }
-}
-
-/* Wide screens: full pill ('← HOME', 'SKILLS →'). */
-@media (min-width: 1600px) {
-  .parrow {
-    width: auto;
-    height: 52px;
-  }
-  .parrow--prev {
-    padding: 0 20px 0 16px;
-  }
-  .parrow--next {
-    padding: 0 16px 0 20px;
-  }
-  .parrow__name {
-    position: static;
-    padding: 0;
-    border: 0;
-    background: none;
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-    color: inherit;
-    font-size: inherit;
-    opacity: 1;
-    transform: none;
-    transition: none;
+    right: 12px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .parrow,
-  .parrows[data-visible='true'] .parrow,
   .parrow__icon,
-  .parrow__name,
   .parrow:hover .parrow__icon,
-  .parrow:focus-visible .parrow__icon,
+  .parrow:focus-visible .parrow__icon {
+    transform: none !important;
+  }
+  .parrow--prev .parrow__name,
+  .parrow--next .parrow__name,
   .parrow:hover .parrow__name,
   .parrow:focus-visible .parrow__name {
-    transform: none !important;
+    transform: translateY(-50%) !important;
   }
 }

@@ -1,7 +1,7 @@
 import type { RefObject } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { site } from '../config/site'
-import { useScrolledPast } from '../hooks/useIntersecting'
+import { useScrolledPast } from '../hooks/useScrolledPast'
 import { useI18n } from '../i18n/useI18n'
 import { navOrder, paths } from '../paths'
 import { LangToggle } from './LangToggle'

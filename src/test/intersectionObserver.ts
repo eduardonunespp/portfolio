@@ -54,5 +54,3 @@ export function setInView(selector: string, isIntersecting: boolean, top = isInt
 export const scrollPast = (selector: string, past = true) => setInView(selector, !past, past ? -100 : 0)
 
 export const scrollPastTop = (past = true) => scrollPast('[data-sentinel="top"]', past)
-export const scrollPastFold = (past = true) => scrollPast('[data-sentinel="fold"]', past)
-export const setFooterInView = (inView: boolean) => setInView('footer.site-footer', inView)
