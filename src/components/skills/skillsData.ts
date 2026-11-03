@@ -1,4 +1,5 @@
 import type { AiBadgeId, AiCardId, EngineeringAreaId } from '../../i18n/en/skills'
+import type { TechIconKey } from './techIcons'
 
 export interface TechBadge {
   label: string
@@ -6,6 +7,7 @@ export interface TechBadge {
   title?: string
   /** Light (inverted) badge — the primary technology of the group. */
   primary?: boolean
+  icon?: TechIconKey
 }
 
 export interface EngineeringArea {
@@ -23,14 +25,33 @@ export const engineeringAreas: EngineeringArea[] = [
   {
     id: 'frontend',
     tech: [
-      { label: 'Angular', title: 'Angular', primary: true },
-      { label: 'React', title: 'React', primary: true },
-      { label: 'TS' },
+      { label: 'Angular', title: 'Angular', primary: true, icon: 'angular' },
+      { label: 'React', title: 'React', primary: true, icon: 'react' },
+      { label: 'TS', icon: 'typescript' },
     ],
   },
-  { id: 'backend', tech: [{ label: '.NET', primary: true }, { label: 'Java' }, { label: 'Spring' }] },
-  { id: 'databases', tech: [{ label: 'SQL' }, { label: 'EF' }] },
-  { id: 'stateData', tech: [{ label: 'RxJs' }, { label: 'Query' }] },
+  {
+    id: 'backend',
+    tech: [
+      { label: '.NET', primary: true, icon: 'dotnet' },
+      { label: 'Java', icon: 'java' },
+      { label: 'Spring', icon: 'spring' },
+    ],
+  },
+  {
+    id: 'databases',
+    tech: [
+      { label: 'SQL', icon: 'sqlServer' },
+      { label: 'EF', icon: 'entityFramework' },
+    ],
+  },
+  {
+    id: 'stateData',
+    tech: [
+      { label: 'RxJs', icon: 'rxjs' },
+      { label: 'Query', icon: 'reactQuery' },
+    ],
+  },
   { id: 'uiStyling' },
   { id: 'architecture' },
   { id: 'quality' },

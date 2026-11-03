@@ -1,5 +1,7 @@
 import type { EngineeringAreaCopy } from '../../i18n/en/skills'
 import { pad2, type EngineeringArea } from './skillsData'
+import { pillIcons } from './techIcons'
+import { TechIconSvg } from './TechIconSvg'
 
 interface SkillCardProps {
   area: EngineeringArea
@@ -27,6 +29,7 @@ export function SkillCard({ area, copy, index, techAriaLabel }: SkillCardProps) 
                 title={tech.title}
                 className={tech.primary ? 'skill__badge skill__badge--primary' : 'skill__badge'}
               >
+                {tech.icon && <TechIconSvg icon={tech.icon} />}
                 {tech.label}
               </li>
             ))}
@@ -49,9 +52,15 @@ export function SkillCard({ area, copy, index, techAriaLabel }: SkillCardProps) 
       </div>
       {copy.skills && (
         <ul className="skills-pills">
-          {copy.skills.map((skill) => (
-            <li key={skill}>{skill}</li>
-          ))}
+          {copy.skills.map((skill) => {
+            const icon = pillIcons[skill]
+            return (
+              <li key={skill} className={icon ? 'has-icon' : undefined}>
+                {icon && <TechIconSvg icon={icon} />}
+                {skill}
+              </li>
+            )
+          })}
         </ul>
       )}
       <p className="skill__text">{copy.description}</p>
