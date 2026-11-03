@@ -1,7 +1,8 @@
 import { screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { renderApp } from '../../test/renderApp'
-import { techIcons } from './techIcons'
+import { engineeringAreas } from './skillsData'
+import { pillIcons, techIconColor, techIcons, type TechIconKey, type TechSurface } from './techIcons'
 
 const mappedBadges = ['Angular', 'React', 'TS', '.NET', 'Java', 'Spring', 'SQL', 'EF', 'RxJs', 'Query']
 const mappedPills = ['Angular Material', 'Bootstrap', 'Nx Workspace']
@@ -51,6 +52,45 @@ describe('Skills technology icons', () => {
     expect(itemByText('Testes unitários').querySelector('svg')).toBeNull()
   })
 
+  // Expected fill per badge/pill background (light = #F5F5F5 primary badge, dark = #222 badge or pill on card).
+  const expectedFill: [string, string][] = [
+    ['Angular', '#DD0031'],
+    ['React', '#087EA4'],
+    ['TS', '#3178C6'],
+    ['.NET', '#512BD4'],
+    ['Java', '#ED8B00'],
+    ['Spring', '#6DB33F'],
+    ['SQL', '#CC2927'],
+    ['EF', '#9B7CF5'],
+    ['RxJs', '#B7178C'],
+    ['Query', '#FF4154'],
+    ['Angular Material', '#FFA726'],
+    ['Bootstrap', '#7952B3'],
+    ['Nx Workspace', '#FFFFFF'],
+  ]
+
+  it.each(expectedFill)('fills %s with its brand colour for its background (%s)', (label, fill) => {
+    renderApp('/skills')
+    const svg = itemByText(label).querySelector('svg')!
+    expect(svg.getAttribute('fill')?.toUpperCase()).toBe(fill)
+    expect(svg).not.toHaveClass('tech-icon--brand')
+    expect(svg.getAttribute('style')).toBeNull()
+  })
+
+  it('keeps every icon at least ~2:1 against the background it is rendered on', () => {
+    const bg: Record<TechSurface, string> = { light: '#F5F5F5', dark: '#222222' }
+    const usages: [TechIconKey, TechSurface][] = [
+      ...engineeringAreas.flatMap((area) =>
+        (area.tech ?? []).flatMap((t) => (t.icon ? [[t.icon, t.primary ? 'light' : 'dark'] as [TechIconKey, TechSurface]] : [])),
+      ),
+      ...Object.values(pillIcons).map((key) => [key, 'dark'] as [TechIconKey, TechSurface]),
+    ]
+    expect(usages).toHaveLength(Object.keys(techIcons).length)
+    for (const [key, surface] of usages) {
+      expect(contrast(techIconColor(key, surface), bg[surface]), `${key} on ${surface}`).toBeGreaterThanOrEqual(2)
+    }
+  })
+
   it('has path data for every mapped icon', () => {
     for (const icon of Object.values(techIcons)) {
       expect(icon.path.length).toBeGreaterThan(20)
@@ -58,3 +98,16 @@ describe('Skills technology icons', () => {
     }
   })
 })
+
+function luminance(hex: string): number {
+  const [r, g, b] = [1, 3, 5].map((i) => {
+    const v = parseInt(hex.slice(i, i + 2), 16) / 255
+    return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4
+  })
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b
+}
+
+function contrast(a: string, b: string): number {
+  const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x)
+  return (hi + 0.05) / (lo + 0.05)
+}
