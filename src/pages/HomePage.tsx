@@ -124,7 +124,16 @@ export default function HomePage() {
             <li key={p.id}>
               <Link className="home-work" to={paths.projects}>
                 <span className="home-work__media">
-                  <img src={p.img} alt={p.alt[lang]} width={600} height={450} loading="lazy" decoding="async" />
+                  <img
+                    src={p.img}
+                    srcSet={p.srcSet}
+                    sizes="(min-width: 900px) 46vw, 100vw"
+                    alt={p.alt[lang]}
+                    width={p.imgWidth}
+                    height={p.imgHeight}
+                    loading="lazy"
+                    decoding="async"
+                  />
                 </span>
                 <span className="home-work__meta">
                   <span>
