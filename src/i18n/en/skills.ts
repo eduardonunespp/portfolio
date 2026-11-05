@@ -11,7 +11,7 @@ export interface AiCardCopy {
 export interface EngineeringAreaCopy {
   title: string
   description: string
-  /** Pill list, only for the areas shown as pills (UI, architecture, quality, people). */
+  /** Pill list: the whole content of pill cards, or extra pills under the badges (Cloud & DevOps). */
   skills?: string[]
 }
 
@@ -26,6 +26,8 @@ export type EngineeringAreaId =
   | 'architecture'
   | 'quality'
   | 'people'
+  | 'cloudDevops'
+  | 'integrations'
 
 export interface SkillsDict {
   eyebrow: string
@@ -90,15 +92,15 @@ export const skills: SkillsDict = {
     areas: {
       frontend: {
         title: 'Front-end',
-        description: 'Scalable, performant and maintainable interfaces, with TypeScript end to end.',
+        description: 'Scalable, performant and maintainable interfaces in Angular 20 and React, with TypeScript end to end.',
       },
       backend: {
         title: 'Back-end',
-        description: 'Secure APIs and robust business rules with ASP.NET Core, Java 17 and Spring Boot.',
+        description: 'Secure APIs and robust business rules with ASP.NET Core, Java 17/Spring Boot and Python/FastAPI.',
       },
       databases: {
         title: 'Databases',
-        description: 'Data modeling and access with SQL Server and Entity Framework.',
+        description: 'Data modeling and access with SQL Server, Entity Framework and multi-schema MySQL (one schema per tenant).',
       },
       stateData: {
         title: 'Front-end state & data',
@@ -107,7 +109,7 @@ export const skills: SkillsDict = {
       uiStyling: {
         title: 'UI & styling',
         description: 'Consistent components and responsive layouts.',
-        skills: ['Angular Material', 'Bootstrap', 'Metronic'],
+        skills: ['Angular Material', 'PrimeNG', 'Bootstrap', 'Metronic'],
       },
       architecture: {
         title: 'Architecture',
@@ -123,6 +125,25 @@ export const skills: SkillsDict = {
         title: 'People & collaboration',
         description: 'Led the front-end team at ALED and mentored new team members during my internship.',
         skills: ['Front-end leadership', 'Mentoring', 'Cross-team communication'],
+      },
+      cloudDevops: {
+        title: 'Cloud & DevOps',
+        description:
+          'Containerised services on AWS ECS Fargate, serverless Lambda jobs and S3 storage, shipped through GitLab CI/CD.',
+        skills: ['ECS Fargate', 'Lambda', 'S3', 'CI/CD pipelines'],
+      },
+      integrations: {
+        title: 'Integrations & APIs',
+        description: 'Third-party travel and messaging providers wired into multi-tenant products.',
+        skills: [
+          'WhatsApp (Evolution API, Cloud API)',
+          'Chatwoot',
+          'Amadeus GDS',
+          'NDC',
+          'SOAP/XML',
+          'Multi-tenant SaaS',
+          'RBAC',
+        ],
       },
     },
   },

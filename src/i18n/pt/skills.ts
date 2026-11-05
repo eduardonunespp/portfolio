@@ -43,15 +43,15 @@ export const skills: SkillsDict = {
     areas: {
       frontend: {
         title: 'Front-end',
-        description: 'Interfaces escaláveis, performáticas e fáceis de manter, com TypeScript de ponta a ponta.',
+        description: 'Interfaces escaláveis, performáticas e fáceis de manter em Angular 20 e React, com TypeScript de ponta a ponta.',
       },
       backend: {
         title: 'Back-end',
-        description: 'APIs seguras e regras de negócio robustas com ASP.NET Core, Java 17 e Spring Boot.',
+        description: 'APIs seguras e regras de negócio robustas com ASP.NET Core, Java 17/Spring Boot e Python/FastAPI.',
       },
       databases: {
         title: 'Bancos de dados',
-        description: 'Modelagem e acesso a dados com SQL Server e Entity Framework.',
+        description: 'Modelagem e acesso a dados com SQL Server, Entity Framework e MySQL multi-schema (um schema por tenant).',
       },
       stateData: {
         title: 'Estado e dados no front-end',
@@ -60,7 +60,7 @@ export const skills: SkillsDict = {
       uiStyling: {
         title: 'UI e estilização',
         description: 'Componentes consistentes e layouts responsivos.',
-        skills: ['Angular Material', 'Bootstrap', 'Metronic'],
+        skills: ['Angular Material', 'PrimeNG', 'Bootstrap', 'Metronic'],
       },
       architecture: {
         title: 'Arquitetura',
@@ -76,6 +76,25 @@ export const skills: SkillsDict = {
         title: 'Pessoas e colaboração',
         description: 'Liderei a equipe de front-end na ALED e fui mentor de novos integrantes durante o estágio.',
         skills: ['Liderança de front-end', 'Mentoria', 'Comunicação entre equipes'],
+      },
+      cloudDevops: {
+        title: 'Cloud & DevOps',
+        description:
+          'Serviços em contêineres no AWS ECS Fargate, jobs serverless com Lambda e armazenamento no S3, entregues via GitLab CI/CD.',
+        skills: ['ECS Fargate', 'Lambda', 'S3', 'Pipelines de CI/CD'],
+      },
+      integrations: {
+        title: 'Integrações & APIs',
+        description: 'Fornecedores de viagem e serviços de mensageria integrados a produtos multi-tenant.',
+        skills: [
+          'WhatsApp (Evolution API, Cloud API)',
+          'Chatwoot',
+          'Amadeus GDS',
+          'NDC',
+          'SOAP/XML',
+          'SaaS multi-tenant',
+          'RBAC',
+        ],
       },
     },
   },

@@ -6,14 +6,22 @@
 import {
   siAngular,
   siBootstrap,
+  siChatwoot,
   siDotnet,
+  siFastapi,
+  siGitlab,
+  siMysql,
   siNx,
+  siPrimeng,
+  siPython,
   siReact,
   siReactivex,
   siReactquery,
   siSpring,
   siTypescript,
+  siWhatsapp,
 } from 'simple-icons'
+import awsSvg from '../../assets/tech/amazonwebservices.svg?raw'
 import angularMaterialSvg from '../../assets/tech/angularmaterial.svg?raw'
 import entityFrameworkSvg from '../../assets/tech/entityframeworkcore.svg?raw'
 import javaSvg from '../../assets/tech/java.svg?raw'
@@ -33,6 +41,14 @@ export type TechIconKey =
   | 'angularMaterial'
   | 'bootstrap'
   | 'nx'
+  | 'python'
+  | 'fastapi'
+  | 'mysql'
+  | 'aws'
+  | 'gitlab'
+  | 'primeng'
+  | 'whatsapp'
+  | 'chatwoot'
 
 /** Background the icon sits on: light = #F5F5F5 primary badge; dark = #222 badge or pill on the #131313/#171717 card. */
 export type TechSurface = 'light' | 'dark'
@@ -82,6 +98,14 @@ export const techIcons: Record<TechIconKey, TechIcon> = {
   angularMaterial: fromDevicon(angularMaterialSvg, 'Angular Material', { brandColor: '#FFA726' }), // 9.2:1 on pill
   bootstrap: fromSimpleIcons(siBootstrap, 'Bootstrap'), // #7952B3 3.1:1 on pill
   nx: fromSimpleIcons(siNx, 'Nx', { onDark: '#FFFFFF' }), // #143055 1.4:1 on dark → official reversed (white) logo
+  python: fromSimpleIcons(siPython, 'Python'), // #3776AB 3.3:1 on dark
+  fastapi: fromSimpleIcons(siFastapi, 'FastAPI'), // #009688 4.3:1 on dark
+  mysql: fromSimpleIcons(siMysql, 'MySQL'), // #4479A1 3.4:1 on dark
+  aws: fromDevicon(awsSvg, 'Amazon Web Services', { brandColor: '#FF9900' }), // 7.4:1 on dark
+  gitlab: fromSimpleIcons(siGitlab, 'GitLab'), // #FC6D26 5.6:1 on dark
+  primeng: fromSimpleIcons(siPrimeng, 'PrimeNG'), // #DD0031 3.1:1 on pill
+  whatsapp: fromSimpleIcons(siWhatsapp, 'WhatsApp'), // #25D366 8.0:1 on pill
+  chatwoot: fromSimpleIcons(siChatwoot, 'Chatwoot'), // #1F93FF 5.1:1 on pill
 }
 
 /** Fill for an icon on a given surface. */
@@ -95,4 +119,7 @@ export const pillIcons: Record<string, TechIconKey> = {
   'Angular Material': 'angularMaterial',
   Bootstrap: 'bootstrap',
   'Nx Workspace': 'nx',
+  PrimeNG: 'primeng',
+  'WhatsApp (Evolution API, Cloud API)': 'whatsapp',
+  Chatwoot: 'chatwoot',
 }

@@ -10,7 +10,23 @@ interface SkillCardProps {
   techAriaLabel: string
 }
 
-/** Dark engineering card: tech-badge layout (with `area.tech`) or pill layout. */
+function SkillPills({ skills }: { skills: string[] }) {
+  return (
+    <ul className="skills-pills">
+      {skills.map((skill) => {
+        const icon = pillIcons[skill]
+        return (
+          <li key={skill} className={icon ? 'has-icon' : undefined}>
+            {icon && <TechIconSvg icon={icon} surface="dark" size={22} />}
+            {skill}
+          </li>
+        )
+      })}
+    </ul>
+  )
+}
+
+/** Dark engineering card: tech-badge layout (with `area.tech`, optionally plus pills) or pill layout. */
 export function SkillCard({ area, copy, index, techAriaLabel }: SkillCardProps) {
   const num = (
     <span aria-hidden="true" className="skill__num">
@@ -36,10 +52,18 @@ export function SkillCard({ area, copy, index, techAriaLabel }: SkillCardProps) 
           </ul>
           {num}
         </div>
-        <div>
-          <h3 className="skill__title skill__title--spaced">{copy.title}</h3>
-          <p className="skill__text">{copy.description}</p>
-        </div>
+        {copy.skills ? (
+          <div className="skill__body">
+            <h3 className="skill__title">{copy.title}</h3>
+            <SkillPills skills={copy.skills} />
+            <p className="skill__text">{copy.description}</p>
+          </div>
+        ) : (
+          <div>
+            <h3 className="skill__title skill__title--spaced">{copy.title}</h3>
+            <p className="skill__text">{copy.description}</p>
+          </div>
+        )}
       </article>
     )
   }
@@ -50,19 +74,7 @@ export function SkillCard({ area, copy, index, techAriaLabel }: SkillCardProps) 
         <h3 className="skill__title">{copy.title}</h3>
         {num}
       </div>
-      {copy.skills && (
-        <ul className="skills-pills">
-          {copy.skills.map((skill) => {
-            const icon = pillIcons[skill]
-            return (
-              <li key={skill} className={icon ? 'has-icon' : undefined}>
-                {icon && <TechIconSvg icon={icon} surface="dark" size={22} />}
-                {skill}
-              </li>
-            )
-          })}
-        </ul>
-      )}
+      {copy.skills && <SkillPills skills={copy.skills} />}
       <p className="skill__text">{copy.description}</p>
     </article>
   )

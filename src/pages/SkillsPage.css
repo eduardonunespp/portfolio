@@ -167,10 +167,10 @@
   margin-bottom: 12px;
 }
 /* Three columns are guaranteed from 1100px (3 × 320 + gaps + gutters): group the cards
-   01–03 | 04–06 | 07–08 so the shorter column sits on the right, as in the design. */
+   01–03 | 04–07 | 08–10, the most even split of the ten cards in reading order. */
 @media (min-width: 1100px) {
   .skills-eng__list > li:nth-child(4),
-  .skills-eng__list > li:nth-child(7) {
+  .skills-eng__list > li:nth-child(8) {
     break-before: column;
   }
 }
@@ -241,6 +241,12 @@
 }
 .skill__title--spaced {
   margin-bottom: 6px;
+}
+/* Badge card that also lists pills (Cloud & DevOps): title · pills · text, as in the pill cards. */
+.skill__body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 }
 .skill__text {
   margin: 0;
