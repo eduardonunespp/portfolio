@@ -2,11 +2,7 @@
 export const projects = {
   eyebrow: 'Projects',
   title: 'From ERPs to marketplaces, built end to end.',
-  filters: {
-    ariaLabel: 'Filter by technology',
-    all: 'All',
-  },
-  /** Live count under the filters, e.g. "08 projects". */
+  /** Count under the title rule, e.g. "02 projects". */
   count: (padded: string, n: number) => `${padded} ${n === 1 ? 'project' : 'projects'}`,
   techLabel: 'Technologies: ',
 }

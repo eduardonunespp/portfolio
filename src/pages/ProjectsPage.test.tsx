@@ -1,73 +1,52 @@
 import { screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { filterProjects, projects } from '../data/projects'
+import { projects } from '../data/projects'
 import { renderApp } from '../test/renderApp'
 
-const expected: [label: string, count: number, countLabel: string][] = [
-  ['All', 8, '08 projects'],
-  ['React', 2, '02 projects'],
-  ['Angular', 1, '01 project'],
-  ['.NET', 2, '02 projects'],
-  ['Java', 1, '01 project'],
-]
-
-function grid() {
-  return screen.getAllByRole('list').find((l) => l.classList.contains('projects-grid'))!
+function list() {
+  return screen.getAllByRole('list').find((l) => l.classList.contains('projects-list'))!
 }
 
 describe('Projects page', () => {
-  it('renders the intro and all 8 projects by default', () => {
+  it('renders exactly SysLed and SysRa, in order and numbered 01–02', () => {
     renderApp('/projects')
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('From ERPs to marketplaces, built end to end.')
-    expect(within(grid()).getAllByRole('article')).toHaveLength(8)
-    expect(screen.getByRole('button', { name: 'All' })).toHaveAttribute('aria-pressed', 'true')
-    expect(screen.getByText('08 projects')).toHaveAttribute('aria-live', 'polite')
+    expect(projects.map((p) => p.id)).toEqual(['sysled', 'sysra'])
+    const titles = within(list()).getAllByRole('heading', { level: 2 }).map((h) => h.textContent)
+    expect(titles).toEqual(['01SysLed', '02SysRa'])
+    expect(screen.getByText('02 projects')).toBeInTheDocument()
   })
 
-  it.each(expected)('filter "%s" shows %i project(s) and updates the live count', async (label, count, countLabel) => {
-    const user = userEvent.setup()
+  it('has no technology filter and no outbound links in the project list', () => {
     renderApp('/projects')
-    const group = screen.getByRole('group', { name: 'Filter by technology' })
+    expect(screen.queryByRole('group', { name: /Filter by technology/ })).not.toBeInTheDocument()
+    expect(within(list()).queryAllByRole('link')).toHaveLength(0)
+    expect(screen.queryByText(/^Visit/)).not.toBeInTheDocument()
+  })
 
-    await user.click(within(group).getByRole('button', { name: label }))
-
-    expect(within(grid()).getAllByRole('article')).toHaveLength(count)
-    expect(screen.getByText(countLabel)).toBeInTheDocument()
-    for (const button of within(group).getAllByRole('button')) {
-      expect(button).toHaveAttribute('aria-pressed', String(button.textContent === label))
+  it('shows each screenshot in a browser frame with alt text and a responsive srcset', () => {
+    renderApp('/projects')
+    const articles = within(list()).getAllByRole('article')
+    expect(articles).toHaveLength(2)
+    for (const article of articles) {
+      expect(article.querySelector('.work__frame > .work__bar[aria-hidden="true"]')).not.toBeNull()
     }
-  })
-
-  it('keeps design order and numbering when filtering', async () => {
-    const user = userEvent.setup()
-    renderApp('/projects')
-    await user.click(screen.getByRole('button', { name: '.NET' }))
-    const titles = within(grid()).getAllByRole('heading', { level: 2 }).map((h) => h.textContent)
-    expect(titles).toEqual(['02SysRa', '03Peça Boa'])
-  })
-
-  it('shows the visit link only for projects with hasLink', () => {
-    renderApp('/projects')
-    expect(screen.getByRole('link', { name: 'Visit SysLed' })).toHaveAttribute('href', '#')
-    const pecaBoa = within(grid()).getAllByRole('article')[2]
-    expect(within(pecaBoa).queryByRole('link')).not.toBeInTheDocument()
+    const sysled = screen.getByRole('img', { name: 'SysLed sign-in screen' })
+    expect(sysled).toHaveAttribute('srcset', expect.stringMatching(/1200w, .+ 2400w$/))
+    expect(sysled).toHaveAttribute('sizes', '(min-width: 1000px) 58vw, 100vw')
+    expect(sysled).toHaveAttribute('width', '2400')
+    expect(screen.getByRole('img', { name: 'SysRa landing page' })).toBeInTheDocument()
   })
 
   it('translates the page to pt-BR', async () => {
     const user = userEvent.setup()
     renderApp('/projects')
     await user.click(screen.getByRole('button', { name: 'Ver em português' }))
-    expect(screen.getByRole('group', { name: 'Filtrar por tecnologia' })).toBeInTheDocument()
-    await user.click(screen.getByRole('button', { name: 'Java' }))
-    expect(screen.getByText('01 projeto')).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: 'Visitar SysLed' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('De ERPs a marketplaces, construídos de ponta a ponta.')
+    expect(screen.getByText('02 projetos')).toBeInTheDocument()
+    expect(screen.getByRole('img', { name: 'Tela de login do SysLed' })).toBeInTheDocument()
+    expect(screen.getByRole('img', { name: 'Página inicial do SysRa' })).toBeInTheDocument()
+    expect(screen.getByText('Gestão')).toBeInTheDocument()
     expect(document.title).toBe('Projetos — Carlos Eduardo')
-  })
-})
-
-describe('filterProjects', () => {
-  it('returns every project for All and only matching ones otherwise', () => {
-    expect(filterProjects(projects, 'All')).toHaveLength(projects.length)
-    expect(filterProjects(projects, 'Java').map((p) => p.id)).toEqual(['sysled'])
   })
 })

@@ -30,12 +30,29 @@ npm run dev               # http://localhost:5173
 | ---- | ----- |
 | Email, phone, WhatsApp, GitHub, LinkedIn, CV path, hero photo, contact endpoint | `src/config/site.ts` (single file; bracketed values are design placeholders) |
 | Page copy (EN / pt-BR) | `src/i18n/en/<area>.ts` and `src/i18n/pt/<area>.ts` |
-| Projects (names, descriptions, screenshots, links) | `src/data/projects.ts` |
+| Projects (names, descriptions, screenshots) | `src/data/projects.ts` + `src/assets/projects/` |
 | Colors, fonts, spacing tokens | `src/styles/tokens.css` |
 | Routes and page theme (light/dark, overlay header) | `src/routes.tsx` (+ paths in `src/paths.ts`) |
 
 **CV:** put the PDF in `public/` (e.g. `public/cv.pdf`) and set `cvUrl: '/cv.pdf'` in `site.ts`.
 **Hero photo:** put the image in `public/` and set `heroPhotoUrl`; while it is empty the grey placeholder block from the design is shown.
+
+### Project screenshots
+
+Each project uses two WebP files in `src/assets/projects/`: `<id>.webp` (2400px wide) and `<id>-1200.webp`
+(1200px wide), served with `srcset` so phones get the small file and retina desktops the large one.
+They are shown in a browser frame at **16:9**, cropped from the top (`object-position: top center`).
+
+Source images: **≥ 2400px wide, ~16:9**, PNG. Keep the originals out of the repo and convert with
+[`cwebp`](https://developers.google.com/speed/webp/docs/cwebp) (`brew install webp`):
+
+```sh
+cwebp -q 82 -resize 2400 0 sysled-original.png -o src/assets/projects/sysled.webp
+cwebp -q 82 -resize 1200 0 sysled-original.png -o src/assets/projects/sysled-1200.webp
+```
+
+Replacing a screenshot is a pure file swap at the same paths. If the height changes, update
+`imgWidth` / `imgHeight` in `src/data/projects.ts` (`webpinfo <file>` prints them). Aim for < 250 KB per 2400w file.
 
 ### Contact form
 
