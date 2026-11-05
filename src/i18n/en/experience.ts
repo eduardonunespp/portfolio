@@ -4,7 +4,7 @@
  */
 export interface JobCopy {
   company: string
-  /** e.g. "Full Stack · Contractor" */
+  /** e.g. "Full Stack · Contractor" ("[Role] · [Contract type]" while unknown) */
   role: string
   highlights: string[]
 }
@@ -13,7 +13,11 @@ export interface ExperienceDict {
   eyebrow: string
   title: string
   downloadCv: string
-  jobs: Record<'aled' | 'neoCode' | 'softwareCore', JobCopy>
+  /** End of the current job's period. */
+  present: string
+  /** Shown in place of a month that is not known yet. */
+  monthPlaceholder: string
+  jobs: Record<'metamundi' | 'aled' | 'neoCode' | 'softwareCore', JobCopy>
   skillsPrompt: string
   skillsLink: string
 }
@@ -22,7 +26,19 @@ export const experience: ExperienceDict = {
   eyebrow: 'Experience',
   title: 'From internship to front-end leadership.',
   downloadCv: 'Download full CV',
+  present: 'Present',
+  monthPlaceholder: '[MM.YYYY]',
   jobs: {
+    metamundi: {
+      company: 'MetaMundi',
+      role: '[Role] · [Contract type]',
+      highlights: [
+        'Building CRMundi, a multi-tenant SaaS ERP/CRM for travel agencies, with one isolated MySQL schema per tenant behind a central FastAPI API, plan-gated features and fine-grained RBAC.',
+        "Developed ChatMundi, a dedicated FastAPI service for WhatsApp customer service, integrating Chatwoot (inbox, history, agent assignment) with the Evolution API, designed to extend to Meta's official WhatsApp Cloud API and a per-agency AI service agent.",
+        'Integrated external travel suppliers: Amadeus GDS for flights (evolving toward multi-provider NDC content from low-cost carriers such as GOL/Azul) and Best Buy Travel (SOAP/XML) for hotels.',
+        'Delivered plan-gated satellite modules (customer self-service portal, mileage management, financial audit/reconciliation, Super-Admin for plans/tenants/subscriptions, broadcast WhatsApp messaging) on React, Angular 20/PrimeNG and AWS (ECS Fargate, Lambda, S3) with GitLab CI/CD.',
+      ],
+    },
     aled: {
       company: 'ALED',
       role: 'Full Stack · Contractor',
