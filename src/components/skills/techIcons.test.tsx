@@ -30,6 +30,20 @@ describe('Skills technology icons', () => {
     expect(item).toHaveTextContent(new RegExp(`^${label.replace('.', '\\.')}$`))
   })
 
+  it.each(mappedBadges)('renders the %s badge logo at 28px', (label) => {
+    renderApp('/skills')
+    const svg = itemByText(label).querySelector('svg')!
+    expect(svg).toHaveAttribute('width', '28')
+    expect(svg).toHaveAttribute('height', '28')
+  })
+
+  it.each(mappedPills)('renders the %s pill logo at 22px', (label) => {
+    renderApp('/skills')
+    const svg = itemByText(label).querySelector('svg')!
+    expect(svg).toHaveAttribute('width', '22')
+    expect(svg).toHaveAttribute('height', '22')
+  })
+
   it.each(textOnly)('keeps %s text-only', (label) => {
     renderApp('/skills')
     expect(itemByText(label).querySelector('svg')).toBeNull()

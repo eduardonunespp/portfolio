@@ -3,17 +3,19 @@ import { techIconColor, techIcons, type TechIconKey, type TechSurface } from './
 interface TechIconSvgProps {
   icon: TechIconKey
   surface: TechSurface
+  /** Rendered size in px: 28 on tech badges, 22 on pills. */
+  size: number
 }
 
-/** Decorative 16px logo in brand colour; the label next to it stays the accessible name. */
-export function TechIconSvg({ icon, surface }: TechIconSvgProps) {
+/** Decorative logo in brand colour; the label next to it stays the accessible name. */
+export function TechIconSvg({ icon, surface, size }: TechIconSvgProps) {
   const { viewBox, path } = techIcons[icon]
   return (
     <svg
       className="tech-icon"
       viewBox={viewBox}
-      width="16"
-      height="16"
+      width={size}
+      height={size}
       fill={techIconColor(icon, surface)}
       aria-hidden="true"
       focusable="false"
