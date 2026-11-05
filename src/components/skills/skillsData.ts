@@ -12,7 +12,7 @@ export interface TechBadge {
 
 export interface EngineeringArea {
   id: EngineeringAreaId
-  /** Badge layout (01–04). Areas without tech use the pill layout from the dictionary. */
+  /** Badge layout (01–04, 09). Areas without tech use the pill layout from the dictionary. */
   tech?: TechBadge[]
 }
 
@@ -36,6 +36,8 @@ export const engineeringAreas: EngineeringArea[] = [
       { label: '.NET', primary: true, icon: 'dotnet' },
       { label: 'Java', icon: 'java' },
       { label: 'Spring', icon: 'spring' },
+      { label: 'Python', icon: 'python' },
+      { label: 'FastAPI', icon: 'fastapi' },
     ],
   },
   {
@@ -43,6 +45,7 @@ export const engineeringAreas: EngineeringArea[] = [
     tech: [
       { label: 'SQL', icon: 'sqlServer' },
       { label: 'EF', icon: 'entityFramework' },
+      { label: 'MySQL', icon: 'mysql' },
     ],
   },
   {
@@ -56,6 +59,14 @@ export const engineeringAreas: EngineeringArea[] = [
   { id: 'architecture' },
   { id: 'quality' },
   { id: 'people' },
+  {
+    id: 'cloudDevops',
+    tech: [
+      { label: 'AWS', icon: 'aws' },
+      { label: 'GitLab', icon: 'gitlab' },
+    ],
+  },
+  { id: 'integrations' },
 ]
 
 /** Front-end, back-end and databases. */

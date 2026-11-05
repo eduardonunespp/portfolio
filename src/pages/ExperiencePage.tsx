@@ -28,7 +28,13 @@ export default function ExperiencePage() {
         />
         <ol className="experience-list">
           {jobs.map((job) => (
-            <ExperienceItem key={job.id} job={job} copy={copy.jobs[job.id]} />
+            <ExperienceItem
+              key={job.id}
+              job={job}
+              copy={copy.jobs[job.id]}
+              present={copy.present}
+              monthPlaceholder={copy.monthPlaceholder}
+            />
           ))}
         </ol>
         <p className="experience-page__next">

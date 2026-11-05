@@ -4,9 +4,15 @@ import { renderApp } from '../../test/renderApp'
 import { engineeringAreas } from './skillsData'
 import { pillIcons, techIconColor, techIcons, type TechIconKey, type TechSurface } from './techIcons'
 
-const mappedBadges = ['Angular', 'React', 'TS', '.NET', 'Java', 'Spring', 'SQL', 'EF', 'RxJs', 'Query']
-const mappedPills = ['Angular Material', 'Bootstrap', 'Nx Workspace']
-const textOnly = ['Metronic', 'Design patterns', 'Scalable architecture', 'Performance optimization', 'Code review', 'Mentoring']
+const mappedBadges = [
+  'Angular', 'React', 'TS', '.NET', 'Java', 'Spring', 'Python', 'FastAPI',
+  'SQL', 'EF', 'MySQL', 'RxJs', 'Query', 'AWS', 'GitLab',
+]
+const mappedPills = ['Angular Material', 'PrimeNG', 'Bootstrap', 'Nx Workspace', 'WhatsApp (Evolution API, Cloud API)', 'Chatwoot']
+const textOnly = [
+  'Metronic', 'Design patterns', 'Scalable architecture', 'Performance optimization', 'Code review', 'Mentoring',
+  'ECS Fargate', 'Lambda', 'S3', 'CI/CD pipelines', 'Amadeus GDS', 'NDC', 'SOAP/XML', 'Multi-tenant SaaS', 'RBAC',
+]
 
 function engineering() {
   return screen.getByRole('region', { name: /Engineering|Engenharia/ })
@@ -27,7 +33,7 @@ describe('Skills technology icons', () => {
     expect(svg).toHaveAttribute('focusable', 'false')
     expect(svg?.querySelector('path')?.getAttribute('d')).toBeTruthy()
     // The label alone stays the accessible text.
-    expect(item).toHaveTextContent(new RegExp(`^${label.replace('.', '\\.')}$`))
+    expect(item.textContent).toBe(label)
   })
 
   it.each(mappedBadges)('renders the %s badge logo at 28px', (label) => {
@@ -74,6 +80,14 @@ describe('Skills technology icons', () => {
     ['.NET', '#512BD4'],
     ['Java', '#ED8B00'],
     ['Spring', '#6DB33F'],
+    ['Python', '#3776AB'],
+    ['FastAPI', '#009688'],
+    ['MySQL', '#4479A1'],
+    ['AWS', '#FF9900'],
+    ['GitLab', '#FC6D26'],
+    ['PrimeNG', '#DD0031'],
+    ['WhatsApp (Evolution API, Cloud API)', '#25D366'],
+    ['Chatwoot', '#1F93FF'],
     ['SQL', '#CC2927'],
     ['EF', '#9B7CF5'],
     ['RxJs', '#B7178C'],
@@ -102,6 +116,13 @@ describe('Skills technology icons', () => {
     expect(usages).toHaveLength(Object.keys(techIcons).length)
     for (const [key, surface] of usages) {
       expect(contrast(techIconColor(key, surface), bg[surface]), `${key} on ${surface}`).toBeGreaterThanOrEqual(2)
+    }
+  })
+
+  it('keeps the CRMundi-stack icons at 3:1 or more on their background', () => {
+    const newIcons: TechIconKey[] = ['python', 'fastapi', 'mysql', 'aws', 'gitlab', 'primeng', 'whatsapp', 'chatwoot']
+    for (const key of newIcons) {
+      expect(contrast(techIconColor(key, 'dark'), '#222222'), key).toBeGreaterThanOrEqual(3)
     }
   })
 

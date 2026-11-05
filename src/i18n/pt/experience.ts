@@ -5,7 +5,19 @@ export const experience: ExperienceDict = {
   eyebrow: 'Experiência',
   title: 'Do estágio à liderança de front-end.',
   downloadCv: 'Baixar currículo completo',
+  present: 'Atual',
+  monthPlaceholder: '[MM.YYYY]',
   jobs: {
+    metamundi: {
+      company: 'MetaMundi',
+      role: '[Cargo] · [Tipo de contrato]',
+      highlights: [
+        'Desenvolvo o CRMundi, um ERP/CRM SaaS multi-tenant para agências de viagem, com um schema MySQL isolado por tenant atrás de uma API central em FastAPI, recursos liberados por plano e RBAC granular.',
+        'Desenvolvi o ChatMundi, um serviço FastAPI dedicado ao atendimento via WhatsApp, integrando o Chatwoot (caixa de entrada, histórico, atribuição de atendentes) à Evolution API, projetado para evoluir para a WhatsApp Cloud API oficial da Meta e para um agente de atendimento com IA por agência.',
+        'Integrei fornecedores externos de viagem: Amadeus GDS para voos (evoluindo para conteúdo NDC de múltiplos provedores, de companhias low-cost como GOL e Azul) e Best Buy Travel (SOAP/XML) para hotéis.',
+        'Entreguei módulos satélites liberados por plano (portal de autoatendimento do cliente, gestão de milhas, auditoria e conciliação financeira, Super-Admin de planos/tenants/assinaturas, disparo de mensagens em massa no WhatsApp) com React, Angular 20/PrimeNG e AWS (ECS Fargate, Lambda, S3), com CI/CD no GitLab.',
+      ],
+    },
     aled: {
       company: 'ALED',
       role: 'Full Stack · Prestador de serviços',
