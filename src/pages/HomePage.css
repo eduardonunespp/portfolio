@@ -258,9 +258,23 @@
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
   gap: 56px 40px;
 }
+/* Featured project: full-width card above the staggered pairs. */
+.home-works__item--wide {
+  grid-column: 1 / -1;
+}
 @media (min-width: 900px) {
   .home-works__list > li:nth-child(even) {
     margin-top: 120px;
+  }
+  /* After a wide card, the pairs shift by one: stagger the right-hand card of each pair. */
+  .home-works__item--wide ~ li:nth-child(even) {
+    margin-top: 0;
+  }
+  .home-works__item--wide ~ li:nth-child(odd) {
+    margin-top: 120px;
+  }
+  .home-works__item--wide .home-work__media {
+    aspect-ratio: 21 / 9;
   }
 }
 .home-work {

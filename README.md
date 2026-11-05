@@ -51,6 +51,26 @@ cwebp -q 82 -resize 2400 0 sysled-original.png -o src/assets/projects/sysled.web
 cwebp -q 82 -resize 1200 0 sysled-original.png -o src/assets/projects/sysled-1200.webp
 ```
 
+**Projects with several screenshots** (e.g. CRMundi) list them in `images` (first = cover) and use
+`<name>-<view>.webp` / `<name>-<view>-1200.webp`. A project with `featured: true` is shown as the gallery block
+at the top of `/projects` and as the wide card on Home.
+
+**Redacting production screenshots (CRMundi):** the originals are real production screens and must never be
+committed. Blur/box the private data first with the reproducible script (box coordinates live in it), using a
+throwaway venv so Pillow never becomes a project dependency:
+
+```sh
+python3 -m venv /tmp/redact-venv && /tmp/redact-venv/bin/pip install pillow
+/tmp/redact-venv/bin/python scripts/redact-crmundi.py ../portfolio-wt/incoming   # writes crmundi-*-redacted.png
+for n in chat selfbooking gerente; do
+  cwebp -q 82 -resize 2400 0 ../portfolio-wt/incoming/crmundi-$n-redacted.png -o src/assets/projects/crmundi-$n.webp
+  cwebp -q 82 -resize 1200 0 ../portfolio-wt/incoming/crmundi-$n-redacted.png -o src/assets/projects/crmundi-$n-1200.webp
+done
+```
+
+Check every redacted image at full size before converting; if a new screenshot has a different layout, update
+the coordinates in the script.
+
 Replacing a screenshot is a pure file swap at the same paths. If the height changes, update
 `imgWidth` / `imgHeight` in `src/data/projects.ts` (`webpinfo <file>` prints them). Aim for < 250 KB per 2400w file.
 

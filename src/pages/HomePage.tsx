@@ -121,13 +121,13 @@ export default function HomePage() {
         </div>
         <ul className="home-works__list">
           {selectedWork.map((p) => (
-            <li key={p.id}>
+            <li key={p.id} className={p.featured ? 'home-works__item--wide' : undefined}>
               <Link className="home-work" to={paths.projects}>
                 <span className="home-work__media">
                   <img
                     src={p.img}
                     srcSet={p.srcSet}
-                    sizes="(min-width: 900px) 46vw, 100vw"
+                    sizes={p.featured ? '(min-width: 1280px) 1216px, 100vw' : '(min-width: 900px) 46vw, 100vw'}
                     alt={p.alt[lang]}
                     width={p.imgWidth}
                     height={p.imgHeight}
