@@ -35,119 +35,33 @@
   border-radius: 999px;
   border: 1px solid #2e2e2e;
 }
-.skills-pills--light {
-  margin-top: 4px;
-}
-.skills-pills--light li {
-  border-color: #cfcfcf;
-}
 
-/* ---------- AI & agents (light panel on the dark page) ---------- */
-.skills-ai {
+/* ---------- Engineering (featured section, first) ---------- */
+.skills-eng {
   margin-bottom: 96px;
-  padding: clamp(28px, 4vw, 56px);
-  border-radius: 24px;
-  background: #f5f5f5;
-  color: #0a0a0a;
-  scroll-margin-top: 24px;
 }
-.skills-ai__intro {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 32px 48px;
-  margin-bottom: 56px;
+.skills-eng__intro {
+  margin-bottom: 40px;
 }
-.skills-ai__text {
-  flex: 1 1 520px;
-  min-width: 0;
-}
-.skills-ai__eyebrow {
+.skills-eng__eyebrow {
   margin: 0 0 16px;
   display: flex;
   align-items: center;
   gap: 8px;
   font-family: var(--font-mono);
   font-size: 12px;
-  color: #4a4a4a;
+  color: var(--muted);
 }
-.skills-ai__title {
+.skills-eng__title {
   margin: 0 0 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 16px;
   font-size: clamp(40px, 5vw, 72px);
   font-weight: 400;
   line-height: 1;
   letter-spacing: -0.045em;
-}
-.skills-ai__lead {
-  margin: 0;
-  max-width: 560px;
-  font-size: 17px;
-  color: #333333;
-}
-.skills-ai__badges {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  font-family: var(--font-mono);
-  font-size: 15px;
-}
-.skills-ai__badge {
-  display: grid;
-  place-items: center;
-  min-width: 64px;
-  height: 64px;
-  padding: 0 16px;
-  border-radius: 14px;
-  background: #e2e2e2;
-  color: #0a0a0a;
-}
-.skills-ai__badge--primary {
-  background: #0a0a0a;
-  color: #f5f5f5;
-}
-.skills-ai__grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
-  gap: 32px 28px;
-}
-.skills-ai__card {
-  padding-top: 20px;
-  border-top: 1px solid #0a0a0a;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-.skills-ai__num {
-  margin: 0;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: #6b6b6b;
-}
-.skills-ai__card-title {
-  margin: 0;
-  font-size: 20px;
-  font-weight: 500;
-  letter-spacing: -0.01em;
-}
-.skills-ai__card-text {
-  margin: 0;
-  font-size: 14px;
-  color: #4a4a4a;
-}
-
-/* ---------- Engineering ---------- */
-.skills-eng__title {
-  margin: 0 0 28px;
-  display: flex;
-  align-items: baseline;
-  gap: 16px;
-  font-size: clamp(28px, 3vw, 40px);
-  font-weight: 400;
-  letter-spacing: -0.03em;
 }
 .skills-eng__count {
   font-family: var(--font-mono);
@@ -155,6 +69,46 @@
   letter-spacing: 0;
   color: var(--muted);
 }
+.skills-eng__lead {
+  margin: 0;
+  max-width: 560px;
+  font-size: 17px;
+  color: #c4c4c4;
+}
+
+/* ---------- AI & agents (secondary section, same dark cards) ---------- */
+.skills-ai {
+  scroll-margin-top: 24px;
+}
+.skills-section-title {
+  margin: 0 0 12px;
+  font-size: clamp(28px, 3vw, 40px);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+}
+.skills-ai__lead {
+  margin: 0 0 28px;
+  max-width: 640px;
+  font-size: 15px;
+  color: #a0a0a0;
+}
+/* Four cards: 1 column on phones, 2 × 2 on tablets, one row of 4 from 1100px (no orphan card). */
+.skills-ai__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+@media (min-width: 640px) {
+  .skills-ai__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1100px) {
+  .skills-ai__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
 .skills-eng__list {
   list-style: none;
   margin: 0;

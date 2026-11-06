@@ -7,7 +7,7 @@ describe('Skills page', () => {
     const { container } = renderApp('/skills')
     expect(container.querySelector('.pf')).toHaveAttribute('data-theme', 'dark')
     expect(
-      screen.getByRole('heading', { level: 1, name: 'AI agents and the stack behind every delivery.' }),
+      screen.getByRole('heading', { level: 1, name: 'Engineering across the stack, with AI where it counts.' }),
     ).toBeInTheDocument()
     expect(screen.getByText('Areas').nextElementSibling).toHaveTextContent('11')
     expect(screen.getByText('Core stacks').nextElementSibling).toHaveTextContent('03')
@@ -18,7 +18,25 @@ describe('Skills page', () => {
     const ai = screen.getByRole('region', { name: 'AI & agents' })
     expect(ai).toHaveAttribute('id', 'ai')
     expect(within(ai).getAllByRole('article')).toHaveLength(4)
-    expect(within(ai).getByRole('list', { name: 'Core technologies' })).toHaveTextContent('MCPAgentsLLMs')
+    expect(within(ai).getByRole('heading', { level: 2, name: 'AI & agents' })).toBeInTheDocument()
+    // De-emphasised: no eyebrow, no MCP/Agents/LLMs badge list, same dark cards as engineering.
+    expect(within(ai).queryByText('Focus area')).not.toBeInTheDocument()
+    expect(within(ai).queryByRole('list', { name: 'Core technologies' })).not.toBeInTheDocument()
+    expect(within(ai).getAllByRole('article').every((a) => a.classList.contains('skill'))).toBe(true)
+  })
+
+  it('puts Engineering first as the featured section, then AI', () => {
+    renderApp('/skills')
+    const eng = screen.getByRole('region', { name: /Engineering/ })
+    const ai = screen.getByRole('region', { name: 'AI & agents' })
+    expect(eng.compareDocumentPosition(ai) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(within(eng).getByText('Focus area')).toBeInTheDocument()
+    expect(screen.getAllByText('Focus area')).toHaveLength(1)
+    expect(
+      within(eng).getByText(
+        'Full-stack engineering across front-end, back-end, data, cloud and integrations — the core of every delivery.',
+      ),
+    ).toBeInTheDocument()
   })
 
   it('lists the 10 engineering areas, numbered in order', () => {
@@ -69,7 +87,17 @@ describe('Skills page', () => {
     const user = userEvent.setup()
     renderApp('/skills')
     await user.click(screen.getByRole('button', { name: 'Ver em português' }))
+    expect(
+      screen.getByRole('heading', { level: 1, name: 'Engenharia em toda a stack, com IA onde faz diferença.' }),
+    ).toBeInTheDocument()
     expect(screen.getByRole('region', { name: 'IA e agentes' })).toHaveAttribute('id', 'ai')
+    const eng = screen.getByRole('region', { name: /Engenharia/ })
+    expect(within(eng).getByText('Área de foco')).toBeInTheDocument()
+    expect(
+      within(eng).getByText(
+        'Engenharia full stack em front-end, back-end, dados, cloud e integrações — a base de cada entrega.',
+      ),
+    ).toBeInTheDocument()
     expect(screen.getByText('10 áreas')).toBeInTheDocument()
     expect(screen.getByText('Áreas').nextElementSibling).toHaveTextContent('11')
     expect(screen.getByRole('heading', { name: 'Integrações e APIs' })).toBeInTheDocument()

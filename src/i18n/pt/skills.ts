@@ -3,16 +3,14 @@ import type { SkillsDict } from '../en/skills'
 /** Skills page copy (pt-BR). Must satisfy the EN shape. */
 export const skills: SkillsDict = {
   eyebrow: 'Habilidades',
-  title: 'Agentes de IA e a stack por trás de cada entrega.',
+  title: 'Engenharia em toda a stack, com IA onde faz diferença.',
   stats: { areas: 'Áreas', coreStacks: 'Stacks principais' },
   coreTechAriaLabel: 'Tecnologias principais',
   skillsAriaLabel: 'Habilidades',
   ai: {
-    eyebrow: 'Área de foco',
     title: 'IA e agentes',
     intro:
       'Conecto modelos de linguagem a ferramentas, APIs e dados reais — projetando servidores MCP e orquestrando agentes que transformam fluxos de negócio em automações confiáveis.',
-    badges: { mcp: 'MCP', agents: 'Agentes', llms: 'LLMs' },
     cards: {
       mcp: {
         title: 'Model Context Protocol',
@@ -38,7 +36,9 @@ export const skills: SkillsDict = {
     },
   },
   engineering: {
+    eyebrow: 'Área de foco',
     title: 'Engenharia',
+    intro: 'Engenharia full stack em front-end, back-end, dados, cloud e integrações — a base de cada entrega.',
     count: (count) => `${count} áreas`,
     areas: {
       frontend: {

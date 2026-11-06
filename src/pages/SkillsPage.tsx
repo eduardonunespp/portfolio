@@ -32,13 +32,18 @@ export default function SkillsPage() {
           }
         />
 
-        <AiSection />
-
-        <section aria-labelledby="eng-title">
-          <h2 id="eng-title" className="skills-eng__title">
-            {copy.engineering.title}
-            <span className="skills-eng__count">{copy.engineering.count(pad2(engineeringAreas.length))}</span>
-          </h2>
+        <section aria-labelledby="eng-title" className="skills-eng">
+          <div className="skills-eng__intro">
+            <p className="skills-eng__eyebrow">
+              <span className="dot" aria-hidden="true" />
+              {copy.engineering.eyebrow}
+            </p>
+            <h2 id="eng-title" className="skills-eng__title">
+              {copy.engineering.title}
+              <span className="skills-eng__count">{copy.engineering.count(pad2(engineeringAreas.length))}</span>
+            </h2>
+            <p className="skills-eng__lead">{copy.engineering.intro}</p>
+          </div>
           <ul className="skills-eng__list">
             {engineeringAreas.map((area, i) => (
               <li key={area.id}>
@@ -52,6 +57,8 @@ export default function SkillsPage() {
             ))}
           </ul>
         </section>
+
+        <AiSection />
       </div>
       <LetsTalkCta />
     </>
