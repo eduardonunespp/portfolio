@@ -114,7 +114,7 @@ describe('Projects page', () => {
     const user = userEvent.setup()
     renderApp('/projects')
     await user.click(screen.getByRole('button', { name: 'Ver em português' }))
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('De ERPs a marketplaces, construídos de ponta a ponta.')
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('De ERPs a marketplaces, desenvolvidos de ponta a ponta.')
     expect(screen.getByText('03 projetos')).toBeInTheDocument()
 
     const block = featured()
@@ -123,7 +123,7 @@ describe('Projects page', () => {
     expect(within(block).getByText(/^Plataforma SaaS multi-tenant para agências de viagem/)).toBeInTheDocument()
     const labels = within(block).getAllByRole('heading', { level: 3 }).map((h) => h.textContent)
     expect(labels).toEqual(['Atendimento', 'Integrações', 'Módulos'])
-    expect(within(block).getByText(/^O ChatMundi, um serviço FastAPI dedicado/)).toBeInTheDocument()
+    expect(within(block).getByText(/^O ChatMundi, um serviço dedicado em FastAPI/)).toBeInTheDocument()
     expect(within(block).getByText(/^A busca de voos e hotéis/)).toBeInTheDocument()
     expect(within(block).getByText(/^Módulos satélites/)).toBeInTheDocument()
     expect(block.querySelector('.featured__tech')).toHaveTextContent(`Tecnologias: ${CRMUNDI_TECH}`)

@@ -99,28 +99,28 @@ const data: ProjectInput[] = [
     cats: ['React', 'Angular'],
     desc: {
       en: 'Multi-tenant SaaS platform for travel agencies, with one isolated MySQL schema per tenant behind a central FastAPI API. Covers the full sales lifecycle — customer management, sales, financials and reporting — gated by subscription plan and fine-grained RBAC.',
-      pt: 'Plataforma SaaS multi-tenant para agências de viagem, com um schema MySQL isolado por tenant por trás de uma API central em FastAPI. Cobre todo o ciclo de vendas — gestão de clientes, vendas, financeiro e relatórios — com acesso controlado por plano de assinatura e RBAC granular.',
+      pt: 'Plataforma SaaS multi-tenant para agências de viagem, com um schema MySQL isolado por tenant, acessado por meio de uma API central em FastAPI. Cobre todo o ciclo de vendas — gestão de clientes, vendas, financeiro e relatórios — com acesso controlado por plano de assinatura e RBAC granular.',
     },
     sections: [
       {
         label: { en: 'Customer service', pt: 'Atendimento' },
         body: {
           en: "ChatMundi, a dedicated FastAPI service, handles WhatsApp support: it separates high-throughput chat traffic from the main backend, combining Chatwoot (inbox, conversation history, agent assignment) with the Evolution API (WhatsApp session/QR connection). Architecture designed to extend to a multi-connector model — Evolution for Basic plans, Meta's official WhatsApp Cloud API for Pro/CEO plans — plus a per-agency AI service agent.",
-          pt: 'O ChatMundi, um serviço FastAPI dedicado, cuida do atendimento via WhatsApp: separa o alto volume de tráfego de chat do backend principal, combinando o Chatwoot (caixa de entrada, histórico de conversas, atribuição de atendentes) com a Evolution API (sessão e conexão do WhatsApp via QR code). A arquitetura foi pensada para evoluir para um modelo multiconector — Evolution nos planos Basic e a WhatsApp Cloud API oficial da Meta nos planos Pro/CEO —, além de um agente de atendimento com IA para cada agência.',
+          pt: 'O ChatMundi, um serviço dedicado em FastAPI, cuida do atendimento via WhatsApp: isola o alto volume de tráfego de chat do back-end principal e combina o Chatwoot (caixa de entrada, histórico de conversas, atribuição de atendentes) com a Evolution API (sessão e conexão do WhatsApp via QR code). A arquitetura foi pensada para evoluir para um modelo multiconector — Evolution nos planos Basic e a WhatsApp Cloud API oficial da Meta nos planos Pro/CEO — e para incluir um agente de atendimento com IA por agência.',
         },
       },
       {
         label: { en: 'Integrations', pt: 'Integrações' },
         body: {
           en: "Flight and hotel search connect to external suppliers: Amadeus as the primary GDS for flights, evolving toward a multi-provider model (aggregating NDC content from low-cost carriers like GOL/Azul, which GDS alone doesn't cover) to widen fare coverage; Best Buy Travel (SOAP/XML) for hotel inventory.",
-          pt: 'A busca de voos e hotéis se conecta a fornecedores externos: Amadeus como GDS principal para voos, evoluindo para um modelo multifornecedor (agregando conteúdo NDC de companhias low-cost como GOL/Azul, que o GDS sozinho não cobre) para ampliar a cobertura de tarifas; e Best Buy Travel (SOAP/XML) para o inventário de hotéis.',
+          pt: 'A busca de voos e hotéis se conecta a fornecedores externos: o Amadeus é o GDS principal para voos, em evolução para um modelo multifornecedor (que agrega conteúdo NDC de companhias low-cost como GOL/Azul, não coberto apenas pelo GDS) para ampliar a cobertura de tarifas; o Best Buy Travel (SOAP/XML) fornece o inventário de hotéis.',
         },
       },
       {
         label: { en: 'Modules', pt: 'Módulos' },
         body: {
           en: 'Plan-gated satellite modules extend the core: Self-Mundi (customer self-service portal), Milhas-Mundi (mileage management), Auditoria-Mundi (financial audit/reconciliation) and a Super-Admin panel for plans, tenants and subscriptions — plus a broadcast messaging module (CEO plan) for controlled mass WhatsApp dispatch.',
-          pt: 'Módulos satélites, liberados conforme o plano, ampliam o núcleo: Self-Mundi (portal de autoatendimento do cliente), Milhas-Mundi (gestão de milhas), Auditoria-Mundi (auditoria e conciliação financeira) e um painel Super-Admin para planos, tenants e assinaturas — além de um módulo de disparo de mensagens (plano CEO) para envios em massa e controlados pelo WhatsApp.',
+          pt: 'Módulos satélites, liberados conforme o plano, complementam o núcleo: Self-Mundi (portal de autoatendimento do cliente), Milhas-Mundi (gestão de milhas), Auditoria-Mundi (auditoria e conciliação financeira) e um painel Super-Admin para planos, tenants e assinaturas — além de um módulo de disparo de mensagens (plano CEO) para envios em massa pelo WhatsApp de forma controlada.',
         },
       },
     ],
@@ -136,7 +136,7 @@ const data: ProjectInput[] = [
     cats: ['React', 'Java'],
     desc: {
       en: 'Platform built for ALED in the lighting sector, covering user management, logistics and financial management.',
-      pt: 'Plataforma desenvolvida para a ALED, do setor de iluminação, cobrindo gestão de usuários, logística e gestão financeira.',
+      pt: 'Plataforma desenvolvida para a ALED, empresa do setor de iluminação, que abrange gestão de usuários, logística e gestão financeira.',
     },
     tech: same('React.JS · Bootstrap · Java 17 · Spring Boot · SQL Server · Metronic'),
   },
@@ -148,7 +148,7 @@ const data: ProjectInput[] = [
     cats: ['React', '.NET'],
     desc: {
       en: 'School food management app built for IFCE Campus Maracanaú and later other campuses. I worked on the front-end.',
-      pt: 'Aplicação de gestão da alimentação escolar criada para o IFCE Campus Maracanaú e depois adotada por outros campi. Atuei no front-end.',
+      pt: 'Sistema de gestão da alimentação escolar criado para o IFCE Campus Maracanaú e, depois, adotado por outros campi. Atuei no front-end.',
     },
     tech: same('React · TypeScript · Bootstrap · ASP.NET Core 6 · React Query · Nx Workspace'),
   },
