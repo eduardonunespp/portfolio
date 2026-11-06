@@ -4,7 +4,7 @@
  */
 export interface JobCopy {
   company: string
-  /** e.g. "Full Stack · Contractor" ("[Role] · [Contract type]" while unknown) */
+  /** e.g. "Full Stack · Contractor" */
   role: string
   highlights: string[]
 }
@@ -15,8 +15,6 @@ export interface ExperienceDict {
   downloadCv: string
   /** End of the current job's period. */
   present: string
-  /** Shown in place of a month that is not known yet. */
-  monthPlaceholder: string
   jobs: Record<'metamundi' | 'aled' | 'neoCode' | 'softwareCore', JobCopy>
   skillsPrompt: string
   skillsLink: string
@@ -24,14 +22,13 @@ export interface ExperienceDict {
 
 export const experience: ExperienceDict = {
   eyebrow: 'Experience',
-  title: 'From internship to front-end leadership.',
+  title: 'From internship to full-stack development.',
   downloadCv: 'Download full CV',
   present: 'Present',
-  monthPlaceholder: '[MM.YYYY]',
   jobs: {
     metamundi: {
       company: 'MetaMundi',
-      role: '[Role] · [Contract type]',
+      role: 'Mid-level Software Developer',
       highlights: [
         'Building CRMundi, a multi-tenant SaaS ERP/CRM for travel agencies, with one isolated MySQL schema per tenant behind a central FastAPI API, plan-gated features and fine-grained RBAC.',
         "Developed ChatMundi, a dedicated FastAPI service for WhatsApp customer service, integrating Chatwoot (inbox, history, agent assignment) with the Evolution API, designed to extend to Meta's official WhatsApp Cloud API and a per-agency AI service agent.",

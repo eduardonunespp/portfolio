@@ -33,7 +33,6 @@ export default function ExperiencePage() {
               job={job}
               copy={copy.jobs[job.id]}
               present={copy.present}
-              monthPlaceholder={copy.monthPlaceholder}
             />
           ))}
         </ol>

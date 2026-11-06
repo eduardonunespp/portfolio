@@ -7,7 +7,7 @@ describe('Experience page', () => {
     renderApp('/experience')
 
     expect(
-      screen.getByRole('heading', { level: 1, name: 'From internship to front-end leadership.' }),
+      screen.getByRole('heading', { level: 1, name: 'From internship to full-stack development.' }),
     ).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Download full CV' })).toHaveAttribute('download')
 
@@ -21,13 +21,15 @@ describe('Experience page', () => {
     expect(jobs).toHaveLength(4)
   })
 
-  it('shows MetaMundi with visible placeholders and no machine-readable date for unknown parts', () => {
+  it('shows MetaMundi as the current role, with a machine-readable start date', () => {
     renderApp('/experience')
     const metamundi = screen.getByRole('heading', { name: 'MetaMundi' }).closest('li')!
     const period = metamundi.querySelector('.experience-item__period')!
-    expect(period).toHaveTextContent(/^\[MM\.YYYY\] — Present$/)
-    expect(period.querySelector('time')).toBeNull()
-    expect(within(metamundi).getByText('[Role] · [Contract type]')).toBeInTheDocument()
+    expect(period).toHaveTextContent(/^08\.2025 — Present$/)
+    expect(within(metamundi).getByText('08.2025')).toHaveAttribute('datetime', '2025-08')
+    expect(period.querySelectorAll('time')).toHaveLength(1)
+    expect(within(metamundi).getByText('Mid-level Software Developer')).toBeInTheDocument()
+    expect(metamundi).not.toHaveTextContent(/\[|·/)
     const highlights = within(metamundi).getAllByRole('listitem')
     expect(highlights).toHaveLength(4)
     expect(highlights[0]).toHaveTextContent(/^Building CRMundi, a multi-tenant SaaS ERP\/CRM for travel agencies/)
@@ -52,14 +54,14 @@ describe('Experience page', () => {
     renderApp('/experience')
     await user.click(screen.getByRole('button', { name: 'Ver em português' }))
     expect(
-      screen.getByRole('heading', { level: 1, name: 'Do estágio à liderança de front-end.' }),
+      screen.getByRole('heading', { level: 1, name: 'Do estágio ao desenvolvimento full stack.' }),
     ).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Núcleo de Desenvolvimento de Software' })).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Baixar currículo completo' })).toBeInTheDocument()
 
     const metamundi = screen.getByRole('heading', { name: 'MetaMundi' }).closest('li')!
-    expect(metamundi.querySelector('.experience-item__period')).toHaveTextContent(/^\[MM\.YYYY\] — Atual$/)
-    expect(within(metamundi).getByText('[Cargo] · [Tipo de contrato]')).toBeInTheDocument()
+    expect(metamundi.querySelector('.experience-item__period')).toHaveTextContent(/^08\.2025 — Atual$/)
+    expect(within(metamundi).getByText('Desenvolvedor de Software Pleno')).toBeInTheDocument()
     expect(within(metamundi).getAllByRole('listitem')[0]).toHaveTextContent(/^Desenvolvo o CRMundi/)
   })
 })

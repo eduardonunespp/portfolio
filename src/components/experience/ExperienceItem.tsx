@@ -4,18 +4,16 @@ import { formatMonth, type Job } from './jobs'
 interface ExperienceItemProps {
   job: Job
   copy: JobCopy
-  /** "Present" and the unknown-month placeholder, in the current language. */
+  /** End label of the current job, in the current language. */
   present: string
-  monthPlaceholder: string
 }
 
 /** One row of the experience timeline: period · company/role · highlights. */
-export function ExperienceItem({ job, copy, present, monthPlaceholder }: ExperienceItemProps) {
+export function ExperienceItem({ job, copy, present }: ExperienceItemProps) {
   return (
     <li className="experience-item">
       <p className="experience-item__period">
-        {/* <time> only for months that are known. */}
-        {job.start ? <time dateTime={job.start}>{formatMonth(job.start)}</time> : monthPlaceholder} —{' '}
+        <time dateTime={job.start}>{formatMonth(job.start)}</time> —{' '}
         {job.end === 'present' ? present : <time dateTime={job.end}>{formatMonth(job.end)}</time>}
       </p>
       <div className="experience-item__head">

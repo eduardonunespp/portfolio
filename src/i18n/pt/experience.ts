@@ -3,14 +3,13 @@ import type { ExperienceDict } from '../en/experience'
 /** Experience page copy (pt-BR). Must satisfy the EN shape. */
 export const experience: ExperienceDict = {
   eyebrow: 'Experiência',
-  title: 'Do estágio à liderança de front-end.',
+  title: 'Do estágio ao desenvolvimento full stack.',
   downloadCv: 'Baixar currículo completo',
   present: 'Atual',
-  monthPlaceholder: '[MM.YYYY]',
   jobs: {
     metamundi: {
       company: 'MetaMundi',
-      role: '[Cargo] · [Tipo de contrato]',
+      role: 'Desenvolvedor de Software Pleno',
       highlights: [
         'Desenvolvo o CRMundi, um ERP/CRM SaaS multi-tenant para agências de viagem, com um schema MySQL isolado por tenant atrás de uma API central em FastAPI, recursos liberados por plano e RBAC granular.',
         'Desenvolvi o ChatMundi, um serviço FastAPI dedicado ao atendimento via WhatsApp, integrando o Chatwoot (caixa de entrada, histórico, atribuição de atendentes) à Evolution API, projetado para evoluir para a WhatsApp Cloud API oficial da Meta e para um agente de atendimento com IA por agência.',
