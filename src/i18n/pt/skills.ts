@@ -9,7 +9,7 @@ export const skills: SkillsDict = {
   skillsAriaLabel: 'Habilidades',
   ai: {
     eyebrow: 'Área de foco',
-    title: 'IA & agentes',
+    title: 'IA e agentes',
     intro:
       'Conecto modelos de linguagem a ferramentas, APIs e dados reais — projetando servidores MCP e orquestrando agentes que transformam fluxos de negócio em automações confiáveis.',
     badges: { mcp: 'MCP', agents: 'Agentes', llms: 'LLMs' },
@@ -27,7 +27,7 @@ export const skills: SkillsDict = {
       },
       llm: {
         title: 'Integração de LLMs',
-        description: 'Recursos de LLM integrados aos produtos, de saídas estruturadas a buscas sobre os seus próprios dados.',
+        description: 'Recursos de LLM integrados aos produtos, de saídas estruturadas a buscas nos seus próprios dados.',
         skills: ['APIs de LLM', 'Engenharia de prompt', 'Saídas estruturadas', 'RAG'],
       },
       engineering: {
@@ -43,7 +43,7 @@ export const skills: SkillsDict = {
     areas: {
       frontend: {
         title: 'Front-end',
-        description: 'Interfaces escaláveis, performáticas e fáceis de manter em Angular 20 e React, com TypeScript de ponta a ponta.',
+        description: 'Interfaces escaláveis, de alto desempenho e fáceis de manter em Angular 20 e React, com TypeScript de ponta a ponta.',
       },
       backend: {
         title: 'Back-end',
@@ -64,8 +64,8 @@ export const skills: SkillsDict = {
       },
       architecture: {
         title: 'Arquitetura',
-        description: 'Monorepos e bases de código feitas para crescer.',
-        skills: ['Nx Workspace', 'Padrões de projeto', 'Arquitetura escalável', 'Otimização de performance'],
+        description: 'Monorepos e bases de código pensados para crescer.',
+        skills: ['Nx Workspace', 'Padrões de projeto', 'Arquitetura escalável', 'Otimização de desempenho'],
       },
       quality: {
         title: 'Qualidade',
@@ -80,12 +80,12 @@ export const skills: SkillsDict = {
       cloudDevops: {
         title: 'Cloud & DevOps',
         description:
-          'Serviços em contêineres no AWS ECS Fargate, jobs serverless com Lambda e armazenamento no S3, entregues via GitLab CI/CD.',
+          'Serviços conteinerizados no AWS ECS Fargate, jobs serverless no Lambda e armazenamento no S3, com deploy pelo GitLab CI/CD.',
         skills: ['ECS Fargate', 'Lambda', 'S3', 'Pipelines de CI/CD'],
       },
       integrations: {
-        title: 'Integrações & APIs',
-        description: 'Fornecedores de viagem e serviços de mensageria integrados a produtos multi-tenant.',
+        title: 'Integrações e APIs',
+        description: 'Fornecedores de viagens e provedores de mensageria integrados a produtos multi-tenant.',
         skills: [
           'WhatsApp (Evolution API, Cloud API)',
           'Chatwoot',

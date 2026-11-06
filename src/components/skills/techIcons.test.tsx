@@ -18,9 +18,13 @@ function engineering() {
   return screen.getByRole('region', { name: /Engineering|Engenharia/ })
 }
 
+/** The badge/pill whose text is exactly `text` (the .NET label sits in an sr-only span). */
 function itemByText(text: string) {
-  const el = within(engineering()).getByText(text, { selector: 'li' })
-  return el
+  const items = within(engineering())
+    .getAllByRole('listitem')
+    .filter((li) => li.textContent === text)
+  expect(items, text).toHaveLength(1)
+  return items[0]
 }
 
 describe('Skills technology icons', () => {
@@ -36,11 +40,26 @@ describe('Skills technology icons', () => {
     expect(item.textContent).toBe(label)
   })
 
-  it.each(mappedBadges)('renders the %s badge logo at 28px', (label) => {
+  it.each(mappedBadges.filter((l) => l !== '.NET'))('renders the %s badge logo at 28px', (label) => {
     renderApp('/skills')
     const svg = itemByText(label).querySelector('svg')!
     expect(svg).toHaveAttribute('width', '28')
     expect(svg).toHaveAttribute('height', '28')
+    expect(svg).not.toHaveAttribute('preserveAspectRatio')
+  })
+
+  it('renders the .NET badge icon-only: wider wordmark logo, label kept for screen readers', () => {
+    renderApp('/skills')
+    const item = itemByText('.NET')
+    expect(item).toHaveClass('skill__badge--icon-only')
+    const svg = item.querySelector('svg')!
+    expect(svg).toHaveAttribute('width', '36')
+    expect(svg).toHaveAttribute('height', '28')
+    expect(svg).toHaveAttribute('preserveAspectRatio', 'xMidYMid slice')
+    expect(svg).toHaveAttribute('aria-hidden', 'true')
+    expect(within(item).getByText('.NET')).toHaveClass('sr-only')
+    // Only .NET gets this treatment.
+    expect(engineering().querySelectorAll('.skill__badge--icon-only, .sr-only')).toHaveLength(2)
   })
 
   it.each(mappedPills)('renders the %s pill logo at 22px', (label) => {

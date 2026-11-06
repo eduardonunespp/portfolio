@@ -43,10 +43,23 @@ export function SkillCard({ area, copy, index, techAriaLabel }: SkillCardProps) 
               <li
                 key={tech.label}
                 title={tech.title}
-                className={tech.primary ? 'skill__badge skill__badge--primary' : 'skill__badge'}
+                className={[
+                  'skill__badge',
+                  tech.primary && 'skill__badge--primary',
+                  tech.iconOnly && 'skill__badge--icon-only',
+                ]
+                  .filter(Boolean)
+                  .join(' ')}
               >
-                {tech.icon && <TechIconSvg icon={tech.icon} surface={tech.primary ? 'light' : 'dark'} size={28} />}
-                {tech.label}
+                {tech.icon && (
+                  <TechIconSvg
+                    icon={tech.icon}
+                    surface={tech.primary ? 'light' : 'dark'}
+                    size={28}
+                    width={tech.iconOnly ? 36 : undefined}
+                  />
+                )}
+                {tech.iconOnly ? <span className="sr-only">{tech.label}</span> : tech.label}
               </li>
             ))}
           </ul>

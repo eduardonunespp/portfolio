@@ -229,6 +229,11 @@
   background: #f5f5f5;
   color: #0a0a0a;
 }
+/* Wordmark logo (.NET) shown alone: same 56px height, even padding. */
+.skill__badge--icon-only {
+  position: relative;
+  padding: 0 14px;
+}
 .skill__num {
   font-family: var(--font-mono);
   font-size: 11px;
@@ -262,6 +267,9 @@
 .skill__badge .tech-icon {
   width: 28px;
   height: 28px;
+}
+.skill__badge--icon-only .tech-icon {
+  width: 36px;
 }
 .skills-pills .tech-icon {
   width: 22px;

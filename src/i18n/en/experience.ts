@@ -12,7 +12,6 @@ export interface JobCopy {
 export interface ExperienceDict {
   eyebrow: string
   title: string
-  downloadCv: string
   /** End of the current job's period. */
   present: string
   jobs: Record<'metamundi' | 'aled' | 'neoCode' | 'softwareCore', JobCopy>
@@ -23,7 +22,6 @@ export interface ExperienceDict {
 export const experience: ExperienceDict = {
   eyebrow: 'Experience',
   title: 'From internship to full-stack development.',
-  downloadCv: 'Download full CV',
   present: 'Present',
   jobs: {
     metamundi: {
