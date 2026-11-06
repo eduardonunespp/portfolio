@@ -13,6 +13,10 @@
   /* Black base: the portrait's transparent / edge areas blend into it. */
   background: #0a0a0a;
   overflow: hidden;
+  /* Size container so the glow frame can reproduce the image's object-fit: cover box. */
+  container-type: size;
+  /* Vertical object-position as a 0–1 fraction; shared by the <img> and the glow frame. */
+  --photo-y: 0.15; /* mobile: keep the face high, clear of the title block */
 }
 .home-hero__photo {
   position: absolute;
@@ -20,13 +24,46 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  /* Mobile: keep the face high, clear of the title block. */
-  object-position: center 15%;
+  object-position: center calc(var(--photo-y) * 100%);
 }
 @media (min-width: 900px) {
-  .home-hero__photo {
-    object-position: center 30%;
+  .home-hero {
+    --photo-y: 0.3;
   }
+}
+
+/*
+ * Glow frame = the rendered (cover-scaled) 3:2 image box, so the halo tracks the
+ * subject with the same object-position maths as the <img>:
+ *   width  = max(100cqw, 150cqh), height = width × 2/3
+ *   left   = (100cqw − width) × 50%, top = (100cqh − height) × --photo-y
+ */
+.home-hero__frame {
+  position: absolute;
+  --frame-w: max(100cqw, 150cqh);
+  --frame-h: max(100cqh, 66.6667cqw);
+  width: var(--frame-w);
+  height: var(--frame-h);
+  left: calc((100cqw - var(--frame-w)) * 0.5);
+  top: calc((100cqh - var(--frame-h)) * var(--photo-y));
+  pointer-events: none;
+}
+/* Halo centred on the subject. The shirt alone spans ~47% of the image width, so the
+   ellipse is wider (68% × 110%) for the bright zone to show past the silhouette. */
+.home-hero__glow {
+  position: absolute;
+  left: 50%;
+  top: 58%;
+  width: 68%;
+  height: 110%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 255, 255, 0.95) 0%,
+    rgba(255, 255, 255, 0.55) 35%,
+    rgba(255, 255, 255, 0) 70%
+  );
+  filter: blur(40px);
 }
 /* Top shade keeps the overlay header legible; the taller, darker bottom shade
    keeps the h1 and intro ≥ 4.5:1 over the white shirt. */

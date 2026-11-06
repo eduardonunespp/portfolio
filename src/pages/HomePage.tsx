@@ -19,6 +19,10 @@ export default function HomePage() {
   return (
     <>
       <section aria-labelledby="hero-title" className="home-hero">
+        {/* Soft white halo behind the cut-out portrait (bg → glow → img → shade → text). */}
+        <div aria-hidden="true" className="home-hero__frame">
+          <div className="home-hero__glow" />
+        </div>
         {/* LCP image: eager, high priority. */}
         <img
           className="home-hero__photo"

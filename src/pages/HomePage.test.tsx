@@ -51,6 +51,18 @@ describe('HomePage', () => {
     expect(container.querySelector('.home-hero__photo--placeholder')).toBeNull()
   })
 
+  it('layers a decorative glow between the background and the portrait', () => {
+    const { container } = renderApp('/')
+    const hero = container.querySelector('.home-hero') as HTMLElement
+    const frame = hero.querySelector('.home-hero__frame') as HTMLElement
+    expect(frame).toHaveAttribute('aria-hidden', 'true')
+    expect(frame.querySelector('.home-hero__glow')).not.toBeNull()
+    // z-order by DOM order: glow → img → shade → text
+    const order = [...hero.children].map((el) => el.className)
+    expect(order.indexOf('home-hero__frame')).toBeLessThan(order.indexOf('home-hero__photo'))
+    expect(order.indexOf('home-hero__photo')).toBeLessThan(order.indexOf('home-hero__shade'))
+  })
+
   it('localizes the portrait alt text', async () => {
     const user = userEvent.setup()
     renderApp('/')
