@@ -9,7 +9,8 @@ describe('Experience page', () => {
     expect(
       screen.getByRole('heading', { level: 1, name: 'From internship to full-stack development.' }),
     ).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: 'Download full CV' })).toHaveAttribute('download')
+    expect(screen.queryByRole('link', { name: /CV/ })).not.toBeInTheDocument()
+    expect(document.querySelector('a[download]')).toBeNull()
 
     const companies = screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent)
     expect(companies.slice(0, 4)).toEqual(['MetaMundi', 'ALED', 'Neo Code Solutions', 'Software Development Core'])
@@ -57,7 +58,7 @@ describe('Experience page', () => {
       screen.getByRole('heading', { level: 1, name: 'Do estágio ao desenvolvimento full stack.' }),
     ).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Núcleo de Desenvolvimento de Software' })).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: 'Baixar currículo completo' })).toBeInTheDocument()
+    expect(screen.queryByRole('link', { name: /currículo|CV/i })).not.toBeInTheDocument()
 
     const metamundi = screen.getByRole('heading', { name: 'MetaMundi' }).closest('li')!
     expect(metamundi.querySelector('.experience-item__period')).toHaveTextContent(/^08\.2025 — Atual$/)

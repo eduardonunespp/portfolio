@@ -4,7 +4,6 @@ import type { ExperienceDict } from '../en/experience'
 export const experience: ExperienceDict = {
   eyebrow: 'Experiência',
   title: 'Do estágio ao desenvolvimento full stack.',
-  downloadCv: 'Baixar currículo completo',
   present: 'Atual',
   jobs: {
     metamundi: {

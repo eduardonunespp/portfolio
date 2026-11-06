@@ -3,7 +3,6 @@ import { ExperienceItem } from '../components/experience/ExperienceItem'
 import { jobs } from '../components/experience/jobs'
 import { LetsTalkCta } from '../components/LetsTalkCta'
 import { PageHeader } from '../components/PageHeader'
-import { site } from '../config/site'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
 import { useI18n } from '../i18n/useI18n'
 import { paths } from '../paths'
@@ -17,15 +16,7 @@ export default function ExperiencePage() {
   return (
     <>
       <div className="container page experience-page">
-        <PageHeader
-          eyebrow={copy.eyebrow}
-          title={copy.title}
-          aside={
-            <a className="ulink ulink--block experience-page__cv" href={site.cvUrl} download="">
-              {copy.downloadCv}
-            </a>
-          }
-        />
+        <PageHeader eyebrow={copy.eyebrow} title={copy.title} />
         <ol className="experience-list">
           {jobs.map((job) => (
             <ExperienceItem
