@@ -5,14 +5,14 @@ import { site, whatsappHref } from './site'
 
 const WA_EN = 'https://wa.me/5585996132791?text=Hi%20Carlos%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20talk.'
 const WA_PT =
-  'https://wa.me/5585996132791?text=Ol%C3%A1%20Carlos%2C%20vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar.'
+  'https://wa.me/5585996132791?text=Ol%C3%A1%2C%20Carlos!%20Vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar.'
 
 describe('whatsappHref', () => {
   it('builds a direct wa.me link with the localised greeting', () => {
     expect(whatsappHref('en')).toBe(WA_EN)
     expect(whatsappHref('pt')).toBe(WA_PT)
     expect(decodeURIComponent(new URL(whatsappHref('pt')).searchParams.get('text') ?? '')).toBe(
-      'Olá Carlos, vi seu portfólio e gostaria de conversar.',
+      'Olá, Carlos! Vi seu portfólio e gostaria de conversar.',
     )
   })
 })
@@ -23,7 +23,6 @@ describe('real contact details', () => {
     expect(site.phone).toEqual({ display: '+55 (85) 99613-2791', href: 'tel:+5585996132791' })
     expect(site.github.href).toBe('https://github.com/eduardonunespp')
     expect(site.linkedin.href).toBe('https://www.linkedin.com/in/carlos-eduardo-2a29b4285/')
-    expect(site.cvUrl).toBe('#')
   })
 
   it('Home CTA lists Email, Phone and WhatsApp with the right hrefs', () => {

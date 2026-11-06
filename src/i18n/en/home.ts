@@ -9,14 +9,14 @@ export const home = {
   highlights: {
     ariaLabel: 'Highlights',
     stacks: { term: 'Stacks', value: 'Angular, React, .NET and Java' },
-    experience: { term: 'Experience', value: '2+ years on high-impact projects' },
+    experience: { term: 'Experience', value: '4+ years on high-impact projects' },
     ai: { term: 'AI', value: 'MCP servers, agent orchestration, LLMs' },
-    links: { term: 'Links', downloadCv: 'Download CV' },
+    links: { term: 'Links' },
   },
   about: {
     heading: '(01) About',
     lead: 'I turn user and business requirements into scalable, durable, secure and cost-effective solutions.',
-    body: "I'm a Full Stack developer with over 2 years of experience in high-impact software projects, now also building AI agents and MCP integrations. I'm committed to solutions that meet each project's specific needs, ensuring efficiency and long-term success.",
+    body: "I'm a Full Stack developer with over 4 years of experience in high-impact software projects, now also building AI agents and MCP integrations. I'm committed to solutions that meet each project's specific needs, ensuring efficiency and long-term success.",
     link: 'Full experience',
   },
   ai: {

@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { LetsTalkCta } from '../components/LetsTalkCta'
-import { emailHref, externalLinkProps, isPlaceholder, site, whatsappHref } from '../config/site'
+import { emailHref, externalLinkProps, site, whatsappHref } from '../config/site'
 import { pad2, projects } from '../data/projects'
 import hero from '../assets/hero.webp'
 import hero768 from '../assets/hero-768.webp'
@@ -58,9 +58,6 @@ export default function HomePage() {
           <div>
             <dt className="label">{h.highlights.links.term}</dt>
             <dd className="home-highlights__links">
-              <a className="ulink" href={site.cvUrl} download={isPlaceholder(site.cvUrl) ? undefined : ''}>
-                {h.highlights.links.downloadCv}
-              </a>
               <a className="ulink" href={site.github.href} {...externalLinkProps(site.github.href)}>
                 {t.common.social.github}
               </a>

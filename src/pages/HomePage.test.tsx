@@ -36,6 +36,24 @@ describe('HomePage', () => {
     expect(numbers).toContain('tel:+5585996132791')
   })
 
+  it('shows 4+ years of experience and no CV link', () => {
+    renderApp('/')
+    const highlights = screen.getByRole('region', { name: 'Highlights' })
+    expect(within(highlights).getByText('4+ years on high-impact projects')).toBeInTheDocument()
+    expect(within(highlights).queryByRole('link', { name: /CV/ })).not.toBeInTheDocument()
+    expect(within(highlights).getAllByRole('link').map((a) => a.textContent)).toEqual(['GitHub', 'LinkedIn'])
+    expect(screen.getByText(/with over 4 years of experience/)).toBeInTheDocument()
+  })
+
+  it('shows the pt-BR experience copy (4+ years)', async () => {
+    const user = userEvent.setup()
+    renderApp('/')
+    await user.click(screen.getAllByRole('button', { name: 'Ver em português' })[0])
+    expect(screen.getByText('Mais de 4 anos em projetos de alto impacto')).toBeInTheDocument()
+    expect(screen.getByText(/com mais de 4 anos de experiência/)).toBeInTheDocument()
+    expect(screen.queryByRole('link', { name: 'Baixar CV' })).not.toBeInTheDocument()
+  })
+
   it('renders the portrait as the hero image (LCP: eager, high priority, responsive)', () => {
     const { container } = renderApp('/')
     const hero = screen.getByRole('img', { name: 'Portrait of Carlos Eduardo' })
