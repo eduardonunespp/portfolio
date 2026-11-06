@@ -39,14 +39,8 @@ REDACTIONS = {
         ('blur', (530, 1576, 702, 1610)),
     ],
     'selfbooking': [
+        # Only the tenant code: the table is intentionally left visible, by the owner's decision.
         TENANT,
-        # Columns from the first data row down: emission codes (SB-...), flight numbers,
-        # values (R$), passengers and clients.
-        ('blur', (488, 588, 694, 1660)),
-        ('blur', (966, 588, 1156, 1660)),
-        ('blur', (1828, 680, 2074, 1660)),
-        ('blur', (2076, 680, 2236, 1660)),
-        ('blur', (2238, 680, 2516, 1660)),
     ],
     'gerente': [
         TENANT,
