@@ -28,14 +28,14 @@ npm run dev               # http://localhost:5173
 
 | What | Where |
 | ---- | ----- |
-| Email, phone, WhatsApp, GitHub, LinkedIn, CV path, hero photo, contact endpoint | `src/config/site.ts` (single file; bracketed values are design placeholders) |
+| Email, phone, WhatsApp, GitHub, LinkedIn, CV path, contact endpoint | `src/config/site.ts` (single file; bracketed values are design placeholders) |
 | Page copy (EN / pt-BR) | `src/i18n/en/<area>.ts` and `src/i18n/pt/<area>.ts` |
 | Projects (names, descriptions, screenshots) | `src/data/projects.ts` + `src/assets/projects/` |
 | Colors, fonts, spacing tokens | `src/styles/tokens.css` |
 | Routes and page theme (light/dark, overlay header) | `src/routes.tsx` (+ paths in `src/paths.ts`) |
 
 **CV:** put the PDF in `public/` (e.g. `public/cv.pdf`) and set `cvUrl: '/cv.pdf'` in `site.ts`.
-**Hero photo:** put the image in `public/` and set `heroPhotoUrl`; while it is empty the grey placeholder block from the design is shown.
+**Hero photo:** `src/assets/hero.webp` (1536w) and `src/assets/hero-768.webp` (768w), imported by `src/pages/HomePage.tsx` and served with `srcset`. To replace it, export a new portrait to both files (e.g. `cwebp -q 85 -alpha_q 100 photo.png -o src/assets/hero.webp` and the same with `-resize 768 0` for the small one); a larger original (≥ 2880px wide) gives a sharper result on high-DPI screens.
 
 ### Project screenshots
 

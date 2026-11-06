@@ -6,8 +6,7 @@ export const home: HomeDict = {
     title: 'Construo software escalável e agentes de IA, de ponta a ponta.',
     intro:
       'Olá, eu sou o Carlos Eduardo — desenvolvedor Full Stack que trabalha com Angular, React e .NET e constrói agentes de IA com MCP.',
-    photoAlt: '[Foto de Carlos Eduardo]',
-    photoPlaceholder: '[Sua foto · largura total, colorida]',
+    photoAlt: 'Retrato de Carlos Eduardo',
   },
   highlights: {
     ariaLabel: 'Destaques',

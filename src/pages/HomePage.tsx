@@ -2,6 +2,8 @@ import { Link } from 'react-router-dom'
 import { LetsTalkCta } from '../components/LetsTalkCta'
 import { emailHref, externalLinkProps, isPlaceholder, site } from '../config/site'
 import { pad2, projects } from '../data/projects'
+import hero from '../assets/hero.webp'
+import hero768 from '../assets/hero-768.webp'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
 import { useI18n } from '../i18n/useI18n'
 import { paths } from '../paths'
@@ -17,13 +19,18 @@ export default function HomePage() {
   return (
     <>
       <section aria-labelledby="hero-title" className="home-hero">
-        {site.heroPhotoUrl ? (
-          <img className="home-hero__photo" src={site.heroPhotoUrl} alt={h.hero.photoAlt} />
-        ) : (
-          <div role="img" aria-label={h.hero.photoAlt} className="home-hero__photo home-hero__photo--placeholder">
-            {h.hero.photoPlaceholder}
-          </div>
-        )}
+        {/* LCP image: eager, high priority. */}
+        <img
+          className="home-hero__photo"
+          src={hero}
+          srcSet={`${hero768} 768w, ${hero} 1536w`}
+          sizes="100vw"
+          width={1536}
+          height={1024}
+          alt={h.hero.photoAlt}
+          fetchPriority="high"
+          decoding="async"
+        />
         <div aria-hidden="true" className="home-hero__shade" />
         <div className="container home-hero__content">
           <div className="home-hero__heading">

@@ -8,7 +8,6 @@ describe('HomePage', () => {
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
       'I build scalable software and AI agents, end to end.',
     )
-    expect(screen.getByRole('img', { name: '[Photo of Carlos Eduardo]' })).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'View all projects (03)' })).toHaveAttribute('href', '/projects')
     expect(screen.getByRole('link', { name: 'Explore AI skills' })).toHaveAttribute('href', '/skills#ai')
     expect(screen.getByRole('link', { name: 'Full experience' })).toHaveAttribute('href', '/experience')
@@ -33,6 +32,30 @@ describe('HomePage', () => {
     const cta = screen.getByRole('region', { name: '(04) Have a project in mind?' })
     expect(within(cta).getByRole('link', { name: "Let's talk" })).toHaveAttribute('href', '/contact')
     expect(within(cta).getByRole('link', { name: '[your@email.com]' })).toHaveAttribute('href', '#')
+  })
+
+  it('renders the portrait as the hero image (LCP: eager, high priority, responsive)', () => {
+    const { container } = renderApp('/')
+    const hero = screen.getByRole('img', { name: 'Portrait of Carlos Eduardo' })
+    expect(hero.tagName).toBe('IMG')
+    expect(hero).toHaveClass('home-hero__photo')
+    expect(hero.getAttribute('src')).toMatch(/hero\.webp/)
+    expect(hero.getAttribute('srcset')).toMatch(/hero-768\.webp 768w/)
+    expect(hero.getAttribute('srcset')).toMatch(/hero\.webp 1536w/)
+    expect(hero).toHaveAttribute('sizes', '100vw')
+    expect(hero).toHaveAttribute('fetchpriority', 'high')
+    expect(hero).toHaveAttribute('decoding', 'async')
+    expect(hero).not.toHaveAttribute('loading')
+    // The design placeholder is gone.
+    expect(screen.queryByText(/\[Your photo/)).not.toBeInTheDocument()
+    expect(container.querySelector('.home-hero__photo--placeholder')).toBeNull()
+  })
+
+  it('localizes the portrait alt text', async () => {
+    const user = userEvent.setup()
+    renderApp('/')
+    await user.click(screen.getAllByRole('button', { name: 'Ver em português' })[0])
+    expect(screen.getByRole('img', { name: 'Retrato de Carlos Eduardo' })).toHaveClass('home-hero__photo')
   })
 
   it('switches to pt-BR copy', async () => {

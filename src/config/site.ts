@@ -11,7 +11,6 @@ export const site = {
   github: { display: '[/your-username]', href: '#' }, // e.g. 'https://github.com/username'
   linkedin: { display: '[/in/your-profile]', href: '#' }, // e.g. 'https://www.linkedin.com/in/username'
   cvUrl: '#', // TODO: put the CV pdf in public/ and set '/cv.pdf'
-  heroPhotoUrl: '', // empty → grey placeholder block on the Home hero
   contactEndpoint: import.meta.env.VITE_CONTACT_ENDPOINT as string | undefined,
 } as const
 

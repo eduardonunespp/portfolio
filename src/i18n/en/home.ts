@@ -4,8 +4,7 @@ export const home = {
     title: 'I build scalable software and AI agents, end to end.',
     intro:
       "Hi, I'm Carlos Eduardo — a Full Stack Developer working with Angular, React and .NET, and building AI agents with MCP.",
-    photoAlt: '[Photo of Carlos Eduardo]',
-    photoPlaceholder: '[Your photo · full width, color]',
+    photoAlt: 'Portrait of Carlos Eduardo',
   },
   highlights: {
     ariaLabel: 'Highlights',
