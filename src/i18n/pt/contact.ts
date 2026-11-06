@@ -16,9 +16,11 @@ export const contact: ContactDict = {
   status: {
     sending: 'Enviando sua mensagem…',
     success: 'Obrigado! Sua mensagem foi enviada — retorno em breve.',
-    error: 'Algo deu errado no envio. Tente novamente ou fale comigo diretamente.',
+    error: 'Algo deu errado no envio. Tente novamente',
     mailto: 'Abrindo seu app de e-mail com a mensagem pronta para enviar…',
+    errorFallback: 'ou me envie um e-mail diretamente',
   },
+  submissionSubject: (name: string) => `Contato pelo portfólio — ${name}`,
   mailto: {
     subject: (name: string) => `Proposta de projeto — ${name}`,
   },

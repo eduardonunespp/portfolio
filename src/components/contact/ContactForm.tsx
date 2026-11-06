@@ -1,13 +1,13 @@
 import { useState, type FormEvent } from 'react'
 import { useI18n } from '../../i18n/useI18n'
-import { buildMailto, sendContact, type ContactFields } from './contactRequest'
+import { buildMailto, buildPayload, sendContact, type ContactFields } from './contactRequest'
 
 type Status = 'idle' | 'sending' | 'success' | 'error' | 'mailto'
 
 interface ContactFormProps {
-  /** POST target; when empty the form falls back to a mailto: link. */
-  endpoint?: string
-  /** Address used by the mailto: fallback. */
+  /** POST target; an empty string switches the form to the mailto: fallback. */
+  endpoint: string
+  /** Address used by the mailto: fallback and the "email me directly" link. */
   recipient: string
   /** Opens the mailto: URL (injectable for tests). */
   openUrl?: (url: string) => void
@@ -15,10 +15,11 @@ interface ContactFormProps {
 
 const defaultOpenUrl = (url: string) => window.location.assign(url)
 
-/** Name / email / message form with native validation and polite status announcements. */
+/** Name / email / message form with native validation, a honeypot and polite status announcements. */
 export function ContactForm({ endpoint, recipient, openUrl = defaultOpenUrl }: ContactFormProps) {
   const { t } = useI18n()
   const [status, setStatus] = useState<Status>('idle')
+  const [fallbackHref, setFallbackHref] = useState('')
   const copy = t.contact.form
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -34,20 +35,29 @@ export function ContactForm({ endpoint, recipient, openUrl = defaultOpenUrl }: C
       email: String(data.get('email') ?? '').trim(),
       message: String(data.get('mensagem') ?? '').trim(),
     }
+    const mailto = buildMailto(recipient, fields, t.contact.mailto.subject(fields.name))
 
-    const target = endpoint?.trim()
+    // Honeypot filled → almost certainly a bot: pretend it worked, send nothing.
+    if (String(data.get('_honey') ?? '') !== '') {
+      form.reset()
+      setStatus('success')
+      return
+    }
+
+    const target = endpoint.trim()
     if (!target) {
-      openUrl(buildMailto(recipient, fields, t.contact.mailto.subject(fields.name)))
+      openUrl(mailto)
       setStatus('mailto')
       return
     }
 
     setStatus('sending')
     try {
-      await sendContact(target, fields)
+      await sendContact(target, buildPayload(fields, t.contact.submissionSubject(fields.name)))
       form.reset()
       setStatus('success')
     } catch {
+      setFallbackHref(mailto)
       setStatus('error')
     }
   }
@@ -68,6 +78,11 @@ export function ContactForm({ endpoint, recipient, openUrl = defaultOpenUrl }: C
         <label htmlFor="mensagem">{copy.messageLabel}</label>
         <textarea id="mensagem" name="mensagem" rows={3} required placeholder={copy.messagePlaceholder} />
       </div>
+      {/* Honeypot: invisible to people and assistive tech; bots tend to fill every field. */}
+      <div className="contact-honey" aria-hidden="true">
+        <label htmlFor="_honey">Leave this field empty</label>
+        <input id="_honey" name="_honey" type="text" tabIndex={-1} autoComplete="off" />
+      </div>
       <button className="send" type="submit" disabled={sending}>
         {copy.submit}
         <svg
@@ -87,6 +102,15 @@ export function ContactForm({ endpoint, recipient, openUrl = defaultOpenUrl }: C
       </button>
       <p role="status" aria-live="polite" className={`contact-status contact-status--${status}`}>
         {status === 'idle' ? '' : t.contact.status[status]}
+        {status === 'error' && (
+          <>
+            {' '}
+            <a className="ulink" href={fallbackHref}>
+              {t.contact.status.errorFallback}
+            </a>
+            .
+          </>
+        )}
       </p>
     </form>
   )

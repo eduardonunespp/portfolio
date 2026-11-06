@@ -76,7 +76,17 @@ Replacing a screenshot is a pure file swap at the same paths. If the height chan
 
 ### Contact form
 
-No backend. If `VITE_CONTACT_ENDPOINT` is set (e.g. a Formspree form URL) the form POSTs JSON to it; otherwise it falls back to a `mailto:` link built from the fields.
+No backend. Messages are delivered by [FormSubmit](https://formsubmit.co) (no account): the form POSTs JSON
+(`name`, `email`, `message`, `_subject`, `_template: "table"`, `_captcha: "false"`) with `Accept: application/json`
+to `https://formsubmit.co/ajax/eduardodevssh@gmail.com`.
+
+- **One-time activation:** the first real submission makes FormSubmit send an activation email to
+  `eduardodevssh@gmail.com`. Click the link in it once; until then, messages are not delivered.
+- **Spam:** a hidden honeypot field (`_honey`) is included; if a bot fills it, the form shows success and sends nothing.
+- **Errors:** a non-2xx response or a JSON `success: "false"` shows the error state with an "email me directly" `mailto:` link.
+- **Override:** set `VITE_CONTACT_ENDPOINT` to another FormSubmit/Formspree-compatible URL, or to an empty string to skip the POST
+  and open a pre-filled `mailto:` instead (see `.env.example`).
+- Tests mock `fetch`; never point automated checks at the real endpoint.
 
 ## Deploying (SPA fallback)
 

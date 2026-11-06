@@ -150,3 +150,12 @@
   min-height: 0;
   margin-top: -36px;
 }
+
+/* Honeypot field: kept in the form for bots, hidden from people (not display:none, which some bots skip). */
+.contact-honey {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
