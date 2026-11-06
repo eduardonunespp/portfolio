@@ -15,7 +15,6 @@ export interface EngineeringAreaCopy {
   skills?: string[]
 }
 
-export type AiBadgeId = 'mcp' | 'agents' | 'llms'
 export type AiCardId = 'mcp' | 'orchestration' | 'llm' | 'engineering'
 export type EngineeringAreaId =
   | 'frontend'
@@ -37,15 +36,17 @@ export interface SkillsDict {
   coreTechAriaLabel: string
   /** aria-label of the AI cards' pill lists */
   skillsAriaLabel: string
+  /** Secondary section (id "ai", linked from Home as /skills#ai). */
   ai: {
+    title: string
+    intro: string
+    cards: Record<AiCardId, AiCardCopy>
+  }
+  /** Featured section: eyebrow, big title and intro. */
+  engineering: {
     eyebrow: string
     title: string
     intro: string
-    badges: Record<AiBadgeId, string>
-    cards: Record<AiCardId, AiCardCopy>
-  }
-  engineering: {
-    title: string
     count: (count: string) => string
     areas: Record<EngineeringAreaId, EngineeringAreaCopy>
   }
@@ -53,16 +54,14 @@ export interface SkillsDict {
 
 export const skills: SkillsDict = {
   eyebrow: 'Skills',
-  title: 'AI agents and the stack behind every delivery.',
+  title: 'Engineering across the stack, with AI where it counts.',
   stats: { areas: 'Areas', coreStacks: 'Core stacks' },
   coreTechAriaLabel: 'Core technologies',
   skillsAriaLabel: 'Skills',
   ai: {
-    eyebrow: 'Focus area',
     title: 'AI & agents',
     intro:
       'I connect language models to real tools, APIs and data — designing MCP servers and orchestrating agents that turn business workflows into reliable automations.',
-    badges: { mcp: 'MCP', agents: 'Agents', llms: 'LLMs' },
     cards: {
       mcp: {
         title: 'Model Context Protocol',
@@ -87,7 +86,9 @@ export const skills: SkillsDict = {
     },
   },
   engineering: {
+    eyebrow: 'Focus area',
     title: 'Engineering',
+    intro: 'Full-stack engineering across front-end, back-end, data, cloud and integrations — the core of every delivery.',
     count: (count) => `${count} areas`,
     areas: {
       frontend: {

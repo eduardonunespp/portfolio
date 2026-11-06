@@ -1,4 +1,4 @@
-import type { AiBadgeId, AiCardId, EngineeringAreaId } from '../../i18n/en/skills'
+import type { AiCardId, EngineeringAreaId } from '../../i18n/en/skills'
 import type { TechIconKey } from './techIcons'
 
 export interface TechBadge {
@@ -17,9 +17,6 @@ export interface EngineeringArea {
   /** Badge layout (01–04, 09). Areas without tech use the pill layout from the dictionary. */
   tech?: TechBadge[]
 }
-
-/** First badge is the highlighted one. Labels come from the dictionary. */
-export const aiBadges: AiBadgeId[] = ['mcp', 'agents', 'llms']
 
 export const aiCards: AiCardId[] = ['mcp', 'orchestration', 'llm', 'engineering']
 
