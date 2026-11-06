@@ -3,7 +3,7 @@ import type { HomeDict } from '../en/home'
 export const home: HomeDict = {
   hero: {
     eyebrow: 'Portfólio — 2026',
-    title: 'Construo software escalável e agentes de IA, de ponta a ponta.',
+    title: 'Desenvolvo software que escala e agentes de IA que resolvem.',
     intro:
       'Olá, sou o Carlos Eduardo — desenvolvedor Full Stack. Trabalho com Angular, React e .NET e construo agentes de IA com MCP.',
     photoAlt: 'Retrato de Carlos Eduardo',

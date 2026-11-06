@@ -121,6 +121,11 @@
   line-height: 0.98;
   letter-spacing: -0.05em;
 }
+/* pt-BR title has longer words ('Desenvolvo software…'): at 7vw it broke into 5 lines around
+   1440px and climbed over the face/shirt (contrast < 4.5:1). 6vw / 92px keeps it at 3 lines. */
+.home-hero__title:lang(pt) {
+  font-size: clamp(46px, 6vw, 92px);
+}
 .home-hero__intro {
   flex: 0 1 320px;
   margin: 0;

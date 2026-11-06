@@ -1,3 +1,6 @@
+/// <reference types="node" />
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
 import { screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { renderApp } from '../test/renderApp'
@@ -95,10 +98,20 @@ describe('HomePage', () => {
     renderApp('/')
     await user.click(screen.getByRole('button', { name: 'Ver em português' }))
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
-      'Construo software escalável e agentes de IA, de ponta a ponta.',
+      'Desenvolvo software que escala e agentes de IA que resolvem.',
     )
     expect(screen.getByRole('link', { name: 'Ver todos os projetos (03)' })).toBeInTheDocument()
     expect(screen.getByText('Gestão · React, .NET')).toBeInTheDocument()
     expect(document.title).toBe('Carlos Eduardo — Desenvolvedor Full Stack')
+  })
+})
+
+// jsdom applies no CSS: guard the pt-only title size that keeps the longer pt-BR h1 at 3 lines (≥ 4.5:1).
+describe('HomePage.css', () => {
+  it('scales the pt-BR hero title down (6vw / 92px) without touching EN', () => {
+    const css = readFileSync(resolve(process.cwd(), 'src/pages/HomePage.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '')
+    const rule = (sel: string) => [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].find(([, s]) => s.trim() === sel)?.[2] ?? ''
+    expect(rule('.home-hero__title:lang(pt)')).toMatch(/font-size:\s*clamp\(46px,\s*6vw,\s*92px\)/)
+    expect(rule('.home-hero__title')).toMatch(/font-size:\s*clamp\(46px,\s*7vw,\s*108px\)/)
   })
 })
