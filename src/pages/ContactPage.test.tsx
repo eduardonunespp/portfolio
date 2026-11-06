@@ -33,3 +33,20 @@ describe('Contact page', () => {
     expect(document.title).toBe('Contato — Carlos Eduardo')
   })
 })
+
+describe('Contact page delivery', () => {
+  afterEach(() => vi.unstubAllGlobals())
+
+  it('sends to FormSubmit by default (fetch mocked, nothing leaves the test)', async () => {
+    const fetchMock = vi.fn(async (_url: string, _init?: RequestInit) => new Response('{"success":"true"}', { status: 200 }))
+    vi.stubGlobal('fetch', fetchMock)
+    const user = userEvent.setup()
+    renderApp('/contact')
+    await user.type(screen.getByLabelText("01 — What's your name?"), 'Ana')
+    await user.type(screen.getByLabelText("02 — What's your email?"), 'a@b.co')
+    await user.type(screen.getByLabelText('03 — Tell me about the project'), 'Hi')
+    await user.click(screen.getByRole('button', { name: 'Send message' }))
+    expect(await screen.findByText(/Your message was sent/)).toBeInTheDocument()
+    expect(fetchMock.mock.calls[0][0]).toBe('https://formsubmit.co/ajax/eduardodevssh@gmail.com')
+  })
+})

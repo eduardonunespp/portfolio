@@ -14,9 +14,14 @@ export const contact = {
   status: {
     sending: 'Sending your message…',
     success: "Thanks! Your message was sent — I'll get back to you soon.",
-    error: 'Something went wrong while sending. Please try again or reach out directly.',
+    /** Followed by the `errorFallback` link and a period. */
+    error: 'Something went wrong while sending. Please try again',
     mailto: 'Opening your email app with the message ready to send…',
+    /** Link after the error message, to the pre-filled mailto: */
+    errorFallback: 'or email me directly',
   },
+  /** Subject of the email delivered by the form endpoint. */
+  submissionSubject: (name: string) => `Portfolio contact — ${name}`,
   /** Used when the form falls back to a mailto: link. */
   mailto: {
     subject: (name: string) => `Project inquiry — ${name}`,
