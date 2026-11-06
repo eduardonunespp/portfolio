@@ -31,16 +31,12 @@ TENANT = ('blur', (288, 42, 440, 66))
 REDACTIONS = {
     'chat': [
         TENANT,
-        # Conversation list: avatars, contact names, message previews, tags, phones, badges.
-        ('blur', (436, 700, 1052, 1662)),
-        # Open conversation header: group avatar, group name and tag chip.
-        ('blur', (1078, 92, 1625, 142)),
-        ('blur', (1078, 92, 1160, 196)),
-        # Message bubbles: sender names, quoted replies and message text.
-        ('blur', (1108, 180, 2178, 302)),
-        ('blur', (1108, 334, 2178, 628)),
-        ('blur', (1108, 698, 1528, 884)),
-        ('blur', (1108, 952, 2178, 1204)),
+        # Phone numbers under each conversation in the list (names, avatars, previews,
+        # tags and messages are intentionally left visible, by the owner's decision).
+        ('blur', (530, 1008, 702, 1046)),
+        ('blur', (530, 1198, 702, 1236)),
+        ('blur', (530, 1388, 702, 1426)),
+        ('blur', (530, 1576, 702, 1610)),
     ],
     'selfbooking': [
         TENANT,

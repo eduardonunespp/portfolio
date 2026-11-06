@@ -18,7 +18,7 @@ describe('HomePage', () => {
     expect(works[0]).toHaveTextContent('CRMundi')
     expect(works[0]).toHaveClass('home-works__item--wide')
     expect(works[1]).not.toHaveClass('home-works__item--wide')
-    expect(within(works[0]).getByRole('img', { name: 'CRMundi ChatMundi inbox (data blurred)' })).toBeInTheDocument()
+    expect(within(works[0]).getByRole('img', { name: 'CRMundi ChatMundi inbox (phone numbers blurred)' })).toBeInTheDocument()
     expect(works[1]).toHaveTextContent('SysLed')
     expect(works[1]).toHaveTextContent('ERP · React, Java')
     expect(works[2]).toHaveTextContent('SysRa')

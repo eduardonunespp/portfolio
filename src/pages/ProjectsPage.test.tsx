@@ -45,13 +45,14 @@ describe('Projects page', () => {
     expect(within(block).queryByText('[Your role]')).not.toBeInTheDocument()
   })
 
-  it('CRMundi has 3 screenshots with blurred-data alt texts, ChatMundi as the cover', () => {
+  it('CRMundi has 3 screenshots with redaction-aware alt texts, ChatMundi as the cover', () => {
     renderApp('/projects')
     const crmundi = projects[0]
     expect(crmundi.images).toHaveLength(3)
-    for (const img of crmundi.images) expect(img.alt.en).toMatch(/\(data blurred\)$/)
-    for (const img of crmundi.images) expect(img.alt.pt).toMatch(/\(dados desfocados\)$/)
-    expect(mainImage()).toHaveAttribute('alt', 'CRMundi ChatMundi inbox (data blurred)')
+    // Every alt says what was redacted.
+    for (const img of crmundi.images) expect(img.alt.en).toMatch(/\((data|phone numbers) blurred\)$/)
+    for (const img of crmundi.images) expect(img.alt.pt).toMatch(/\((dados|telefones) desfocados\)$/)
+    expect(mainImage()).toHaveAttribute('alt', 'CRMundi ChatMundi inbox (phone numbers blurred)')
     expect(mainImage()).toHaveAttribute('srcset', expect.stringMatching(/1200w, .+ 2400w$/))
     expect(within(gallery()).getAllByRole('button')).toHaveLength(2)
   })
@@ -72,7 +73,7 @@ describe('Projects page', () => {
     // The old main image takes the clicked thumbnail's slot.
     const buttons = within(gallery()).getAllByRole('button')
     expect(buttons.map((b) => b.getAttribute('aria-label'))).toEqual([
-      'Show CRMundi ChatMundi inbox (data blurred)',
+      'Show CRMundi ChatMundi inbox (phone numbers blurred)',
       'Show CRMundi Gerente Mundi AI assistant (data blurred)',
     ])
 
@@ -120,7 +121,7 @@ describe('Projects page', () => {
     expect(block.querySelector('.featured__tech')).toHaveTextContent(`Tecnologias: ${CRMUNDI_TECH}`)
 
     const g = within(block).getByRole('group', { name: 'Capturas de tela do CRMundi' })
-    expect(within(g).getByRole('img', { name: 'Caixa de entrada do ChatMundi no CRMundi (dados desfocados)' })).toBeInTheDocument()
+    expect(within(g).getByRole('img', { name: 'Caixa de entrada do ChatMundi no CRMundi (telefones desfocados)' })).toBeInTheDocument()
     expect(
       within(g).getByRole('button', { name: 'Mostrar Solicitações de Self Booking no CRMundi (dados desfocados)' }),
     ).toBeInTheDocument()

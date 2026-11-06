@@ -84,8 +84,8 @@ const data: ProjectInput[] = [
     kind: { en: 'SaaS / Travel CRM', pt: 'SaaS / CRM de turismo' },
     images: [
       image(crmundiChat, crmundiChat1200, 2400, 1358, {
-        en: 'CRMundi ChatMundi inbox (data blurred)',
-        pt: 'Caixa de entrada do ChatMundi no CRMundi (dados desfocados)',
+        en: 'CRMundi ChatMundi inbox (phone numbers blurred)',
+        pt: 'Caixa de entrada do ChatMundi no CRMundi (telefones desfocados)',
       }),
       image(crmundiSelfbooking, crmundiSelfbooking1200, 2400, 1360, {
         en: 'CRMundi Self Booking requests (data blurred)',
