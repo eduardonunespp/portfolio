@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event'
 import { renderApp } from '../test/renderApp'
 
 describe('Experience page', () => {
-  it('renders the intro, CV link and the four jobs in order, newest first', () => {
+  it('renders the intro without a CV link and the four jobs in order, newest first', () => {
     renderApp('/experience')
 
     expect(
