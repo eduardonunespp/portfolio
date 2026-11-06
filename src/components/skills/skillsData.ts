@@ -8,6 +8,8 @@ export interface TechBadge {
   /** Light (inverted) badge — the primary technology of the group. */
   primary?: boolean
   icon?: TechIconKey
+  /** The logo is the wordmark itself: show it alone (wider) and keep the label for screen readers only. */
+  iconOnly?: boolean
 }
 
 export interface EngineeringArea {
@@ -33,7 +35,7 @@ export const engineeringAreas: EngineeringArea[] = [
   {
     id: 'backend',
     tech: [
-      { label: '.NET', primary: true, icon: 'dotnet' },
+      { label: '.NET', primary: true, icon: 'dotnet', iconOnly: true },
       { label: 'Java', icon: 'java' },
       { label: 'Spring', icon: 'spring' },
       { label: 'Python', icon: 'python' },
