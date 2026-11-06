@@ -8,7 +8,7 @@ export const projects = {
   featured: {
     eyebrow: 'Featured',
     galleryLabel: (name: string) => `${name} screenshots`,
-    /** Label of a thumbnail button, e.g. "Show CRMundi Self Booking requests (data blurred)". */
+    /** Label of a thumbnail button, e.g. "Show CRMundi Self Booking requests". */
     show: (alt: string) => `Show ${alt}`,
   },
 }

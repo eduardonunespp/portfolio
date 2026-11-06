@@ -88,8 +88,8 @@ const data: ProjectInput[] = [
         pt: 'Caixa de entrada do ChatMundi no CRMundi (telefones desfocados)',
       }),
       image(crmundiSelfbooking, crmundiSelfbooking1200, 2400, 1360, {
-        en: 'CRMundi Self Booking requests (data blurred)',
-        pt: 'Solicitações de Self Booking no CRMundi (dados desfocados)',
+        en: 'CRMundi Self Booking requests',
+        pt: 'Solicitações de Self Booking no CRMundi',
       }),
       image(crmundiGerente, crmundiGerente1200, 2400, 1359, {
         en: 'CRMundi Gerente Mundi AI assistant (data blurred)',

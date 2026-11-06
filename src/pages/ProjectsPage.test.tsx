@@ -49,9 +49,17 @@ describe('Projects page', () => {
     renderApp('/projects')
     const crmundi = projects[0]
     expect(crmundi.images).toHaveLength(3)
-    // Every alt says what was redacted.
-    for (const img of crmundi.images) expect(img.alt.en).toMatch(/\((data|phone numbers) blurred\)$/)
-    for (const img of crmundi.images) expect(img.alt.pt).toMatch(/\((dados|telefones) desfocados\)$/)
+    // Alts say what was redacted (Self Booking only has the tenant code blurred, so no note).
+    expect(crmundi.images.map((img) => img.alt.en)).toEqual([
+      'CRMundi ChatMundi inbox (phone numbers blurred)',
+      'CRMundi Self Booking requests',
+      'CRMundi Gerente Mundi AI assistant (data blurred)',
+    ])
+    expect(crmundi.images.map((img) => img.alt.pt)).toEqual([
+      'Caixa de entrada do ChatMundi no CRMundi (telefones desfocados)',
+      'Solicitações de Self Booking no CRMundi',
+      'Assistente de IA Gerente Mundi no CRMundi (dados desfocados)',
+    ])
     expect(mainImage()).toHaveAttribute('alt', 'CRMundi ChatMundi inbox (phone numbers blurred)')
     expect(mainImage()).toHaveAttribute('srcset', expect.stringMatching(/1200w, .+ 2400w$/))
     expect(within(gallery()).getAllByRole('button')).toHaveLength(2)
@@ -63,12 +71,12 @@ describe('Projects page', () => {
     const chatSrc = mainImage().getAttribute('src')
 
     const selfBooking = within(gallery()).getByRole('button', {
-      name: 'Show CRMundi Self Booking requests (data blurred)',
+      name: 'Show CRMundi Self Booking requests',
     })
     expect(selfBooking).toHaveAttribute('aria-controls', gallery().querySelector('.featured__main')!.id)
     await user.click(selfBooking)
 
-    expect(mainImage()).toHaveAttribute('alt', 'CRMundi Self Booking requests (data blurred)')
+    expect(mainImage()).toHaveAttribute('alt', 'CRMundi Self Booking requests')
     expect(mainImage().getAttribute('src')).not.toBe(chatSrc)
     // The old main image takes the clicked thumbnail's slot.
     const buttons = within(gallery()).getAllByRole('button')
@@ -81,7 +89,7 @@ describe('Projects page', () => {
     await user.keyboard('{Enter}')
     expect(mainImage()).toHaveAttribute('alt', 'CRMundi Gerente Mundi AI assistant (data blurred)')
     await user.keyboard(' ')
-    expect(mainImage()).toHaveAttribute('alt', 'CRMundi Self Booking requests (data blurred)')
+    expect(mainImage()).toHaveAttribute('alt', 'CRMundi Self Booking requests')
   })
 
   it('has no technology filter and no outbound links in the project rows', () => {
@@ -123,7 +131,7 @@ describe('Projects page', () => {
     const g = within(block).getByRole('group', { name: 'Capturas de tela do CRMundi' })
     expect(within(g).getByRole('img', { name: 'Caixa de entrada do ChatMundi no CRMundi (telefones desfocados)' })).toBeInTheDocument()
     expect(
-      within(g).getByRole('button', { name: 'Mostrar Solicitações de Self Booking no CRMundi (dados desfocados)' }),
+      within(g).getByRole('button', { name: 'Mostrar Solicitações de Self Booking no CRMundi' }),
     ).toBeInTheDocument()
     expect(screen.getByRole('img', { name: 'Tela de login do SysLed' })).toBeInTheDocument()
     expect(screen.getByText('Gestão')).toBeInTheDocument()
