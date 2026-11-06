@@ -13,8 +13,6 @@ export const site = {
   whatsapp: { display: '+55 (85) 99613-2791', url: 'https://wa.me/5585996132791' },
   github: { display: '/eduardonunespp', href: 'https://github.com/eduardonunespp' },
   linkedin: { display: '/in/carlos-eduardo-2a29b4285', href: 'https://www.linkedin.com/in/carlos-eduardo-2a29b4285/' },
-  /** No CV yet. Last consumer is the Experience page CV link (removed by #3); delete this field once that lands. */
-  cvUrl: '#',
   contactEndpoint: import.meta.env.VITE_CONTACT_ENDPOINT as string | undefined,
 } as const
 

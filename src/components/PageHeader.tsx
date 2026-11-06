@@ -3,7 +3,7 @@ import type { ReactNode } from 'react'
 interface PageHeaderProps {
   eyebrow: string
   title: string
-  /** Optional right-hand slot (CV link, stats…). */
+  /** Optional right-hand slot (stats, links…). */
   aside?: ReactNode
 }
 
