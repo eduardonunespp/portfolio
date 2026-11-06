@@ -33,6 +33,8 @@ export const common = {
     github: 'GitHub',
     linkedin: 'LinkedIn',
     whatsapp: 'WhatsApp',
+    /** Prefilled message of the direct WhatsApp link. */
+    whatsappGreeting: 'Hi Carlos, I saw your portfolio and would like to talk.',
     email: 'Email',
     phone: 'Phone',
   },

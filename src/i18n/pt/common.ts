@@ -32,6 +32,7 @@ export const common: CommonDict = {
     github: 'GitHub',
     linkedin: 'LinkedIn',
     whatsapp: 'WhatsApp',
+    whatsappGreeting: 'Olá Carlos, vi seu portfólio e gostaria de conversar.',
     email: 'E-mail',
     phone: 'Telefone',
   },

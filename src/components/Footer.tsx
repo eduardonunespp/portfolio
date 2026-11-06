@@ -1,17 +1,17 @@
 import { Link } from 'react-router-dom'
 import { useI18n } from '../i18n/useI18n'
 import { navOrder, paths } from '../paths'
-import { externalLinkProps, site } from '../config/site'
+import { externalLinkProps, site, whatsappHref } from '../config/site'
 
 const YEAR = new Date().getFullYear()
 
 /** Footer; its colors are the inverse of the page theme (see global.css). */
 export function Footer() {
-  const { t } = useI18n()
+  const { t, lang } = useI18n()
   const social = [
     { label: t.common.social.github, href: site.github.href },
     { label: t.common.social.linkedin, href: site.linkedin.href },
-    { label: t.common.social.whatsapp, href: site.whatsapp.href },
+    { label: t.common.social.whatsapp, href: whatsappHref(lang) },
   ]
 
   return (

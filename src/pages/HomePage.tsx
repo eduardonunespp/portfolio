@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { LetsTalkCta } from '../components/LetsTalkCta'
-import { emailHref, externalLinkProps, isPlaceholder, site } from '../config/site'
+import { emailHref, externalLinkProps, isPlaceholder, site, whatsappHref } from '../config/site'
 import { pad2, projects } from '../data/projects'
 import hero from '../assets/hero.webp'
 import hero768 from '../assets/hero-768.webp'
@@ -176,6 +176,14 @@ export default function HomePage() {
             <dd>
               <a className="ulink" href={site.phone.href}>
                 {site.phone.display}
+              </a>
+            </dd>
+          </div>
+          <div>
+            <dt className="label">{t.common.social.whatsapp}</dt>
+            <dd>
+              <a className="ulink" href={whatsappHref(lang)} {...externalLinkProps(whatsappHref(lang))}>
+                {site.whatsapp.display}
               </a>
             </dd>
           </div>

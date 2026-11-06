@@ -1,15 +1,15 @@
 import { useId } from 'react'
-import { emailHref, externalLinkProps, site } from '../../config/site'
+import { emailHref, externalLinkProps, site, whatsappHref } from '../../config/site'
 import { useI18n } from '../../i18n/useI18n'
 
 /** "Or reach out directly" list of contact channels from src/config/site.ts. */
 export function ContactChannels() {
-  const { t } = useI18n()
+  const { t, lang } = useI18n()
   const headingId = useId()
 
   const channels = [
     { label: t.common.social.email, display: site.email, href: emailHref },
-    { label: t.common.social.whatsapp, display: site.whatsapp.display, href: site.whatsapp.href },
+    { label: t.common.social.whatsapp, display: site.whatsapp.display, href: whatsappHref(lang) },
     { label: t.common.social.linkedin, display: site.linkedin.display, href: site.linkedin.href },
     { label: t.common.social.github, display: site.github.display, href: site.github.href },
   ]

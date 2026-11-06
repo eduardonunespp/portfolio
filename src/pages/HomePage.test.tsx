@@ -27,11 +27,13 @@ describe('HomePage', () => {
     )
   })
 
-  it('renders the CTA with placeholder contacts', () => {
+  it('renders the CTA with the real contacts', () => {
     renderApp('/')
     const cta = screen.getByRole('region', { name: '(04) Have a project in mind?' })
     expect(within(cta).getByRole('link', { name: "Let's talk" })).toHaveAttribute('href', '/contact')
-    expect(within(cta).getByRole('link', { name: '[your@email.com]' })).toHaveAttribute('href', '#')
+    expect(within(cta).getByRole('link', { name: 'eduardodevssh@gmail.com' })).toHaveAttribute('href', 'mailto:eduardodevssh@gmail.com')
+    const numbers = within(cta).getAllByRole('link', { name: '+55 (85) 99613-2791' }).map((a) => a.getAttribute('href'))
+    expect(numbers).toContain('tel:+5585996132791')
   })
 
   it('renders the portrait as the hero image (LCP: eager, high priority, responsive)', () => {
