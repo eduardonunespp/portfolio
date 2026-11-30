@@ -12,7 +12,7 @@ export const home: HomeDict = {
     ariaLabel: 'Destaques',
     stacks: { term: 'Stacks', value: 'Angular, React, .NET e Java' },
     experience: { term: 'Experiência', value: 'Mais de 4 anos em projetos de alto impacto' },
-    cloud: { term: 'Cloud', value: 'AWS (ECS, Lambda, S3) e CI/CD' },
+    cloud: { term: 'Cloud', value: 'AWS, Azure e CI/CD' },
     links: { term: 'Links' },
   },
   about: {

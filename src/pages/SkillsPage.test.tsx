@@ -70,7 +70,7 @@ describe('Skills page', () => {
     expect(card('Databases')).toHaveTextContent('one schema per tenant')
     expect(card('Front-end')).toHaveTextContent('Angular 20')
     expect(pills('UI & styling')).toContain('PrimeNG')
-    expect(badges('Cloud & DevOps')).toEqual(['AWS', 'GitLab'])
+    expect(badges('Cloud & DevOps')).toEqual(['AWS', 'Azure', 'GitLab'])
     expect(pills('Cloud & DevOps')).toEqual(['ECS Fargate', 'Lambda', 'S3', 'CI/CD pipelines'])
     expect(pills('Integrations & APIs')).toEqual([
       'WhatsApp (Evolution API, Cloud API)',

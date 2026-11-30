@@ -80,7 +80,7 @@ export const skills: SkillsDict = {
       cloudDevops: {
         title: 'Cloud & DevOps',
         description:
-          'Serviços conteinerizados no AWS ECS Fargate, jobs serverless no Lambda e armazenamento no S3, com deploy pelo GitLab CI/CD.',
+          'Serviços conteinerizados no AWS ECS Fargate, jobs serverless no Lambda e armazenamento no S3, além de Microsoft Azure, com deploy pelo GitLab CI/CD.',
         skills: ['ECS Fargate', 'Lambda', 'S3', 'Pipelines de CI/CD'],
       },
       integrations: {

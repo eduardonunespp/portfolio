@@ -22,6 +22,7 @@ import {
   siWhatsapp,
 } from 'simple-icons'
 import awsSvg from '../../assets/tech/amazonwebservices.svg?raw'
+import azureSvg from '../../assets/tech/azure.svg?raw'
 import angularMaterialSvg from '../../assets/tech/angularmaterial.svg?raw'
 import entityFrameworkSvg from '../../assets/tech/entityframeworkcore.svg?raw'
 import javaSvg from '../../assets/tech/java.svg?raw'
@@ -45,6 +46,7 @@ export type TechIconKey =
   | 'fastapi'
   | 'mysql'
   | 'aws'
+  | 'azure'
   | 'gitlab'
   | 'primeng'
   | 'whatsapp'
@@ -102,6 +104,7 @@ export const techIcons: Record<TechIconKey, TechIcon> = {
   fastapi: fromSimpleIcons(siFastapi, 'FastAPI'), // #009688 4.3:1 on dark
   mysql: fromSimpleIcons(siMysql, 'MySQL'), // #4479A1 3.4:1 on dark
   aws: fromDevicon(awsSvg, 'Amazon Web Services', { brandColor: '#FF9900' }), // 7.4:1 on dark
+  azure: fromDevicon(azureSvg, 'Microsoft Azure', { brandColor: '#0078D4', onDark: '#3A9BEB' }), // #0078D4 4.2:1 on light, 3.5 → 6.2:1 on dark
   gitlab: fromSimpleIcons(siGitlab, 'GitLab'), // #FC6D26 5.6:1 on dark
   primeng: fromSimpleIcons(siPrimeng, 'PrimeNG'), // #DD0031 3.1:1 on pill
   whatsapp: fromSimpleIcons(siWhatsapp, 'WhatsApp'), // #25D366 8.0:1 on pill

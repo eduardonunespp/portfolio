@@ -62,6 +62,7 @@ export const engineeringAreas: EngineeringArea[] = [
     id: 'cloudDevops',
     tech: [
       { label: 'AWS', icon: 'aws' },
+      { label: 'Azure', icon: 'azure' },
       { label: 'GitLab', icon: 'gitlab' },
     ],
   },

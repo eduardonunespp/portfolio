@@ -10,7 +10,7 @@ export const home = {
     ariaLabel: 'Highlights',
     stacks: { term: 'Stacks', value: 'Angular, React, .NET and Java' },
     experience: { term: 'Experience', value: '4+ years on high-impact projects' },
-    cloud: { term: 'Cloud', value: 'AWS (ECS, Lambda, S3) and CI/CD' },
+    cloud: { term: 'Cloud', value: 'AWS, Azure and CI/CD' },
     links: { term: 'Links' },
   },
   about: {

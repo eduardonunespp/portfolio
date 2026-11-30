@@ -12,6 +12,7 @@ MIT License — Copyright (c) 2015 konpa.
 | `entityframeworkcore.svg` | `entityframeworkcore/entityframeworkcore-plain.svg` |
 | `angularmaterial.svg` | `angularmaterial/angularmaterial-plain.svg` |
 | `amazonwebservices.svg` | `amazonwebservices/amazonwebservices-plain.svg` |
+| `azure.svg` | `azure/azure-plain.svg` |
 
 Change from the originals: the `fill` attributes were removed; the brand
 colour for each background is set in `src/components/skills/techIcons.ts`.
