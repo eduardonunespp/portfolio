@@ -21,7 +21,7 @@ export interface ExperienceDict {
 
 export const experience: ExperienceDict = {
   eyebrow: 'Experience',
-  title: 'From internship to full-stack development.',
+  title: '4+ years building software end to end.',
   present: 'Present',
   jobs: {
     metamundi: {

@@ -7,7 +7,7 @@ describe('Experience page', () => {
     renderApp('/experience')
 
     expect(
-      screen.getByRole('heading', { level: 1, name: 'From internship to full-stack development.' }),
+      screen.getByRole('heading', { level: 1, name: '4+ years building software end to end.' }),
     ).toBeInTheDocument()
     expect(screen.queryByRole('link', { name: /CV/ })).not.toBeInTheDocument()
     expect(document.querySelector('a[download]')).toBeNull()
@@ -55,7 +55,7 @@ describe('Experience page', () => {
     renderApp('/experience')
     await user.click(screen.getByRole('button', { name: 'Ver em português' }))
     expect(
-      screen.getByRole('heading', { level: 1, name: 'Do estágio ao desenvolvimento full stack.' }),
+      screen.getByRole('heading', { level: 1, name: '4+ anos construindo software de ponta a ponta.' }),
     ).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Núcleo de Desenvolvimento de Software' })).toBeInTheDocument()
     expect(screen.queryByRole('link', { name: /currículo|CV/i })).not.toBeInTheDocument()

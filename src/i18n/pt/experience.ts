@@ -3,7 +3,7 @@ import type { ExperienceDict } from '../en/experience'
 /** Experience page copy (pt-BR). Must satisfy the EN shape. */
 export const experience: ExperienceDict = {
   eyebrow: 'Experiência',
-  title: 'Do estágio ao desenvolvimento full stack.',
+  title: '4+ anos construindo software de ponta a ponta.',
   present: 'Atual',
   jobs: {
     metamundi: {
