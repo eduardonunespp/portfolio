@@ -117,12 +117,13 @@ export function techIconColor(key: TechIconKey, surface: TechSurface): string {
   return (surface === 'light' ? icon.onLight : icon.onDark) ?? icon.brandColor
 }
 
-/** Pills that name a technology (brand names are the same in every language). */
+/** Pills that name a technology (keyed by the exact pill text in each language). */
 export const pillIcons: Record<string, TechIconKey> = {
   'Angular Material': 'angularMaterial',
   Bootstrap: 'bootstrap',
   'Nx Workspace': 'nx',
   PrimeNG: 'primeng',
-  'WhatsApp (Evolution API, Cloud API)': 'whatsapp',
+  'WhatsApp (Evolution API, Meta Cloud API)': 'whatsapp',
+  'WhatsApp (Evolution API, Cloud API oficial da Meta)': 'whatsapp',
   Chatwoot: 'chatwoot',
 }

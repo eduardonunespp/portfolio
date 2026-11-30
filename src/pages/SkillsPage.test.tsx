@@ -73,7 +73,7 @@ describe('Skills page', () => {
     expect(badges('Cloud & DevOps')).toEqual(['AWS', 'Azure', 'GitLab'])
     expect(pills('Cloud & DevOps')).toEqual(['ECS Fargate', 'Lambda', 'S3', 'CI/CD pipelines'])
     expect(pills('Integrations & APIs')).toEqual([
-      'WhatsApp (Evolution API, Cloud API)',
+      'WhatsApp (Evolution API, Meta Cloud API)',
       'Chatwoot',
       'Amadeus GDS',
       'NDC',

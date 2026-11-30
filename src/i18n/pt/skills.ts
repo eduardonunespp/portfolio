@@ -87,7 +87,7 @@ export const skills: SkillsDict = {
         title: 'Integrações e APIs',
         description: 'Fornecedores de viagens e provedores de mensageria integrados a produtos multi-tenant.',
         skills: [
-          'WhatsApp (Evolution API, Cloud API)',
+          'WhatsApp (Evolution API, Cloud API oficial da Meta)',
           'Chatwoot',
           'Amadeus GDS',
           'NDC',

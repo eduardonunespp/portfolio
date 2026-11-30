@@ -137,7 +137,7 @@ export const skills: SkillsDict = {
         title: 'Integrations & APIs',
         description: 'Third-party travel and messaging providers wired into multi-tenant products.',
         skills: [
-          'WhatsApp (Evolution API, Cloud API)',
+          'WhatsApp (Evolution API, Meta Cloud API)',
           'Chatwoot',
           'Amadeus GDS',
           'NDC',

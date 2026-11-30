@@ -8,7 +8,11 @@ const mappedBadges = [
   'Angular', 'React', 'TS', '.NET', 'Java', 'Spring', 'Python', 'FastAPI',
   'SQL', 'EF', 'MySQL', 'RxJs', 'Query', 'AWS', 'GitLab',
 ]
-const mappedPills = ['Angular Material', 'PrimeNG', 'Bootstrap', 'Nx Workspace', 'WhatsApp (Evolution API, Cloud API)', 'Chatwoot']
+const mappedPills = ['Angular Material', 'PrimeNG', 'Bootstrap', 'Nx Workspace', 'WhatsApp (Evolution API, Meta Cloud API)', 'Chatwoot']
+// Pills whose text is translated: EN label → pt-BR label.
+const ptPill: Record<string, string> = {
+  'WhatsApp (Evolution API, Meta Cloud API)': 'WhatsApp (Evolution API, Cloud API oficial da Meta)',
+}
 const textOnly = [
   'Metronic', 'Design patterns', 'Scalable architecture', 'Performance optimization', 'Code review', 'Mentoring',
   'ECS Fargate', 'Lambda', 'S3', 'CI/CD pipelines', 'Amadeus GDS', 'NDC', 'SOAP/XML', 'Multi-tenant SaaS', 'RBAC',
@@ -84,7 +88,7 @@ describe('Skills technology icons', () => {
     const user = userEvent.setup()
     renderApp('/skills')
     await user.click(screen.getByRole('button', { name: 'Ver em português' }))
-    for (const label of [...mappedBadges, ...mappedPills]) {
+    for (const label of [...mappedBadges, ...mappedPills.map((l) => ptPill[l] ?? l)]) {
       expect(itemByText(label).querySelector('svg[aria-hidden="true"]')).not.toBeNull()
     }
     expect(itemByText('Padrões de projeto').querySelector('svg')).toBeNull()
@@ -105,7 +109,7 @@ describe('Skills technology icons', () => {
     ['AWS', '#FF9900'],
     ['GitLab', '#FC6D26'],
     ['PrimeNG', '#DD0031'],
-    ['WhatsApp (Evolution API, Cloud API)', '#25D366'],
+    ['WhatsApp (Evolution API, Meta Cloud API)', '#25D366'],
     ['Chatwoot', '#1F93FF'],
     ['SQL', '#CC2927'],
     ['EF', '#9B7CF5'],
@@ -130,7 +134,7 @@ describe('Skills technology icons', () => {
       ...engineeringAreas.flatMap((area) =>
         (area.tech ?? []).flatMap((t) => (t.icon ? [[t.icon, t.primary ? 'light' : 'dark'] as [TechIconKey, TechSurface]] : [])),
       ),
-      ...Object.values(pillIcons).map((key) => [key, 'dark'] as [TechIconKey, TechSurface]),
+      ...[...new Set(Object.values(pillIcons))].map((key) => [key, 'dark'] as [TechIconKey, TechSurface]),
     ]
     expect(usages).toHaveLength(Object.keys(techIcons).length)
     for (const [key, surface] of usages) {
