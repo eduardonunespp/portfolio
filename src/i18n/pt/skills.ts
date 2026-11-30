@@ -55,7 +55,7 @@ export const skills: SkillsDict = {
       },
       stateData: {
         title: 'Estado e dados no front-end',
-        description: 'Fluxos reativos com RxJs, além de cache e sincronização com APIs usando React Query.',
+        description: 'Fluxos reativos com RxJS, além de cache e sincronização com APIs usando React Query.',
       },
       uiStyling: {
         title: 'UI e estilização',

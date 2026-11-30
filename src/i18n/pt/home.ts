@@ -18,11 +18,11 @@ export const home: HomeDict = {
   about: {
     heading: '(01) Sobre',
     lead: 'Transformo requisitos de usuários e do negócio em soluções escaláveis, duradouras, seguras e com bom custo-benefício.',
-    body: 'Sou desenvolvedor Full Stack com mais de 4 anos de experiência em projetos de software de alto impacto Busco soluções que atendam às necessidades específicas de cada projeto, garantindo eficiência e sucesso a longo prazo.',
+    body: 'Sou desenvolvedor Full Stack com mais de 4 anos de experiência em projetos de software de alto impacto. Busco soluções que atendam às necessidades específicas de cada projeto, garantindo eficiência e sucesso a longo prazo.',
     link: 'Experiência completa',
   },
   ai: {
-    eyebrow: '(03) IA aplicada',
+    eyebrow: '(03) IA',
     title: 'IA aplicada, onde faz diferença.',
     intro:
       'Quando o problema pede, integro modelos de linguagem a ferramentas, APIs e dados — com servidores MCP e agentes.',

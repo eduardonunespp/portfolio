@@ -105,7 +105,7 @@ export const skills: SkillsDict = {
       },
       stateData: {
         title: 'Front-end state & data',
-        description: 'Reactive flows with RxJs, plus caching and API sync with React Query.',
+        description: 'Reactive flows with RxJS, plus caching and API sync with React Query.',
       },
       uiStyling: {
         title: 'UI & styling',
@@ -130,7 +130,7 @@ export const skills: SkillsDict = {
       cloudDevops: {
         title: 'Cloud & DevOps',
         description:
-          'Containerised services on AWS ECS Fargate, serverless Lambda jobs and S3 storage, plus Microsoft Azure, shipped through GitLab CI/CD.',
+          'Containerized services on AWS ECS Fargate, serverless Lambda jobs and S3 storage, plus Microsoft Azure, shipped through GitLab CI/CD.',
         skills: ['ECS Fargate', 'Lambda', 'S3', 'CI/CD pipelines'],
       },
       integrations: {

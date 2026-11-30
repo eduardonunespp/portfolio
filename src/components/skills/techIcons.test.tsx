@@ -6,7 +6,7 @@ import { pillIcons, techIconColor, techIcons, type TechIconKey, type TechSurface
 
 const mappedBadges = [
   'Angular', 'React', 'TS', '.NET', 'Java', 'Spring', 'Python', 'FastAPI',
-  'SQL', 'EF', 'MySQL', 'RxJs', 'Query', 'AWS', 'GitLab',
+  'SQL', 'EF', 'MySQL', 'RxJS', 'Query', 'AWS', 'GitLab',
 ]
 const mappedPills = ['Angular Material', 'PrimeNG', 'Bootstrap', 'Nx Workspace', 'WhatsApp (Evolution API, Meta Cloud API)', 'Chatwoot']
 // Pills whose text is translated: EN label → pt-BR label.
@@ -113,7 +113,7 @@ describe('Skills technology icons', () => {
     ['Chatwoot', '#1F93FF'],
     ['SQL', '#CC2927'],
     ['EF', '#9B7CF5'],
-    ['RxJs', '#B7178C'],
+    ['RxJS', '#B7178C'],
     ['Query', '#FF4154'],
     ['Angular Material', '#FFA726'],
     ['Bootstrap', '#7952B3'],

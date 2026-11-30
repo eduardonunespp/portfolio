@@ -50,7 +50,7 @@ export const engineeringAreas: EngineeringArea[] = [
   {
     id: 'stateData',
     tech: [
-      { label: 'RxJs', icon: 'rxjs' },
+      { label: 'RxJS', icon: 'rxjs' },
       { label: 'Query', icon: 'reactQuery' },
     ],
   },

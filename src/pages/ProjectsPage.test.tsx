@@ -4,7 +4,7 @@ import { projects } from '../data/projects'
 import { renderApp } from '../test/renderApp'
 
 const CRMUNDI_TECH =
-  'React.JS · Angular 20 · PrimeNG · Python 3.12 · FastAPI · MySQL (multi-schema) · AWS (ECS Fargate, Lambda, S3) · GitLab CI/CD'
+  'React · Angular 20 · PrimeNG · Python 3.12 · FastAPI · MySQL (multi-schema) · AWS (ECS Fargate, Lambda, S3) · GitLab CI/CD'
 
 function list() {
   return screen.getAllByRole('list').find((l) => l.classList.contains('projects-list'))!
@@ -120,12 +120,12 @@ describe('Projects page', () => {
     const block = featured()
     expect(within(block).getByText('Destaque')).toBeInTheDocument()
     expect(within(block).getByText('SaaS / CRM de turismo')).toBeInTheDocument()
-    expect(within(block).getByText(/^Plataforma SaaS multi-tenant para agências de viagem/)).toBeInTheDocument()
+    expect(block).toHaveTextContent('Plataforma SaaS multi-tenant para agências de viagens, com um schema MySQL')
     const labels = within(block).getAllByRole('heading', { level: 3 }).map((h) => h.textContent)
     expect(labels).toEqual(['Atendimento', 'Integrações', 'Módulos'])
     expect(within(block).getByText(/^O ChatMundi, um serviço dedicado em FastAPI/)).toBeInTheDocument()
     expect(within(block).getByText(/^A busca de voos e hotéis/)).toBeInTheDocument()
-    expect(within(block).getByText(/^Módulos satélites/)).toBeInTheDocument()
+    expect(within(block).getByText(/^Módulos satélite,/)).toBeInTheDocument()
     expect(block.querySelector('.featured__tech')).toHaveTextContent(`Tecnologias: ${CRMUNDI_TECH}`)
 
     const g = within(block).getByRole('group', { name: 'Capturas de tela do CRMundi' })

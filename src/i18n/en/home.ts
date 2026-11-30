@@ -20,7 +20,7 @@ export const home = {
     link: 'Full experience',
   },
   ai: {
-    eyebrow: '(03) Applied AI',
+    eyebrow: '(03) AI',
     title: 'Applied AI, where it counts.',
     intro:
       'When the problem calls for it, I connect language models to tools, APIs and data — with MCP servers and agents.',

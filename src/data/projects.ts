@@ -99,7 +99,7 @@ const data: ProjectInput[] = [
     cats: ['React', 'Angular'],
     desc: {
       en: 'Multi-tenant SaaS platform for travel agencies, with one isolated MySQL schema per tenant behind a central FastAPI API. Covers the full sales lifecycle — customer management, sales, financials and reporting — gated by subscription plan and fine-grained RBAC.',
-      pt: 'Plataforma SaaS multi-tenant para agências de viagem, com um schema MySQL isolado por tenant, acessado por meio de uma API central em FastAPI. Cobre todo o ciclo de vendas — gestão de clientes, vendas, financeiro e relatórios — com acesso controlado por plano de assinatura e RBAC granular.',
+      pt: 'Plataforma SaaS multi-tenant para agências de viagens, com um schema MySQL isolado por tenant, acessado por meio de uma API central em FastAPI. Cobre todo o ciclo de vendas — gestão de clientes, vendas, financeiro e relatórios — com acesso controlado por plano de assinatura e RBAC granular.',
     },
     sections: [
       {
@@ -120,12 +120,12 @@ const data: ProjectInput[] = [
         label: { en: 'Modules', pt: 'Módulos' },
         body: {
           en: 'Plan-gated satellite modules extend the core: Self-Mundi (customer self-service portal), Milhas-Mundi (mileage management), Auditoria-Mundi (financial audit/reconciliation) and a Super-Admin panel for plans, tenants and subscriptions — plus a broadcast messaging module (CEO plan) for controlled mass WhatsApp dispatch.',
-          pt: 'Módulos satélites, liberados conforme o plano, complementam o núcleo: Self-Mundi (portal de autoatendimento do cliente), Milhas-Mundi (gestão de milhas), Auditoria-Mundi (auditoria e conciliação financeira) e um painel Super-Admin para planos, tenants e assinaturas — além de um módulo de disparo de mensagens (plano CEO) para envios em massa pelo WhatsApp de forma controlada.',
+          pt: 'Módulos satélite, liberados conforme o plano, complementam o núcleo: Self-Mundi (portal de autoatendimento do cliente), Milhas-Mundi (gestão de milhas), Auditoria-Mundi (auditoria e conciliação financeira) e um painel Super-Admin para planos, tenants e assinaturas — além de um módulo de disparo de mensagens (plano CEO) para envios em massa pelo WhatsApp de forma controlada.',
         },
       },
     ],
     tech: same(
-      'React.JS · Angular 20 · PrimeNG · Python 3.12 · FastAPI · MySQL (multi-schema) · AWS (ECS Fargate, Lambda, S3) · GitLab CI/CD',
+      'React · Angular 20 · PrimeNG · Python 3.12 · FastAPI · MySQL (multi-schema) · AWS (ECS Fargate, Lambda, S3) · GitLab CI/CD',
     ),
   },
   {
@@ -138,7 +138,7 @@ const data: ProjectInput[] = [
       en: 'Platform built for ALED in the lighting sector, covering user management, logistics and financial management.',
       pt: 'Plataforma desenvolvida para a ALED, empresa do setor de iluminação, que abrange gestão de usuários, logística e gestão financeira.',
     },
-    tech: same('React.JS · Bootstrap · Java 17 · Spring Boot · SQL Server · Metronic'),
+    tech: same('React · Bootstrap · Java 17 · Spring Boot · SQL Server · Metronic'),
   },
   {
     id: 'sysra',
