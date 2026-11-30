@@ -96,7 +96,7 @@
   transform: translate(0, -50%);
 }
 
-/* Mobile: smaller circles closer to the edges. */
+/* Tablet: smaller circles closer to the edges. */
 @media (max-width: 899px) {
   .parrow {
     width: 44px;
@@ -107,6 +107,13 @@
   }
   .parrow--next {
     right: 12px;
+  }
+}
+
+/* Phones: hide — they covered content (e.g. the contact textarea); the header menu handles navigation. */
+@media (max-width: 767px) {
+  .parrow {
+    display: none;
   }
 }
 
