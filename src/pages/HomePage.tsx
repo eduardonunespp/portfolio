@@ -49,7 +49,7 @@ export default function HomePage() {
 
       <section aria-label={h.highlights.ariaLabel} className="container home-highlights">
         <dl>
-          {[h.highlights.stacks, h.highlights.experience, h.highlights.ai].map((item) => (
+          {[h.highlights.stacks, h.highlights.experience, h.highlights.cloud].map((item) => (
             <div key={item.term}>
               <dt className="label">{item.term}</dt>
               <dd>{item.value}</dd>
@@ -83,37 +83,6 @@ export default function HomePage() {
               {h.about.link}
             </Link>
           </div>
-        </div>
-      </section>
-
-      <section aria-labelledby="ai-title" className="home-ai">
-        <div className="container home-ai__inner">
-          <div className="home-ai__top">
-            <div className="home-ai__heading">
-              <p className="home-ai__eyebrow">
-                <span aria-hidden="true" className="dot" />
-                {h.ai.eyebrow}
-              </p>
-              <h2 id="ai-title" className="home-ai__title">
-                {h.ai.title}
-              </h2>
-            </div>
-            <p className="home-ai__intro">{h.ai.intro}</p>
-          </div>
-          <ol className="home-ai__list">
-            {h.ai.items.map((item, i) => (
-              <li key={item.title}>
-                <span aria-hidden="true" className="home-ai__num">
-                  {pad2(i + 1)}
-                </span>
-                <h3>{item.title}</h3>
-                <p>{item.text}</p>
-              </li>
-            ))}
-          </ol>
-          <Link className="ulink ulink--block home-ai__link" to={`${paths.skills}#ai`}>
-            {h.ai.link}
-          </Link>
         </div>
       </section>
 
@@ -156,6 +125,37 @@ export default function HomePage() {
             </li>
           ))}
         </ul>
+      </section>
+
+      <section aria-labelledby="ai-title" className="home-ai">
+        <div className="container home-ai__inner">
+          <div className="home-ai__top">
+            <div className="home-ai__heading">
+              <p className="home-ai__eyebrow">
+                <span aria-hidden="true" className="dot" />
+                {h.ai.eyebrow}
+              </p>
+              <h2 id="ai-title" className="home-ai__title">
+                {h.ai.title}
+              </h2>
+            </div>
+            <p className="home-ai__intro">{h.ai.intro}</p>
+          </div>
+          <ol className="home-ai__list">
+            {h.ai.items.map((item, i) => (
+              <li key={item.title}>
+                <span aria-hidden="true" className="home-ai__num">
+                  {pad2(i + 1)}
+                </span>
+                <h3>{item.title}</h3>
+                <p>{item.text}</p>
+              </li>
+            ))}
+          </ol>
+          <Link className="ulink ulink--block home-ai__link" to={`${paths.skills}#ai`}>
+            {h.ai.link}
+          </Link>
+        </div>
       </section>
 
       <LetsTalkCta label={`${h.cta.number} ${t.common.cta.heading}`}>

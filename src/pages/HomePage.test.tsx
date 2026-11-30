@@ -9,7 +9,7 @@ describe('HomePage', () => {
   it('renders the hero, sections and selected work in English', () => {
     renderApp('/')
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
-      'I build scalable software and AI agents, end to end.',
+      'Full-stack software, from idea to production.',
     )
     expect(screen.getByRole('link', { name: 'View all projects (03)' })).toHaveAttribute('href', '/projects')
     expect(screen.getByRole('link', { name: 'Explore AI skills' })).toHaveAttribute('href', '/skills#ai')
@@ -98,7 +98,7 @@ describe('HomePage', () => {
     renderApp('/')
     await user.click(screen.getByRole('button', { name: 'Ver em português' }))
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
-      'Desenvolvo software que escala e agentes de IA que resolvem.',
+      'Software full stack, da ideia à produção.',
     )
     expect(screen.getByRole('link', { name: 'Ver todos os projetos (03)' })).toBeInTheDocument()
     expect(screen.getByText('Gestão · React, .NET')).toBeInTheDocument()

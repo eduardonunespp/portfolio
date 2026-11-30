@@ -121,8 +121,8 @@
   line-height: 0.98;
   letter-spacing: -0.05em;
 }
-/* pt-BR title has longer words ('Desenvolvo software…'): at 7vw it broke into 5 lines around
-   1440px and climbed over the face/shirt (contrast < 4.5:1). 6vw / 92px keeps it at 3 lines. */
+/* pt-BR words run longer: at 7vw the title can wrap over the face/shirt (contrast < 4.5:1).
+   6vw / 92px keeps it clear of the portrait. */
 .home-hero__title:lang(pt) {
   font-size: clamp(46px, 6vw, 92px);
 }
@@ -203,8 +203,8 @@
   background: var(--soft);
 }
 .home-ai__inner {
-  padding-top: 112px;
-  padding-bottom: 112px;
+  padding-top: 96px;
+  padding-bottom: 96px;
 }
 .home-ai__top {
   display: flex;
@@ -229,7 +229,7 @@
 }
 .home-ai__title {
   margin: 0;
-  font-size: clamp(36px, 5vw, 72px);
+  font-size: clamp(30px, 3.5vw, 48px);
   font-weight: 400;
   line-height: 1;
   letter-spacing: -0.045em;

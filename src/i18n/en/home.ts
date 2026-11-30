@@ -1,29 +1,29 @@
 export const home = {
   hero: {
     eyebrow: 'Portfolio — 2026',
-    title: 'I build scalable software and AI agents, end to end.',
+    title: 'Full-stack software, from idea to production.',
     intro:
-      "Hi, I'm Carlos Eduardo — a Full Stack Developer working with Angular, React and .NET, and building AI agents with MCP.",
+      "Hi, I'm Carlos Eduardo — a Full Stack Developer working with Angular, React and .NET, from front end to cloud.",
     photoAlt: 'Portrait of Carlos Eduardo',
   },
   highlights: {
     ariaLabel: 'Highlights',
     stacks: { term: 'Stacks', value: 'Angular, React, .NET and Java' },
     experience: { term: 'Experience', value: '4+ years on high-impact projects' },
-    ai: { term: 'AI', value: 'MCP servers, agent orchestration, LLMs' },
+    cloud: { term: 'Cloud', value: 'AWS (ECS, Lambda, S3) and CI/CD' },
     links: { term: 'Links' },
   },
   about: {
     heading: '(01) About',
     lead: 'I turn user and business requirements into scalable, durable, secure and cost-effective solutions.',
-    body: "I'm a Full Stack developer with over 4 years of experience in high-impact software projects, now also building AI agents and MCP integrations. I'm committed to solutions that meet each project's specific needs, ensuring efficiency and long-term success.",
+    body: "I'm a Full Stack developer with over 4 years of experience in high-impact software projects. I'm committed to solutions that meet each project's specific needs, ensuring efficiency and long-term success.",
     link: 'Full experience',
   },
   ai: {
-    eyebrow: '(02) AI & agents',
-    title: 'Beyond the stack: AI agents that do real work.',
+    eyebrow: '(03) Applied AI',
+    title: 'Applied AI, where it counts.',
     intro:
-      'I design MCP servers and orchestrate agents that connect language models to real tools, APIs and data — turning business workflows into reliable automations.',
+      'When the problem calls for it, I connect language models to tools, APIs and data — with MCP servers and agents.',
     items: [
       { title: 'MCP servers', text: 'Secure, structured access for models to tools, APIs and company data.' },
       { title: 'Agent orchestration', text: 'Specialized agents that plan, delegate and verify multi-step workflows.' },
@@ -32,7 +32,7 @@ export const home = {
     link: 'Explore AI skills',
   },
   works: {
-    number: '(03)',
+    number: '(02)',
     title: 'Selected work',
     viewAll: (count: string) => `View all projects (${count})`,
   },
