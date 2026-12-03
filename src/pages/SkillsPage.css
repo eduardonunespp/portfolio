@@ -1,0 +1,253 @@
+/* Skills page (dark theme) — values from design/reference/Skills.dc.html */
+.skills-page .page-header {
+  margin-bottom: 72px;
+}
+.skills-page .page-header__title {
+  max-width: 820px;
+}
+
+/* ---------- Stats (PageHeader aside) ---------- */
+.skills-stats {
+  flex: 0 1 300px;
+  margin: 0;
+  display: flex;
+  gap: 40px;
+}
+.skills-stats dd {
+  margin: 4px 0 0;
+  font-size: 40px;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+/* ---------- Shared pill list ---------- */
+.skills-pills {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 13px;
+}
+.skills-pills li {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid #2e2e2e;
+}
+
+/* ---------- Engineering (featured section, first) ---------- */
+.skills-eng {
+  margin-bottom: 96px;
+}
+.skills-eng__intro {
+  margin-bottom: 40px;
+}
+.skills-eng__eyebrow {
+  margin: 0 0 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+.skills-eng__title {
+  margin: 0 0 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 16px;
+  font-size: clamp(40px, 5vw, 72px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+.skills-eng__count {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+.skills-eng__lead {
+  margin: 0;
+  max-width: 560px;
+  font-size: 17px;
+  color: #c4c4c4;
+}
+
+/* ---------- AI & agents (secondary section, same dark cards) ---------- */
+.skills-ai {
+  scroll-margin-top: 24px;
+}
+.skills-section-title {
+  margin: 0 0 12px;
+  font-size: clamp(28px, 3vw, 40px);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+}
+.skills-ai__lead {
+  margin: 0 0 28px;
+  max-width: 640px;
+  font-size: 15px;
+  color: #a0a0a0;
+}
+/* Four cards: 1 column on phones, 2 × 2 on tablets, one row of 4 from 1100px (no orphan card). */
+.skills-ai__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+@media (min-width: 640px) {
+  .skills-ai__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1100px) {
+  .skills-ai__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.skills-eng__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  columns: 3 320px;
+  column-gap: 12px;
+}
+.skills-eng__list > li {
+  break-inside: avoid;
+  margin-bottom: 12px;
+}
+/* Three columns are guaranteed from 1100px (3 × 320 + gaps + gutters): group the cards
+   01–03 | 04–07 | 08–10, the most even split of the ten cards in reading order. */
+@media (min-width: 1100px) {
+  .skills-eng__list > li:nth-child(4),
+  .skills-eng__list > li:nth-child(8) {
+    break-before: column;
+  }
+}
+
+.skill {
+  padding: 24px;
+  border-radius: 18px;
+  background: #131313;
+  border: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  transition:
+    border-color 0.3s,
+    background 0.3s;
+}
+.skill:hover {
+  border-color: #3a3a3a;
+  background: #171717;
+}
+.skill--pills {
+  gap: 16px;
+}
+.skill__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+/* Tech cards: 8px to the number so three 56px badges stay on one row at 1440. */
+.skill:not(.skill--pills) .skill__top {
+  gap: 8px;
+}
+.skill__tech {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+.skill__badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-width: 48px;
+  height: 56px;
+  padding: 0 16px 0 12px;
+  border-radius: 12px;
+  background: #222222;
+}
+.skill__badge--primary {
+  background: #f5f5f5;
+  color: #0a0a0a;
+}
+/* Wordmark logo (.NET) shown alone: same 56px height, even padding. */
+.skill__badge--icon-only {
+  position: relative;
+  padding: 0 14px;
+}
+.skill__num {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: #6e6e6e;
+}
+.skill__title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 500;
+}
+.skill__title--spaced {
+  margin-bottom: 6px;
+}
+/* Badge card that also lists pills (Cloud & DevOps): title · pills · text, as in the pill cards. */
+.skill__body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.skill__text {
+  margin: 0;
+  font-size: 14px;
+  color: #a0a0a0;
+}
+
+/* ---------- Technology icons ---------- */
+.tech-icon {
+  flex: none;
+  transition: transform 0.2s var(--ease-out);
+}
+.skill__badge .tech-icon {
+  width: 28px;
+  height: 28px;
+}
+.skill__badge--icon-only .tech-icon {
+  width: 36px;
+}
+.skills-pills .tech-icon {
+  width: 22px;
+  height: 22px;
+}
+.skills-pills li.has-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding-left: 8px;
+}
+/* Every pill in a list that has logos gets the taller 40px height, so rows stay even. */
+.skills-pills:has(.has-icon) li {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+}
+.skill__badge:hover .tech-icon,
+.skills-pills li:hover .tech-icon {
+  transform: scale(1.08);
+}
+@media (prefers-reduced-motion: reduce) {
+  .skill__badge:hover .tech-icon,
+  .skills-pills li:hover .tech-icon {
+    transform: none;
+  }
+}

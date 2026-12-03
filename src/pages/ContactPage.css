@@ -1,0 +1,161 @@
+/* Contact page (design/reference/Contato.dc.html) — dark theme */
+.contact-page {
+  --field-line: #333333;
+  --placeholder: #7a7a7a;
+  padding-bottom: 120px;
+}
+.contact-page .page-header {
+  margin-bottom: 96px;
+}
+
+.contact-layout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 64px 96px;
+}
+
+/* ---------- Form ---------- */
+.contact-form {
+  flex: 2 1 520px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+.contact-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.contact-field label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+.contact-field input,
+.contact-field textarea {
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid var(--field-line);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 22px;
+}
+.contact-field input {
+  min-height: 56px;
+}
+.contact-field textarea {
+  padding: 14px 0;
+  resize: vertical;
+}
+.contact-field input::placeholder,
+.contact-field textarea::placeholder {
+  color: var(--placeholder);
+}
+.contact-field input:focus-visible,
+.contact-field textarea:focus-visible {
+  outline: none;
+  border-bottom-color: var(--ink);
+}
+
+.send {
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 64px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--ink);
+  color: var(--paper);
+  font: inherit;
+  font-size: 17px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.send .arrow {
+  transition: transform 0.35s var(--ease-out);
+}
+.send:hover .arrow {
+  transform: translateX(6px);
+}
+.send:disabled {
+  cursor: progress;
+  opacity: 0.6;
+}
+.send:disabled .arrow {
+  transform: none;
+}
+
+.contact-status {
+  margin: -20px 0 0;
+  min-height: 1.55em;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+.contact-status--success {
+  color: var(--ink);
+}
+.contact-status--error {
+  color: var(--accent);
+}
+
+/* ---------- Direct channels ---------- */
+.contact-channels {
+  flex: 1 1 280px;
+  min-width: 0;
+}
+.contact-channels__heading {
+  margin: 0 0 16px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--muted);
+}
+.contact-channels address {
+  font-style: normal;
+}
+.contact-channels ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--ink);
+}
+.contact-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  min-height: 64px;
+  border-bottom: 1px solid var(--field-line);
+  text-decoration: none;
+  transition: padding 0.3s;
+}
+.contact-row:hover {
+  padding-left: 8px;
+}
+.contact-row__value {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  text-align: right;
+  color: var(--muted);
+  font-size: 14px;
+}
+/* Keep the live region in the DOM but take no space while it is empty. */
+.contact-status:empty {
+  min-height: 0;
+  margin-top: -36px;
+}
+
+/* Honeypot field: kept in the form for bots, hidden from people (not display:none, which some bots skip). */
+.contact-honey {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}

@@ -1,0 +1,132 @@
+/*
+ * PageArrows — previous / next page buttons on the left / right viewport edges,
+ * vertically centred. Same surface as the header's scrolled state; theme tokens for colors.
+ */
+.parrow {
+  position: fixed;
+  top: 50%;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--paper) 90%, transparent);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: var(--ink);
+  text-decoration: none;
+  transform: translateY(-50%);
+  animation: parrow-in 400ms var(--ease-out) both;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+.parrow--prev {
+  left: 24px;
+}
+.parrow--next {
+  right: 24px;
+}
+
+/* Fade in on mount (opacity only, so it is also the reduced-motion behaviour). */
+@keyframes parrow-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.parrow:hover,
+.parrow:focus-visible {
+  background: var(--ink);
+  color: var(--paper);
+}
+/* Keep the circle (and a round focus ring) over the global 4px focus radius. */
+.pf a.parrow:focus-visible {
+  border-radius: 50%;
+}
+
+.parrow__icon {
+  display: block;
+  transition: transform 250ms var(--ease-out);
+}
+.parrow--prev:hover .parrow__icon,
+.parrow--prev:focus-visible .parrow__icon {
+  transform: translateX(-3px);
+}
+.parrow--next:hover .parrow__icon,
+.parrow--next:focus-visible .parrow__icon {
+  transform: translateX(3px);
+}
+
+/* Tooltip label: right of '<', left of '>'. */
+.parrow__name {
+  position: absolute;
+  top: 50%;
+  padding: 4px 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--paper) 90%, transparent);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.2;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.2s var(--ease-out),
+    transform 0.2s var(--ease-out);
+}
+.parrow--prev .parrow__name {
+  left: calc(100% + 10px);
+  transform: translate(-4px, -50%);
+}
+.parrow--next .parrow__name {
+  right: calc(100% + 10px);
+  transform: translate(4px, -50%);
+}
+.parrow:hover .parrow__name,
+.parrow:focus-visible .parrow__name {
+  opacity: 1;
+  transform: translate(0, -50%);
+}
+
+/* Tablet: smaller circles closer to the edges. */
+@media (max-width: 899px) {
+  .parrow {
+    width: 44px;
+    height: 44px;
+  }
+  .parrow--prev {
+    left: 12px;
+  }
+  .parrow--next {
+    right: 12px;
+  }
+}
+
+/* Phones: hide — they covered content (e.g. the contact textarea); the header menu handles navigation. */
+@media (max-width: 767px) {
+  .parrow {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .parrow__icon,
+  .parrow:hover .parrow__icon,
+  .parrow:focus-visible .parrow__icon {
+    transform: none !important;
+  }
+  .parrow--prev .parrow__name,
+  .parrow--next .parrow__name,
+  .parrow:hover .parrow__name,
+  .parrow:focus-visible .parrow__name {
+    transform: translateY(-50%) !important;
+  }
+}
