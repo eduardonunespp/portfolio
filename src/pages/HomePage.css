@@ -18,6 +18,11 @@
   /* Vertical object-position as a 0–1 fraction; shared by the <img> and the glow frame. */
   --photo-y: 0.15; /* mobile: keep the face high, clear of the title block */
 }
+.home-hero--no-photo {
+  min-height: 640px;
+  height: 88vh;
+  max-height: 860px;
+}
 .home-hero__photo {
   position: absolute;
   inset: 0;

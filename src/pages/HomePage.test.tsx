@@ -57,7 +57,16 @@ describe('HomePage', () => {
     expect(screen.queryByRole('link', { name: 'Baixar CV' })).not.toBeInTheDocument()
   })
 
-  it('renders the portrait as the hero image (LCP: eager, high priority, responsive)', () => {
+  // Hero photo is switched off for now (SHOW_HERO_PHOTO in HomePage.tsx).
+  it('shows the hero without the portrait for now', () => {
+    renderApp('/')
+    const hero = screen.getByRole('region', { name: /Full-stack software/ })
+    expect(hero).toHaveClass('home-hero--no-photo')
+    expect(hero.querySelector('img')).toBeNull()
+    expect(hero.querySelector('.home-hero__glow')).toBeNull()
+  })
+
+  it.skip('renders the portrait as the hero image (LCP: eager, high priority, responsive)', () => {
     const { container } = renderApp('/')
     const hero = screen.getByRole('img', { name: 'Portrait of Carlos Eduardo' })
     expect(hero.tagName).toBe('IMG')
@@ -74,7 +83,7 @@ describe('HomePage', () => {
     expect(container.querySelector('.home-hero__photo--placeholder')).toBeNull()
   })
 
-  it('layers a decorative glow between the background and the portrait', () => {
+  it.skip('layers a decorative glow between the background and the portrait', () => {
     const { container } = renderApp('/')
     const hero = container.querySelector('.home-hero') as HTMLElement
     const frame = hero.querySelector('.home-hero__frame') as HTMLElement
@@ -86,7 +95,7 @@ describe('HomePage', () => {
     expect(order.indexOf('home-hero__photo')).toBeLessThan(order.indexOf('home-hero__shade'))
   })
 
-  it('localizes the portrait alt text', async () => {
+  it.skip('localizes the portrait alt text', async () => {
     const user = userEvent.setup()
     renderApp('/')
     await user.click(screen.getAllByRole('button', { name: 'Ver em português' })[0])

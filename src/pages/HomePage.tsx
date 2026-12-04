@@ -11,6 +11,9 @@ import './HomePage.css'
 
 const selectedWork = projects.slice(0, 4)
 
+/** Portrait in the hero. Off for now: the hero shows the text on the dark background. */
+const SHOW_HERO_PHOTO = false
+
 export default function HomePage() {
   const { t, lang } = useI18n()
   const h = t.home
@@ -18,24 +21,31 @@ export default function HomePage() {
 
   return (
     <>
-      <section aria-labelledby="hero-title" className="home-hero">
-        {/* Soft white halo behind the cut-out portrait (bg → glow → img → shade → text). */}
-        <div aria-hidden="true" className="home-hero__frame">
-          <div className="home-hero__glow" />
-        </div>
-        {/* LCP image: eager, high priority. */}
-        <img
-          className="home-hero__photo"
-          src={hero}
-          srcSet={`${hero768} 768w, ${hero} 1536w`}
-          sizes="100vw"
-          width={1536}
-          height={1024}
-          alt={h.hero.photoAlt}
-          fetchPriority="high"
-          decoding="async"
-        />
-        <div aria-hidden="true" className="home-hero__shade" />
+      <section
+        aria-labelledby="hero-title"
+        className={SHOW_HERO_PHOTO ? 'home-hero' : 'home-hero home-hero--no-photo'}
+      >
+        {SHOW_HERO_PHOTO && (
+          <>
+            {/* Soft white halo behind the cut-out portrait (bg → glow → img → shade → text). */}
+            <div aria-hidden="true" className="home-hero__frame">
+              <div className="home-hero__glow" />
+            </div>
+            {/* LCP image: eager, high priority. */}
+            <img
+              className="home-hero__photo"
+              src={hero}
+              srcSet={`${hero768} 768w, ${hero} 1536w`}
+              sizes="100vw"
+              width={1536}
+              height={1024}
+              alt={h.hero.photoAlt}
+              fetchPriority="high"
+              decoding="async"
+            />
+            <div aria-hidden="true" className="home-hero__shade" />
+          </>
+        )}
         <div className="container home-hero__content">
           <div className="home-hero__heading">
             <p className="home-hero__eyebrow">{h.hero.eyebrow}</p>
