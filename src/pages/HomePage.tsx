@@ -53,7 +53,22 @@ export default function HomePage() {
               {h.hero.title}
             </h1>
           </div>
-          <p className="home-hero__intro">{h.hero.intro}</p>
+          {SHOW_HERO_PHOTO ? (
+            <p className="home-hero__intro">{h.hero.intro}</p>
+          ) : (
+            <div className="home-hero__aside">
+              <p className="home-hero__intro">{h.hero.intro}</p>
+              <div className="home-hero__actions">
+                <Link className="home-hero__btn home-hero__btn--primary" to={paths.projects}>
+                  {h.hero.ctaProjects}
+                  <span aria-hidden="true">→</span>
+                </Link>
+                <Link className="home-hero__btn" to={paths.contact}>
+                  {t.common.cta.link}
+                </Link>
+              </div>
+            </div>
+          )}
         </div>
       </section>
 

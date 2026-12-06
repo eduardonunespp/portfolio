@@ -7,6 +7,7 @@ export const home: HomeDict = {
     intro:
       'Olá, sou o Carlos Eduardo — desenvolvedor Full Stack. Trabalho com Angular, React e .NET, do front-end à nuvem.',
     photoAlt: 'Retrato de Carlos Eduardo',
+    ctaProjects: 'Ver projetos',
   },
   highlights: {
     ariaLabel: 'Destaques',

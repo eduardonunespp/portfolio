@@ -5,6 +5,7 @@ export const home = {
     intro:
       "Hi, I'm Carlos Eduardo — a Full Stack Developer working with Angular, React and .NET, from front end to cloud.",
     photoAlt: 'Portrait of Carlos Eduardo',
+    ctaProjects: 'View projects',
   },
   highlights: {
     ariaLabel: 'Highlights',
