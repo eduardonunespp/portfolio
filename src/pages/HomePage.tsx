@@ -4,12 +4,23 @@ import { emailHref, externalLinkProps, site, whatsappHref } from '../config/site
 import { pad2, projects } from '../data/projects'
 import hero from '../assets/hero.webp'
 import hero768 from '../assets/hero-768.webp'
+import { TechIconSvg } from '../components/skills/TechIconSvg'
+import type { TechIconKey } from '../components/skills/techIcons'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
 import { useI18n } from '../i18n/useI18n'
 import { paths } from '../paths'
 import './HomePage.css'
 
 const selectedWork = projects.slice(0, 4)
+
+/** Logos shown under each highlight (decorative: the text names the same technologies). */
+const highlightIcons: Partial<Record<'frontend' | 'backend' | 'cloud', TechIconKey[]>> = {
+  frontend: ['angular', 'react', 'typescript'],
+  backend: ['dotnet', 'java', 'python'],
+  cloud: ['aws', 'azure', 'gitlab'],
+}
+/** Wordmark logos that need a wider box. */
+const wideIcons: TechIconKey[] = ['dotnet']
 
 /** Portrait in the hero. Off for now: the hero shows the text on the dark background. */
 const SHOW_HERO_PHOTO = false
@@ -73,12 +84,32 @@ export default function HomePage() {
 
       <section aria-label={h.highlights.ariaLabel} className="container home-highlights">
         <dl>
-          {[h.highlights.frontend, h.highlights.backend, h.highlights.experience, h.highlights.cloud].map((item) => (
-            <div key={item.term}>
-              <dt className="label">{item.term}</dt>
-              <dd>{item.value}</dd>
-            </div>
-          ))}
+          {(['frontend', 'backend', 'experience', 'cloud'] as const).map((key) => {
+            const item = h.highlights[key]
+            const icons = highlightIcons[key as keyof typeof highlightIcons]
+            return (
+              <div key={key}>
+                <dt className="label">{item.term}</dt>
+                <dd>
+                  {item.value}
+                  {icons && (
+                    <span aria-hidden="true" className="home-highlights__icons">
+                      {icons.map((icon) => (
+                        <span key={icon} className={wideIcons.includes(icon) ? 'is-wide' : undefined}>
+                          <TechIconSvg
+                            icon={icon}
+                            surface="light"
+                            size={24}
+                            width={wideIcons.includes(icon) ? 31 : undefined}
+                          />
+                        </span>
+                      ))}
+                    </span>
+                  )}
+                </dd>
+              </div>
+            )
+          })}
           <div>
             <dt className="label">{h.highlights.links.term}</dt>
             <dd className="home-highlights__links">

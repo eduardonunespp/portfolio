@@ -57,6 +57,15 @@ describe('HomePage', () => {
     expect(screen.queryByRole('link', { name: 'Baixar CV' })).not.toBeInTheDocument()
   })
 
+  it('shows decorative tech logos under the Front-end, Back-end and Cloud highlights', () => {
+    renderApp('/')
+    const highlights = screen.getByRole('region', { name: 'Highlights' })
+    const groups = Array.from(highlights.querySelectorAll('.home-highlights__icons'))
+    expect(groups).toHaveLength(3)
+    expect(groups.map((g) => g.querySelectorAll('svg').length)).toEqual([3, 3, 3])
+    for (const g of groups) expect(g).toHaveAttribute('aria-hidden', 'true')
+  })
+
   // Hero photo is switched off for now (SHOW_HERO_PHOTO in HomePage.tsx).
   it('shows the hero without the portrait for now', () => {
     renderApp('/')
