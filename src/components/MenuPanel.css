@@ -66,7 +66,7 @@
 .menu-panel__lang {
   justify-items: start;
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 0.75rem;
 }
 
 .menu-panel__list {
@@ -80,7 +80,7 @@
 .menu-panel__link {
   display: block;
   padding: 6px 0;
-  font-size: 28px;
+  font-size: 1.75rem;
   line-height: 1.2;
   letter-spacing: -0.03em;
   text-decoration: none;
@@ -117,7 +117,7 @@
   gap: 8px;
   min-width: 0;
   min-height: 44px;
-  font-size: 16px;
+  font-size: 1rem;
   text-decoration: none;
 }
 .menu-panel__step--next {

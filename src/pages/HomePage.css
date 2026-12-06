@@ -41,8 +41,8 @@
 }
 .home-hero--no-photo .home-hero__title,
 .home-hero--no-photo .home-hero__title:lang(pt) {
-  max-width: 1100px;
-  font-size: clamp(52px, 8.5vw, 132px);
+  max-width: 62.5rem;
+  font-size: clamp(2.625rem, 6vw, 5.5rem);
 }
 .home-hero__aside {
   flex: 1 1 100%;
@@ -55,8 +55,8 @@
   border-top: 1px solid rgba(255, 255, 255, 0.16);
 }
 .home-hero--no-photo .home-hero__intro {
-  flex: 0 1 460px;
-  font-size: 18px;
+  flex: 0 1 28.75rem;
+  font-size: 1.125rem;
   color: rgba(255, 255, 255, 0.82);
 }
 .home-hero__actions {
@@ -72,7 +72,7 @@
   border: 1px solid rgba(255, 255, 255, 0.35);
   border-radius: 999px;
   color: #ffffff;
-  font-size: 15px;
+  font-size: 0.9375rem;
   text-decoration: none;
   transition:
     background-color 0.2s,
@@ -170,7 +170,7 @@
   pointer-events: none;
 }
 /* Mobile: the text block starts higher (over the brightest part of the shirt), so darken earlier. */
-@media (max-width: 899px) {
+@media (max-width: 56.1875rem) {
   .home-hero__shade {
     background: linear-gradient(
       180deg,
@@ -193,13 +193,13 @@
   gap: 24px 48px;
 }
 .home-hero__heading {
-  flex: 1 1 640px;
+  flex: 1 1 40rem;
   min-width: 0;
 }
 .home-hero__title {
   margin: 0;
-  max-width: 1000px;
-  font-size: clamp(46px, 7vw, 108px);
+  max-width: 62.5rem;
+  font-size: clamp(2.875rem, 7vw, 6.75rem);
   font-weight: 400;
   line-height: 0.98;
   letter-spacing: -0.05em;
@@ -207,12 +207,12 @@
 /* pt-BR words run longer: at 7vw the title can wrap over the face/shirt (contrast < 4.5:1).
    6vw / 92px keeps it clear of the portrait. */
 .home-hero__title:lang(pt) {
-  font-size: clamp(46px, 6vw, 92px);
+  font-size: clamp(2.875rem, 6vw, 5.75rem);
 }
 .home-hero__intro {
-  flex: 0 1 320px;
+  flex: 0 1 20rem;
   margin: 0;
-  font-size: 16px;
+  font-size: 1rem;
   color: rgba(255, 255, 255, 0.9);
 }
 
@@ -224,9 +224,9 @@
 .home-highlights dl {
   margin: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12.5rem), 1fr));
   gap: 24px 32px;
-  font-size: 15px;
+  font-size: 0.9375rem;
 }
 /* Five items fit on one row on desktop. */
 @media (min-width: 1100px) {
@@ -256,17 +256,17 @@
   gap: 40px 96px;
 }
 .home-about__side {
-  flex: 0 1 240px;
+  flex: 0 1 15rem;
 }
 .home-about__heading {
   margin: 0;
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 400;
   color: #9a9a9a;
 }
 .home-about__body {
-  flex: 1 1 560px;
+  flex: 1 1 35rem;
   min-width: 0;
   display: flex;
   flex-direction: column;
@@ -274,13 +274,13 @@
 }
 .home-about__lead {
   margin: 0;
-  font-size: clamp(22px, 2.4vw, 32px);
+  font-size: clamp(1.375rem, 2.4vw, 2rem);
   line-height: 1.3;
   letter-spacing: -0.02em;
 }
 .home-about__text {
   margin: 0;
-  max-width: 620px;
+  max-width: 38.75rem;
   color: #a8a8a8;
 }
 .home-about__link {
@@ -304,7 +304,7 @@
   margin-bottom: 64px;
 }
 .home-ai__heading {
-  flex: 1 1 620px;
+  flex: 1 1 38.75rem;
   min-width: 0;
 }
 .home-ai__eyebrow {
@@ -313,18 +313,18 @@
   align-items: center;
   gap: 8px;
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 0.75rem;
   color: var(--text-3);
 }
 .home-ai__title {
   margin: 0;
-  font-size: clamp(30px, 3.5vw, 48px);
+  font-size: clamp(1.875rem, 3.5vw, 3rem);
   font-weight: 400;
   line-height: 1;
   letter-spacing: -0.045em;
 }
 .home-ai__intro {
-  flex: 0 1 380px;
+  flex: 0 1 23.75rem;
   margin: 0;
   color: var(--text-2);
 }
@@ -333,7 +333,7 @@
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17.5rem), 1fr));
   gap: 32px;
 }
 .home-ai__list li {
@@ -345,23 +345,23 @@
 }
 .home-ai__num {
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 0.75rem;
   color: var(--muted);
 }
 .home-ai__list h3 {
   margin: 0;
-  font-size: 22px;
+  font-size: 1.375rem;
   font-weight: 400;
   letter-spacing: -0.02em;
 }
 .home-ai__list p {
   margin: 0;
-  font-size: 15px;
+  font-size: 0.9375rem;
   color: var(--text-3);
 }
 .home-ai__link {
   margin-top: 48px;
-  font-size: 15px;
+  font-size: 0.9375rem;
 }
 
 /* ---------- Selected work ---------- */
@@ -382,25 +382,25 @@
   display: flex;
   align-items: baseline;
   gap: 20px;
-  font-size: clamp(32px, 4vw, 52px);
+  font-size: clamp(2rem, 4vw, 3.25rem);
   font-weight: 400;
   letter-spacing: -0.035em;
 }
 .home-works__num {
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 0.75rem;
   letter-spacing: 0;
   color: var(--muted);
 }
 .home-works__all {
-  font-size: 15px;
+  font-size: 0.9375rem;
 }
 .home-works__list {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 26.25rem), 1fr));
   gap: 56px 40px;
 }
 /* Featured project: full-width card above the staggered pairs. */
@@ -451,12 +451,12 @@
   gap: 16px;
   padding-top: 12px;
   border-top: 1px solid var(--line);
-  font-size: 15px;
+  font-size: 0.9375rem;
 }
 .home-work__num {
   margin-right: 12px;
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 0.75rem;
   color: var(--muted);
 }
 .home-work__kind {

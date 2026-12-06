@@ -120,7 +120,7 @@ describe('HomePage.css', () => {
   it('scales the pt-BR hero title down (6vw / 92px) without touching EN', () => {
     const css = readFileSync(resolve(process.cwd(), 'src/pages/HomePage.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '')
     const rule = (sel: string) => [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].find(([, s]) => s.trim() === sel)?.[2] ?? ''
-    expect(rule('.home-hero__title:lang(pt)')).toMatch(/font-size:\s*clamp\(46px,\s*6vw,\s*92px\)/)
-    expect(rule('.home-hero__title')).toMatch(/font-size:\s*clamp\(46px,\s*7vw,\s*108px\)/)
+    expect(rule('.home-hero__title:lang(pt)')).toMatch(/font-size:\s*clamp\(2\.875rem,\s*6vw,\s*5\.75rem\)/)
+    expect(rule('.home-hero__title')).toMatch(/font-size:\s*clamp\(2\.875rem,\s*7vw,\s*6\.75rem\)/)
   })
 })
