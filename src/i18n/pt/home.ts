@@ -13,6 +13,7 @@ export const home: HomeDict = {
     frontend: { term: 'Front-end', value: 'Angular, React e TypeScript' },
     backend: { term: 'Back-end', value: '.NET, Java e Python' },
     experience: { term: 'Experiência', value: 'Mais de 4 anos em projetos de alto impacto' },
+    agents: { term: 'Agentes de IA', value: 'MCP, orquestração de agentes e LLMs' },
     cloud: { term: 'Cloud', value: 'AWS, Azure e CI/CD' },
     links: { term: 'Links' },
   },

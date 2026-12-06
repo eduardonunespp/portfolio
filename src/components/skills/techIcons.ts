@@ -7,9 +7,11 @@ import {
   siAngular,
   siBootstrap,
   siChatwoot,
+  siClaude,
   siDotnet,
   siFastapi,
   siGitlab,
+  siModelcontextprotocol,
   siMysql,
   siNx,
   siPrimeng,
@@ -46,6 +48,8 @@ export type TechIconKey =
   | 'fastapi'
   | 'mysql'
   | 'aws'
+  | 'mcp'
+  | 'claude'
   | 'azure'
   | 'gitlab'
   | 'primeng'
@@ -105,6 +109,8 @@ export const techIcons: Record<TechIconKey, TechIcon> = {
   mysql: fromSimpleIcons(siMysql, 'MySQL'), // #4479A1 3.4:1 on dark
   aws: fromDevicon(awsSvg, 'Amazon Web Services', { brandColor: '#FF9900' }), // 7.4:1 on dark
   azure: fromDevicon(azureSvg, 'Microsoft Azure', { brandColor: '#0078D4', onDark: '#3A9BEB' }), // #0078D4 4.2:1 on light, 3.5 → 6.2:1 on dark
+  mcp: fromSimpleIcons(siModelcontextprotocol, 'Model Context Protocol'), // #000000 18:1 on light
+  claude: fromSimpleIcons(siClaude, 'Claude'), // #D97757 2.7:1 on light
   gitlab: fromSimpleIcons(siGitlab, 'GitLab'), // #FC6D26 5.6:1 on dark
   primeng: fromSimpleIcons(siPrimeng, 'PrimeNG'), // #DD0031 3.1:1 on pill
   whatsapp: fromSimpleIcons(siWhatsapp, 'WhatsApp'), // #25D366 8.0:1 on pill

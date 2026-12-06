@@ -11,6 +11,7 @@ export const home = {
     frontend: { term: 'Front-end', value: 'Angular, React and TypeScript' },
     backend: { term: 'Back-end', value: '.NET, Java and Python' },
     experience: { term: 'Experience', value: '4+ years on high-impact projects' },
+    agents: { term: 'AI agents', value: 'MCP, agent orchestration and LLMs' },
     cloud: { term: 'Cloud', value: 'AWS, Azure and CI/CD' },
     links: { term: 'Links' },
   },

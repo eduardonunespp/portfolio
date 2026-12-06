@@ -228,20 +228,29 @@
   gap: 24px 32px;
   font-size: 0.9375rem;
 }
-/* Five items fit on one row on desktop. */
+/* Six items fit on one row on desktop. */
 @media (min-width: 1100px) {
   .home-highlights dl {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
   }
+}
+.home-highlights dl > div {
+  display: flex;
+  flex-direction: column;
 }
 .home-highlights dd {
   margin: 6px 0 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
 }
 .home-highlights__icons {
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  margin-top: 0.75rem;
+  /* Pushed to the bottom so the logo rows line up even when the text wraps differently. */
+  margin-top: auto;
+  padding-top: 0.75rem;
 }
 .home-highlights__icons > span {
   display: inline-flex;
@@ -254,9 +263,11 @@
 .home-highlights__icons .is-wide svg {
   width: 1.9375rem;
 }
-.home-highlights__links {
-  display: flex;
+.home-highlights dd.home-highlights__links {
+  flex: none;
+  flex-direction: row;
   flex-wrap: wrap;
+  align-items: flex-start;
   gap: 4px 16px;
 }
 
