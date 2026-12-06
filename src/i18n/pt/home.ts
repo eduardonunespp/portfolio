@@ -5,13 +5,14 @@ export const home: HomeDict = {
     eyebrow: 'Portfólio — 2026',
     title: 'Software full stack, da ideia à produção.',
     intro:
-      'Sou o Carlos Eduardo, desenvolvedor Full Stack que transforma necessidades de negócio em produtos confiáveis — com Angular, React e .NET, da interface à nuvem.',
+      'Sou o Carlos Eduardo, desenvolvedor Full Stack que transforma necessidades de negócio em produtos confiáveis — do front-end ao back-end, dos dados à nuvem.',
     photoAlt: 'Retrato de Carlos Eduardo',
     ctaProjects: 'Ver projetos',
   },
   highlights: {
     ariaLabel: 'Destaques',
-    stacks: { term: 'Stacks', value: 'Angular, React, .NET e Java' },
+    frontend: { term: 'Front-end', value: 'Angular, React e TypeScript' },
+    backend: { term: 'Back-end', value: '.NET, Java e Python' },
     experience: { term: 'Experiência', value: 'Mais de 4 anos em projetos de alto impacto' },
     cloud: { term: 'Cloud', value: 'AWS, Azure e CI/CD' },
     links: { term: 'Links' },

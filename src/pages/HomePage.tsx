@@ -74,7 +74,7 @@ export default function HomePage() {
 
       <section aria-label={h.highlights.ariaLabel} className="container home-highlights">
         <dl>
-          {[h.highlights.stacks, h.highlights.experience, h.highlights.cloud].map((item) => (
+          {[h.highlights.frontend, h.highlights.backend, h.highlights.experience, h.highlights.cloud].map((item) => (
             <div key={item.term}>
               <dt className="label">{item.term}</dt>
               <dd>{item.value}</dd>

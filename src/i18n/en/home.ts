@@ -3,13 +3,14 @@ export const home = {
     eyebrow: 'Portfolio — 2026',
     title: 'Full-stack software, from idea to production.',
     intro:
-      "I'm Carlos Eduardo, a Full Stack Developer who turns business needs into reliable products — with Angular, React and .NET, from interface to cloud.",
+      "I'm Carlos Eduardo, a Full Stack Developer who turns business needs into reliable products — front end to back end, data to cloud.",
     photoAlt: 'Portrait of Carlos Eduardo',
     ctaProjects: 'View projects',
   },
   highlights: {
     ariaLabel: 'Highlights',
-    stacks: { term: 'Stacks', value: 'Angular, React, .NET and Java' },
+    frontend: { term: 'Front-end', value: 'Angular, React and TypeScript' },
+    backend: { term: 'Back-end', value: '.NET, Java and Python' },
     experience: { term: 'Experience', value: '4+ years on high-impact projects' },
     cloud: { term: 'Cloud', value: 'AWS, Azure and CI/CD' },
     links: { term: 'Links' },
