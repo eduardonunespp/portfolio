@@ -3,7 +3,7 @@ export const home = {
     eyebrow: 'Portfolio — 2026',
     title: 'Full-stack software, from idea to production.',
     intro:
-      "Hi, I'm Carlos Eduardo — a Full Stack Developer working with Angular, React and .NET, from front end to cloud.",
+      "I'm Carlos Eduardo, a Full Stack Developer who turns business needs into reliable products — with Angular, React and .NET, from interface to cloud.",
     photoAlt: 'Portrait of Carlos Eduardo',
     ctaProjects: 'View projects',
   },

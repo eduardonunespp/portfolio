@@ -5,7 +5,7 @@ export const home: HomeDict = {
     eyebrow: 'Portfólio — 2026',
     title: 'Software full stack, da ideia à produção.',
     intro:
-      'Olá, sou o Carlos Eduardo — desenvolvedor Full Stack. Trabalho com Angular, React e .NET, do front-end à nuvem.',
+      'Sou o Carlos Eduardo, desenvolvedor Full Stack que transforma necessidades de negócio em produtos confiáveis — com Angular, React e .NET, da interface à nuvem.',
     photoAlt: 'Retrato de Carlos Eduardo',
     ctaProjects: 'Ver projetos',
   },
