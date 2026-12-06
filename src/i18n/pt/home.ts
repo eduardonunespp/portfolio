@@ -2,7 +2,6 @@ import type { HomeDict } from '../en/home'
 
 export const home: HomeDict = {
   hero: {
-    eyebrow: 'Portfólio — 2026',
     title: 'Software full stack, da ideia à produção.',
     intro:
       'Sou o Carlos Eduardo, desenvolvedor Full Stack que transforma necessidades de negócio em produtos confiáveis — do front-end ao back-end, dos dados à nuvem.',

@@ -1,6 +1,5 @@
 export const home = {
   hero: {
-    eyebrow: 'Portfolio — 2026',
     title: 'Full-stack software, from idea to production.',
     intro:
       "I'm Carlos Eduardo, a Full Stack Developer who turns business needs into reliable products — front end to back end, data to cloud.",

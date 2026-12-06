@@ -48,7 +48,6 @@ export default function HomePage() {
         )}
         <div className="container home-hero__content">
           <div className="home-hero__heading">
-            <p className="home-hero__eyebrow">{h.hero.eyebrow}</p>
             <h1 id="hero-title" className="home-hero__title">
               {h.hero.title}
             </h1>

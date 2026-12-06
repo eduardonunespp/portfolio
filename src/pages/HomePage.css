@@ -40,19 +40,6 @@
 .home-hero--no-photo .home-hero__heading {
   flex-basis: 100%;
 }
-.home-hero--no-photo .home-hero__eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 28px;
-}
-.home-hero--no-photo .home-hero__eyebrow::before {
-  content: '';
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--accent);
-}
 .home-hero--no-photo .home-hero__title,
 .home-hero--no-photo .home-hero__title:lang(pt) {
   max-width: 1100px;
@@ -209,12 +196,6 @@
 .home-hero__heading {
   flex: 1 1 640px;
   min-width: 0;
-}
-.home-hero__eyebrow {
-  margin: 0 0 20px;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  color: rgba(255, 255, 255, 0.85);
 }
 .home-hero__title {
   margin: 0;
