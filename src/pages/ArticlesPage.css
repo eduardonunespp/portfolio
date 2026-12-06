@@ -1,0 +1,251 @@
+/* Articles list, empty state and article page. Sizes in rem (fluid type scale). */
+
+/* ---------- Empty state ---------- */
+.articles-empty {
+  max-width: 50rem;
+  padding: 3rem;
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+  background: var(--soft);
+}
+.articles-empty__badge {
+  margin: 0 0 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-3);
+}
+.articles-empty__title {
+  margin: 0 0 1rem;
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+}
+.articles-empty__text {
+  margin: 0 0 2.25rem;
+  max-width: 40rem;
+  color: var(--text-2);
+}
+.articles-empty__label {
+  margin: 0 0 0.75rem;
+  font-weight: 400;
+}
+.articles-empty__topics {
+  list-style: none;
+  margin: 0 0 2.5rem;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.articles-empty__topics li,
+.article-tag {
+  padding: 0.375rem 0.875rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper);
+  font-size: 0.875rem;
+}
+@media (max-width: 640px) {
+  .articles-empty {
+    padding: 2rem 1.5rem;
+  }
+}
+
+/* ---------- Pill button (LinkedIn) ---------- */
+.articles-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.875rem 1.375rem;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 0.9375rem;
+  text-decoration: none;
+  transition: background-color 0.2s;
+}
+.articles-btn:hover,
+.articles-btn:focus-visible {
+  background: var(--accent);
+  color: #0a0a0a;
+}
+.articles-btn span {
+  transition: transform 0.25s var(--ease-out);
+}
+.articles-btn:hover span,
+.articles-btn:focus-visible span {
+  transform: translateX(3px);
+}
+
+/* ---------- List ---------- */
+.articles-count {
+  margin: 0 0 2rem;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+.articles-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+}
+.article-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 2rem;
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+  color: inherit;
+  text-decoration: none;
+  transition:
+    border-color 0.2s,
+    background-color 0.2s;
+}
+.article-card:hover,
+.article-card:focus-visible {
+  border-color: var(--ink);
+  background: var(--soft);
+}
+.article-card__meta {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+.article-card__title {
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+.article-card__summary {
+  max-width: 45rem;
+  color: var(--text-2);
+}
+.article-card__tags {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.article-card__more {
+  font-size: 0.9375rem;
+}
+
+/* ---------- Article page ---------- */
+/* Readable line length, left-aligned with the header (the container keeps the page gutter). */
+.article > * {
+  max-width: 48rem;
+}
+.article__back {
+  display: inline-block;
+  margin-bottom: 2.5rem;
+  font-size: 0.9375rem;
+}
+.article__header {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 3rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--line);
+}
+.article__title {
+  margin: 0;
+  font-size: clamp(2.25rem, 5vw, 4rem);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+}
+.article__summary {
+  margin: 0;
+  font-size: 1.125rem;
+  color: var(--text-2);
+}
+.article__linkedin {
+  margin-top: 3rem;
+}
+
+/* ---------- Markdown body ---------- */
+.prose {
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  color: var(--text-2);
+}
+.prose > * {
+  margin: 0 0 1.25rem;
+}
+.prose h2,
+.prose h3 {
+  margin-top: 2.5rem;
+  color: var(--ink);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+.prose h2 {
+  font-size: 1.625rem;
+}
+.prose h3 {
+  font-size: 1.25rem;
+}
+.prose a {
+  color: var(--ink);
+  text-underline-offset: 3px;
+}
+.prose ul,
+.prose ol {
+  padding-left: 1.25rem;
+}
+.prose li + li {
+  margin-top: 0.375rem;
+}
+.prose code {
+  padding: 0.125rem 0.375rem;
+  border-radius: 0.375rem;
+  background: var(--soft);
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+}
+.prose pre {
+  overflow-x: auto;
+  padding: 1.25rem;
+  border-radius: 0.75rem;
+  background: #0a0a0a;
+  color: #f5f5f5;
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+.prose pre code {
+  padding: 0;
+  background: none;
+  font-size: inherit;
+}
+.prose blockquote {
+  padding-left: 1.25rem;
+  border-left: 3px solid var(--accent);
+  color: var(--text-3);
+}
+.prose img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 0.75rem;
+}
+.prose hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+}

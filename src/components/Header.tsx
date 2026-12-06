@@ -37,11 +37,12 @@ export function Header({ overlay = false, menu: { id: menuId, open: menuOpen, on
           <ul>
             {navOrder.map((key) => {
               const path = paths[key]
-              const active = pathname === path
+              // Sub-pages (e.g. /articles/:slug) keep their section active.
+              const active = pathname === path || (path !== '/' && pathname.startsWith(`${path}/`))
               return (
                 <li key={key}>
                   {active && <span aria-hidden="true" className="dot" />}
-                  <NavLink className="navlink" to={path} end>
+                  <NavLink className="navlink" to={path} end={path === '/'}>
                     {t.common.nav.items[key]}
                   </NavLink>
                 </li>

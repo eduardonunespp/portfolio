@@ -5,6 +5,8 @@ import ExperiencePage from './pages/ExperiencePage'
 import SkillsPage from './pages/SkillsPage'
 import ProjectsPage from './pages/ProjectsPage'
 import ContactPage from './pages/ContactPage'
+import ArticlesPage from './pages/ArticlesPage'
+import ArticlePage from './pages/ArticlePage'
 
 export interface RouteConfig {
   path: string
@@ -19,5 +21,8 @@ export const routes: RouteConfig[] = [
   { path: paths.experience, element: <ExperiencePage />, theme: 'light' },
   { path: paths.skills, element: <SkillsPage />, theme: 'dark' },
   { path: paths.projects, element: <ProjectsPage />, theme: 'light' },
+  { path: paths.articles, element: <ArticlesPage />, theme: 'light' },
+  // Article detail: not a nav step (no prev/next arrows), the Articles nav item stays active.
+  { path: `${paths.articles}/:slug`, element: <ArticlePage />, theme: 'light' },
   { path: paths.contact, element: <ContactPage />, theme: 'dark' },
 ]

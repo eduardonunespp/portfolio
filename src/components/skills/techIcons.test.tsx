@@ -135,6 +135,8 @@ describe('Skills technology icons', () => {
         (area.tech ?? []).flatMap((t) => (t.icon ? [[t.icon, t.primary ? 'light' : 'dark'] as [TechIconKey, TechSurface]] : [])),
       ),
       ...[...new Set(Object.values(pillIcons))].map((key) => [key, 'dark'] as [TechIconKey, TechSurface]),
+      // Home highlights (light surface), only the logos not already used above.
+      ...(['mcp', 'claude'] as TechIconKey[]).map((key) => [key, 'light'] as [TechIconKey, TechSurface]),
     ]
     expect(usages).toHaveLength(Object.keys(techIcons).length)
     for (const [key, surface] of usages) {

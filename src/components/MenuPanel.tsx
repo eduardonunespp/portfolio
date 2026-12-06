@@ -112,7 +112,7 @@ export function MenuPanel({ id, open, onClose, returnFocusRef }: MenuPanelProps)
           <ul className="menu-panel__list">
             {navOrder.map((key) => (
               <li key={key}>
-                <NavLink className="menu-panel__link" to={paths[key]} end>
+                <NavLink className="menu-panel__link" to={paths[key]} end={paths[key] === '/'}>
                   {t.common.nav.items[key]}
                 </NavLink>
               </li>

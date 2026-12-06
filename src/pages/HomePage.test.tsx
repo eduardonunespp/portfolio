@@ -57,12 +57,12 @@ describe('HomePage', () => {
     expect(screen.queryByRole('link', { name: 'Baixar CV' })).not.toBeInTheDocument()
   })
 
-  it('shows decorative tech logos under the Front-end, Back-end and Cloud highlights', () => {
+  it('shows decorative tech logos under the Front-end, Back-end, AI agents and Cloud highlights', () => {
     renderApp('/')
     const highlights = screen.getByRole('region', { name: 'Highlights' })
     const groups = Array.from(highlights.querySelectorAll('.home-highlights__icons'))
-    expect(groups).toHaveLength(3)
-    expect(groups.map((g) => g.querySelectorAll('svg').length)).toEqual([3, 3, 3])
+    expect(groups).toHaveLength(4)
+    expect(groups.map((g) => g.querySelectorAll('svg').length)).toEqual([3, 3, 2, 3])
     for (const g of groups) expect(g).toHaveAttribute('aria-hidden', 'true')
   })
 
