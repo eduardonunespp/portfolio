@@ -6,6 +6,7 @@ import {
   buildMailto,
   buildPayload,
   DEFAULT_CONTACT_ENDPOINT,
+  WEB3FORMS_ENDPOINT,
   resolveContactEndpoint,
   sendContact,
 } from './contactRequest'
@@ -59,6 +60,26 @@ describe('contactRequest', () => {
     expect(resolveContactEndpoint('  ')).toBe('')
   })
 
+  it('switches to Web3Forms when an access key is configured', () => {
+    expect(resolveContactEndpoint(undefined, 'key-123')).toBe(WEB3FORMS_ENDPOINT)
+    expect(resolveContactEndpoint(undefined, '  ')).toBe(DEFAULT_CONTACT_ENDPOINT)
+    expect(resolveContactEndpoint('', 'key-123')).toBe('')
+    expect(buildPayload(FIELDS, 'Portfolio contact — Ana Lima', 'key-123')).toEqual({
+      access_key: 'key-123',
+      ...FIELDS,
+      subject: 'Portfolio contact — Ana Lima',
+      from_name: 'Portfolio',
+    })
+  })
+
+  it('aborts and rejects when the endpoint does not answer in time', async () => {
+    const hang: typeof fetch = (_url, init) =>
+      new Promise((_resolve, reject) => {
+        init?.signal?.addEventListener('abort', () => reject(new DOMException('Aborted', 'AbortError')))
+      })
+    await expect(sendContact(ENDPOINT, {}, hang, 20)).rejects.toThrow()
+  })
+
   it('adds the FormSubmit options to the payload', () => {
     expect(buildPayload(FIELDS, 'Portfolio contact — Ana Lima')).toEqual({
       ...FIELDS,
@@ -98,6 +119,7 @@ describe('ContactForm', () => {
         _template: 'table',
         _captcha: 'false',
       }),
+      signal: expect.any(AbortSignal),
     })
 
     resolve(json({ success: 'true', message: 'The form was submitted successfully.' }))

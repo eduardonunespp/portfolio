@@ -14,6 +14,8 @@ export const site = {
   github: { display: '/eduardonunespp', href: 'https://github.com/eduardonunespp' },
   linkedin: { display: '/in/carlos-eduardo-2a29b4285', href: 'https://www.linkedin.com/in/carlos-eduardo-2a29b4285/' },
   contactEndpoint: import.meta.env.VITE_CONTACT_ENDPOINT as string | undefined,
+  /** Web3Forms access key (public by design: it only allows sending to this inbox). Empty → FormSubmit. */
+  web3formsKey: (import.meta.env.VITE_WEB3FORMS_KEY as string | undefined) ?? '',
 } as const
 
 /** True while a value is still a bracketed design placeholder, '#', or empty. */
