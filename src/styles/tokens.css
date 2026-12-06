@@ -12,12 +12,27 @@
   --font-sans: 'Inter', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
 
-  --container: 1280px;
-  --gutter: 32px;
+  /* rem-based so the layout grows with the fluid root size on large monitors. */
+  --container: 80rem;
+  --gutter: 2rem;
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-@media (max-width: 480px) {
+/*
+ * Fluid type: every font size in the project is in rem, so the whole scale follows
+ * the root size. 100% (16px by default, respects the browser setting) up to 1440px
+ * wide, then it grows with the viewport (16px at 1440 → ~21px at 1920 → max 24px).
+ */
+html {
+  font-size: 100%;
+}
+@media (min-width: 1440px) {
+  html {
+    font-size: clamp(1rem, 1.1111vw, 1.5rem);
+  }
+}
+
+@media (max-width: 30rem) {
   :root {
     --gutter: 20px;
   }

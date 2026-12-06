@@ -1,6 +1,6 @@
 /* Experience page (light theme) — values from design/reference/Experiencia.dc.html */
 .experience-page .page-header__title {
-  max-width: 860px;
+  max-width: 53.75rem;
 }
 
 .experience-list {
@@ -17,19 +17,19 @@
   border-bottom: 1px solid var(--line);
 }
 .experience-item__period {
-  flex: 0 0 180px;
+  flex: 0 0 11.25rem;
   margin: 0;
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: 0.8125rem;
   color: var(--muted);
 }
 .experience-item__head {
-  flex: 1 1 240px;
+  flex: 1 1 15rem;
   min-width: 0;
 }
 .experience-item__company {
   margin: 0;
-  font-size: 28px;
+  font-size: 1.75rem;
   font-weight: 400;
   letter-spacing: -0.03em;
   line-height: 1.1;
@@ -37,10 +37,10 @@
 .experience-item__role {
   margin: 6px 0 0;
   color: var(--muted);
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 .experience-item__highlights {
-  flex: 2 1 420px;
+  flex: 2 1 26.25rem;
   min-width: 0;
   margin: 0;
   padding: 0 0 0 18px;
@@ -48,10 +48,10 @@
   flex-direction: column;
   gap: 10px;
   color: var(--text-2);
-  font-size: 15px;
+  font-size: 0.9375rem;
 }
 
 .experience-page__next {
   margin: 40px 0 0;
-  font-size: 15px;
+  font-size: 0.9375rem;
 }
