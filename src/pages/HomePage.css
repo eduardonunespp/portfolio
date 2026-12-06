@@ -18,6 +18,96 @@
   /* Vertical object-position as a 0–1 fraction; shared by the <img> and the glow frame. */
   --photo-y: 0.15; /* mobile: keep the face high, clear of the title block */
 }
+/* ---------- Hero without the portrait: typographic, content-height ---------- */
+.home-hero--no-photo {
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  container-type: normal;
+  padding-top: clamp(96px, 14vh, 168px);
+  /* Faint grid + a soft purple→blue glow give the dark field some depth without competing with the text. */
+  background:
+    radial-gradient(45% 60% at 92% 0%, rgba(59, 130, 246, 0.26) 0%, transparent 70%),
+    radial-gradient(55% 70% at 70% 0%, rgba(124, 58, 237, 0.3) 0%, transparent 70%),
+    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px) 0 0 / 64px 64px,
+    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px) 0 0 / 64px 64px,
+    #0a0a0a;
+}
+.home-hero--no-photo .home-hero__content {
+  padding-bottom: clamp(64px, 9vh, 104px);
+  gap: 40px 64px;
+}
+.home-hero--no-photo .home-hero__heading {
+  flex-basis: 100%;
+}
+.home-hero--no-photo .home-hero__title,
+.home-hero--no-photo .home-hero__title:lang(pt) {
+  max-width: 1100px;
+  font-size: clamp(52px, 8.5vw, 132px);
+}
+.home-hero__aside {
+  flex: 1 1 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 28px 48px;
+  padding-top: 32px;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+.home-hero--no-photo .home-hero__intro {
+  flex: 0 1 460px;
+  font-size: 18px;
+  color: rgba(255, 255, 255, 0.82);
+}
+.home-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.home-hero__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 22px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  color: #ffffff;
+  font-size: 15px;
+  text-decoration: none;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s,
+    color 0.2s;
+}
+.home-hero__btn:hover,
+.home-hero__btn:focus-visible {
+  border-color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+}
+.home-hero__btn--primary {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: #0a0a0a;
+}
+.home-hero__btn--primary:hover,
+.home-hero__btn--primary:focus-visible {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #0a0a0a;
+}
+.home-hero__btn span {
+  transition: transform 0.25s var(--ease-out);
+}
+.home-hero__btn:hover span,
+.home-hero__btn:focus-visible span {
+  transform: translateX(3px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-hero__btn span {
+    transition: none;
+  }
+}
 .home-hero__photo {
   position: absolute;
   inset: 0;
@@ -107,12 +197,6 @@
   flex: 1 1 640px;
   min-width: 0;
 }
-.home-hero__eyebrow {
-  margin: 0 0 20px;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  color: rgba(255, 255, 255, 0.85);
-}
 .home-hero__title {
   margin: 0;
   max-width: 1000px;
@@ -141,9 +225,15 @@
 .home-highlights dl {
   margin: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
   gap: 24px 32px;
   font-size: 15px;
+}
+/* Five items fit on one row on desktop. */
+@media (min-width: 1100px) {
+  .home-highlights dl {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
 }
 .home-highlights dd {
   margin: 6px 0 0;
