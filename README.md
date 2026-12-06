@@ -33,6 +33,7 @@ npm run dev               # http://localhost:5173
 | Projects (names, descriptions, screenshots) | `src/data/projects.ts` + `src/assets/projects/` |
 | Colors, fonts, spacing tokens | `src/styles/tokens.css` |
 | Routes and page theme (light/dark, overlay header) | `src/routes.tsx` (+ paths in `src/paths.ts`) |
+| Articles | `src/content/articles/<slug>.md` (see *Writing an article*) |
 
 **Hero photo:** `src/assets/hero.webp` (1536w) and `src/assets/hero-768.webp` (768w), imported by `src/pages/HomePage.tsx` and served with `srcset`. To replace it, export a new portrait to both files (e.g. `cwebp -q 85 -alpha_q 100 photo.png -o src/assets/hero.webp` and the same with `-resize 768 0` for the small one); a larger original (≥ 2880px wide) gives a sharper result on high-DPI screens.
 
@@ -86,6 +87,18 @@ to `https://formsubmit.co/ajax/eduardodevssh@gmail.com`.
 - **Override:** set `VITE_CONTACT_ENDPOINT` to another FormSubmit/Formspree-compatible URL, or to an empty string to skip the POST
   and open a pre-filled `mailto:` instead (see `.env.example`).
 - Tests mock `fetch`; never point automated checks at the real endpoint.
+
+## Writing an article
+
+1. Copy `src/content/articles/_template.md` to `src/content/articles/<slug>.md`. The file name is the URL:
+   `/articles/<slug>`. Files starting with `_` are never published.
+2. Fill the front matter: `title`, `date` (YYYY-MM-DD), `lang` (`en` or `pt`), `summary`, `tags`
+   (comma-separated) and, once it is posted, `linkedin` (the post URL, which adds a "Read on LinkedIn" button).
+3. Write the body in Markdown (headings, lists, links, code blocks, quotes, images).
+4. Commit and open a PR. When it is merged, Vercel publishes the article.
+
+The list is sorted newest first. While there are no articles, `/articles` shows a "Coming soon" card with the
+planned topics (`src/i18n/<lang>/articles.ts`).
 
 ## Deploying (SPA fallback)
 

@@ -50,9 +50,9 @@ describe('PageArrows', () => {
     expect(nextLink()).toHaveAttribute('href', '/projects')
   })
 
-  it('shows only "prev" (Projects) on Contact', () => {
+  it('shows only "prev" (Articles) on Contact', () => {
     const { container } = renderApp('/contact')
-    expect(prevLink()).toHaveAccessibleName('Previous page: Projects')
+    expect(prevLink()).toHaveAccessibleName('Previous page: Articles')
     expect(nextLink()).not.toBeInTheDocument()
     expect(container.querySelectorAll('.parrow')).toHaveLength(1)
   })
