@@ -15,7 +15,11 @@ export default function ContactPage() {
     <div className="container page contact-page">
       <PageHeader eyebrow={t.contact.eyebrow} title={t.contact.title} />
       <div className="contact-layout">
-        <ContactForm endpoint={resolveContactEndpoint(site.contactEndpoint)} recipient={site.email} />
+        <ContactForm
+          endpoint={resolveContactEndpoint(site.contactEndpoint, site.web3formsKey)}
+          recipient={site.email}
+          web3formsKey={site.web3formsKey}
+        />
         <ContactChannels />
       </div>
     </div>

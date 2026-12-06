@@ -9,6 +9,8 @@ interface ContactFormProps {
   endpoint: string
   /** Address used by the mailto: fallback and the "email me directly" link. */
   recipient: string
+  /** Web3Forms access key (public); empty → FormSubmit-style payload. */
+  web3formsKey?: string
   /** Opens the mailto: URL (injectable for tests). */
   openUrl?: (url: string) => void
 }
@@ -16,7 +18,7 @@ interface ContactFormProps {
 const defaultOpenUrl = (url: string) => window.location.assign(url)
 
 /** Name / email / message form with native validation, a honeypot and polite status announcements. */
-export function ContactForm({ endpoint, recipient, openUrl = defaultOpenUrl }: ContactFormProps) {
+export function ContactForm({ endpoint, recipient, web3formsKey = '', openUrl = defaultOpenUrl }: ContactFormProps) {
   const { t } = useI18n()
   const [status, setStatus] = useState<Status>('idle')
   const [fallbackHref, setFallbackHref] = useState('')
@@ -53,7 +55,7 @@ export function ContactForm({ endpoint, recipient, openUrl = defaultOpenUrl }: C
 
     setStatus('sending')
     try {
-      await sendContact(target, buildPayload(fields, t.contact.submissionSubject(fields.name)))
+      await sendContact(target, buildPayload(fields, t.contact.submissionSubject(fields.name), web3formsKey))
       form.reset()
       setStatus('success')
     } catch {
