@@ -237,6 +237,23 @@
 .home-highlights dd {
   margin: 6px 0 0;
 }
+.home-highlights__icons {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+.home-highlights__icons > span {
+  display: inline-flex;
+}
+/* Sized in rem so the logos follow the fluid type scale. */
+.home-highlights__icons svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+.home-highlights__icons .is-wide svg {
+  width: 1.9375rem;
+}
 .home-highlights__links {
   display: flex;
   flex-wrap: wrap;
